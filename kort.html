@@ -49,9 +49,12 @@ q{quotes:"“" "”" "‘" "’"}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .src{display:block;font:400 .76rem/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.contact{font-weight:600;margin-bottom:6px}
 .meta{font:400 .8rem/1.4 var(--mono);color:var(--muted)}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .85rem/1.4 var(--mono)}
 .top a{color:var(--muted)}
+.print{font:500 .85rem/1.4 var(--mono);color:var(--accent);background:none;border:1px solid var(--accent);border-radius:999px;padding:5px 12px;cursor:pointer}
+.print:hover{background:var(--accent-soft)}
 
 .hero{position:relative;border-radius:10px;overflow:hidden;color:#fff;background:#0f1f33 url("hero-stoykart.jpg") right center/cover no-repeat;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,31,51,.96) 0%,rgba(15,31,51,.88) 45%,rgba(15,31,51,.35) 100%);z-index:-1}
@@ -98,14 +101,23 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ask{background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;font:700 1rem/1.2 var(--body);text-decoration:none;padding:12px 16px;border-radius:6px;background:var(--accent);color:#fff}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10161d}}
 @media print{
   body{background:#fff;color:#000;font-size:11pt;padding:0}
-  .wrap{padding-block:0;gap:14px;max-width:none}
+  @page{size:A4;margin:14mm 14mm}
+  body{font-size:10pt;line-height:1.4}
+  .wrap{padding-block:0;gap:12px;max-width:none}
+  h2{font-size:13pt;margin-bottom:4px}
+  .hero-in{padding:16px 22px;gap:8px}.hero h1{font-size:22pt}.hero p{font-size:10.5pt}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kpi{padding:10px}.kpi b{font-size:16pt}.kpi span{font-size:9pt}
+  .card,.contra,.ask{padding:12px;gap:8px}
+  .tl li{padding-bottom:6px}
+  .contact a{text-decoration:underline}
   .top,.btns{display:none}
   .hero,.zones span,.gauge .track i,.bar .f,.kpi,.card,.contra,.ask{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  section,.card,.contra,.kpi,.tl li{break-inside:avoid}
+  .card,.contra,.kpi,.tl li,.ask{break-inside:avoid}
+  h2,.eyebrow{break-after:avoid}
   a{color:#000;text-decoration:none}
 }
 </style>
@@ -113,7 +125,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <body>
 <div class="wrap">
 
-<div class="top"><a href="/">&larr; Hele saksmappa med kilder</a><a href="mailto:stoyskjerm.nardo@gmail.com">stoyskjerm.nardo@gmail.com</a></div>
+<div class="top"><a href="/">&larr; Hele saksmappa med kilder</a><button type="button" class="print" onclick="window.print()">Skriv ut eller lagre som PDF</button></div>
 
 <header class="hero">
   <div class="hero-in">
@@ -221,12 +233,13 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p>Til skjermen står ber vi om midlertidig 60 km/t, som et eget tiltak.</p>
     <div class="btns">
       <a class="btn" href="/">Hele saksmappa med kilder</a>
-      <a class="btn ghost" href="mailto:stoyskjerm.nardo@gmail.com">Ta kontakt</a>
+      <button type="button" class="btn ghost" onclick="window.print()">Skriv ut eller lagre som PDF</button>
     </div>
   </div>
 </section>
 
 <footer>
+  <p class="contact">Kontakt: <a href="mailto:stoyskjerm.nardo@gmail.com">stoyskjerm.nardo@gmail.com</a> · Hele saksmappa: <a href="https://stoyskjermnardo.no">stoyskjermnardo.no</a></p>
   <p class="meta">Sist oppdatert <span id="updated">03.12.2026</span>. Alt på denne sida står med kilde på hovedsida, og sitater er gjengitt ordrett. Aksjonsgruppa for ny støyskjerm på Nardo.</p>
 </footer>
 
