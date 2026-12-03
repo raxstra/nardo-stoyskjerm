@@ -312,6 +312,15 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 .media li:last-child{border-bottom:1px solid var(--line)}
 .media a{font-weight:600;line-height:1.35}
 .mmeta{font:500 .8rem/1.3 var(--mono);color:var(--muted)}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:12mm}
+  body{padding:0}
+  .pills,.nypanel,.toc,.kortpill,.nymore,#stepsmore,.vbtn,details.mmore>summary,details.sim,.fbpill{display:none!important}
+  .steps li.early{display:grid}
+  .hero,.kpi,figure,article.flip,.demand,.steps li,.tl li{break-inside:avoid}
+  h2,h3,.eyebrow{break-after:avoid}
+}
 </style>
 
 <noscript><style>.steps li.early{display:grid}#stepsmore{display:none}</style></noscript>
@@ -1086,5 +1095,21 @@ document.addEventListener('click',function(e){
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<script>
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[].slice.call(document.querySelectorAll('details')).filter(function(d){return !d.open});
+    opened.forEach(function(d){d.open=true});
+    var l=document.getElementById('stepslist'); if(l) l.classList.add('show-early');
+    [].slice.call(document.querySelectorAll('img[loading="lazy"]')).forEach(function(i){i.loading='eager'});
+  });
+  window.addEventListener('afterprint',function(){
+    opened.forEach(function(d){d.open=false}); opened=[];
+    var l=document.getElementById('stepslist'),b=document.getElementById('stepsmore');
+    if(l&&b&&b.getAttribute('aria-expanded')!=='true') l.classList.remove('show-early');
+  });
+})();
+</script>
 </body>
 </html>
