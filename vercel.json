@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/historikk", "destination": "/historikk.html" },
+    { "source": "/kort", "destination": "/kort.html" },
     { "source": "/1", "destination": "/index.html" },
     { "source": "/2", "destination": "/index.html" },
     { "source": "/3", "destination": "/index.html" },

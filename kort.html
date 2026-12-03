@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kortversjon: ny støyskjerm på Nardo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Kortversjon på én side: skjermen langs E6 ved Nardo er fra 1991, trafikken er doblet, og Statens vegvesen anslår over 600 personer med støy over 60 dB ved boligen. Hva som er avgjort, hva som gjenstår, og hvor kildene står.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Aksjonsgruppa for ny støyskjerm på Nardo">
+<meta property="og:title" content="Kortversjon: ny støyskjerm på Nardo">
+<meta property="og:description" content="Skjermen langs E6 er 35 år gammel, og trafikken er doblet. Hva som er avgjort, hva som gjenstår, og hvor kildene står.">
+<link rel="canonical" href="https://stoyskjermnardo.no/kort">
+<meta property="og:url" content="https://stoyskjermnardo.no/kort">
+<meta property="og:image" content="https://stoyskjermnardo.no/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Støysonekart over E6 Omkjøringsvegen ved Nardo med teksten Ny støyskjerm på Nardo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616e; --line:#d6dce3;
+  --accent:#0b4f8a; --accent-soft:#e3edf6; --signal:#e8a400; --signal-soft:#fff3d1; --warn:#a33a1f; --warn-soft:#fbebe6;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161d; --surface:#18212b; --fg:#e6ebf0; --muted:#9aa6b3; --line:#2c3845;
+  --accent:#7db4e6; --accent-soft:#1c2c3d; --signal:#f2bd3a; --signal-soft:#3a2f12; --warn:#ef8a6c; --warn-soft:#3a231c; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:52rem;margin:0 auto;padding-block:20px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0}
+section{display:grid;gap:14px}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.src{display:block;font:400 .76rem/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.meta{font:400 .8rem/1.4 var(--mono);color:var(--muted)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .85rem/1.4 var(--mono)}
+.top a{color:var(--muted)}
+
+.hero{position:relative;border-radius:10px;overflow:hidden;color:#fff;background:#0f1f33 url("hero-stoykart.jpg") right center/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,31,51,.96) 0%,rgba(15,31,51,.88) 45%,rgba(15,31,51,.35) 100%);z-index:-1}
+.hero-in{padding:clamp(24px,5vw,44px) clamp(20px,5vw,40px);display:grid;gap:14px;max-width:36rem}
+.hero .eyebrow{color:#f2c94c}
+.hero h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;color:#fff}
+.hero p{font-size:1.2rem;line-height:1.45;color:#f1f5f9}
+.zones{display:flex;height:10px}.zones span{flex:1}
+
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.kpi b{font:800 2rem/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.95rem}
+@media (min-width:640px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;min-width:0}
+.gauge{position:relative;padding-top:34px;padding-bottom:4px}
+.gauge .track{position:relative;display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--line)}
+.gauge .track i{display:block;height:100%}
+.gauge .mark{position:absolute;top:0;display:grid;justify-items:center;font:700 .82rem/1.2 var(--body);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.gauge .mark::after{content:"";width:2px;height:16px;background:var(--fg);margin-top:2px}
+.gauge .range{position:absolute;top:28px;height:34px;border:3px solid var(--fg);border-radius:3px}
+.gauge .ticks{display:flex;justify-content:space-between;font:400 .72rem/1 var(--mono);color:var(--muted);margin-top:6px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:10px;align-items:center;font:500 .85rem/1 var(--mono)}
+.bar .t{background:var(--accent-soft);border-radius:3px;height:26px}
+.bar .f{height:100%;background:var(--accent);border-radius:3px;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar .f{color:#10161d}}
+
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:3px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 14px 18px;display:grid;gap:2px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tl li.next::before{background:var(--bg);border-color:var(--accent)}
+.tl b{font:500 .82rem/1.3 var(--mono);color:var(--accent)}
+.tl li.next b{color:var(--muted)}
+
+.pair{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.pair q{display:block;quotes:none}
+.say{border-left:4px solid var(--accent);padding:4px 0 4px 12px;display:grid;gap:3px}
+.say.alt{border-color:var(--signal)}
+.say small{font:500 .74rem/1.3 var(--mono);color:var(--muted)}
+.contra{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;min-width:0}
+.contra .more{font-size:.92rem}
+.ask{background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;font:700 1rem/1.2 var(--body);text-decoration:none;padding:12px 16px;border-radius:6px;background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10161d}}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt;padding:0}
+  .wrap{padding-block:0;gap:14px;max-width:none}
+  .top,.btns{display:none}
+  .hero,.zones span,.gauge .track i,.bar .f,.kpi,.card,.contra,.ask{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section,.card,.contra,.kpi,.tl li{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><a href="/">&larr; Hele saksmappa med kilder</a><a href="mailto:stoyskjerm.nardo@gmail.com">stoyskjerm.nardo@gmail.com</a></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="eyebrow">Kortversjon, E6 Omkjøringsvegen, Trondheim</span>
+    <h1>Ny støyskjerm på Nardo</h1>
+    <p>Skjermen langs Omkjøringsvegen er fra 1991, og trafikken er mer enn doblet. Boligene, Nardo skole og barnehagen ligger tett på. Dette er hva som er avgjort, hva som gjenstår, og hvor kildene står.</p>
+  </div>
+  <div class="zones" aria-hidden="true"><span style="background:#f2ee4e"></span><span style="background:#f7c96b"></span><span style="background:#f2343c"></span><span style="background:#a63fc2"></span><span style="background:#5b7fd6"></span></div>
+</header>
+
+<section aria-labelledby="tall">
+  <span class="eyebrow">1 · Tallene</span>
+  <h2 id="tall">Skjermen er 35 år, støyen er høy</h2>
+  <div class="kpis">
+    <div class="kpi"><b>35 år</b><span>gammel er dagens skjerm, satt opp 1991.</span></div>
+    <div class="kpi"><b>47 200</b><span>kjøretøy i døgnet i 2025. I 1990 var det 21 580.</span></div>
+    <div class="kpi"><b>600+</b><span>personer med over 60 dB ved boligen, Statens vegvesens eget anslag (2013 og 2018).</span></div>
+    <div class="kpi"><b>69-71 dB</b><span>beregnet ved husveggene i Njords veg. Målet for uteareal er 55 dB.</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Støynivå i desibel</h3>
+    <div class="gauge" role="img" aria-label="Skala i desibel fra 45 til 80. Miljøpakkens mål for uteareal er 55 dB. Beregnet støy ved husveggene i Njords veg er 69 til 71 dB.">
+      <div class="track" aria-hidden="true">
+        <i style="width:28.57%;background:var(--line)"></i><i style="width:14.29%;background:#f2ee4e"></i><i style="width:14.29%;background:#f7c96b"></i><i style="width:14.29%;background:#f2343c"></i><i style="width:14.29%;background:#a63fc2"></i><i style="width:14.29%;background:#5b7fd6"></i>
+      </div>
+      <div class="mark" style="left:28.57%;top:0" aria-hidden="true">Mål: 55 dB</div>
+      <div class="range" style="left:68.57%;width:5.71%" aria-hidden="true"></div>
+      <div class="mark" style="left:71.43%;top:0" aria-hidden="true">I dag: 69-71 dB</div>
+      <div class="ticks" aria-hidden="true"><span>45</span><span>50</span><span>55</span><span>60</span><span>65</span><span>70</span><span>75</span><span>80</span></div>
+    </div>
+    <p>Fargene følger kommunens støykart. Husveggene er fasadenivå, målet gjelder uteareal, så de to er ikke samme måling.</p>
+    <span class="src">Kilder: <a href="/#db">Støynivå</a> og <a href="/#tall">Strekninga i tall</a> på hovedsida.</span>
+  </div>
+
+  <div class="card">
+    <h3>Kjøretøy i døgnet forbi Nardo</h3>
+    <div class="bars" role="img" aria-label="Årsdøgntrafikk forbi Nardo: 21 580 i 1990, 31 195 i 2004 og 47 200 i 2025.">
+      <div class="bar"><span>1990</span><div class="t"><div class="f" style="width:46%">21 580</div></div></div>
+      <div class="bar"><span>2004</span><div class="t"><div class="f" style="width:66%">31 195</div></div></div>
+      <div class="bar"><span>2025</span><div class="t"><div class="f" style="width:100%">47 200</div></div></div>
+    </div>
+    <span class="src">Kilde: Statens vegvesen, historisk årsdøgntrafikk og Vegkart 2025. Se <a href="/#tall">hovedsida</a> for lenker.</span>
+  </div>
+  <p>36 av 52 naboer som svarte på et skjema i sommer, kan ikke ha vinduene åpne. 35 sover dårligere. <a href="/historier.html">Les hva naboene forteller</a>.</p>
+</section>
+
+<section aria-labelledby="gar">
+  <span class="eyebrow">2 · Avgjort og gjenstår</span>
+  <h2 id="gar">Bystyret har bedt om skjerm, nå er det de andre partene</h2>
+  <p>Bystyret vedtok 19.11 enstemmig at byrådet skal foreslå at prosjektering og planlegging av støyskjerm for hele strekninga, også forbi boligene, tas inn i Miljøpakkens handlingsprogram 2027-2030, og at byrådet skal anmode Statens vegvesen som veieier om å finansiere nødvendige tiltak. Det er et vedtak om å be og foreslå, ikke et vedtak om å bygge. Bare tiltak som alle partene slutter seg til, tas inn i handlingsprogrammet.</p>
+  <ol class="tl" style="list-style:none">
+    <li><b>1991</b>Dagens skjerm settes opp da vegen får fire felt.</li>
+    <li><b>2013 og 2018</b>Statens vegvesen anslår over 600 personer med støy over 60 dB ved boligen.</li>
+    <li><b>17.08.2026</b>Forretningsutvalget sender innbyggerforslaget enstemmig videre.</li>
+    <li><b>19.11.2026</b>Bystyret ber enstemmig om planlegging av skjerm for hele strekninga.</li>
+    <li><b>24.11.2026</b>Fylkesutvalget tar inn punktet “Støyskjermende tiltak ved Omkjøringsvegen” i innstillinga til fylkestinget (13 mot 1).</li>
+    <li><b>03.12.2026</b>Skriftlig spørsmål 15:892 til samferdselsministeren om at staten bidrar til planlegging og finansiering. Til behandling.</li>
+    <li class="next"><b>09.12.2026</b>Fylkestinget behandler innstillinga.</li>
+    <li class="next"><b>Jan.-feb. 2027</b>Partene samordner handlingsprogrammet i Kontaktutvalget.</li>
+  </ol>
+  <span class="src">Kilder: <a href="/#status">Status</a> og <a href="/#veien">Saksgang</a> på hovedsida, med lenker til protokoller og saksframlegg. Spørsmålet: <a href="/#skriftlige">Skriftlige spørsmål på Stortinget</a>.</span>
+</section>
+
+<section aria-labelledby="motstrid">
+  <span class="eyebrow">3 · I deres egne ord</span>
+  <h2 id="motstrid">Tre ting som er skrevet av partene selv</h2>
+
+  <div class="contra">
+    <h3>Oslo rehabiliterer skjermer, Nardo mangler budsjett</h3>
+    <div class="pair">
+      <div class="say"><small>Statens vegvesen, Handlingsplan mot støy i Oslo 2024-2029, s. 15</small><q>“Rehabilitering av eldre støyskjermer er derfor et viktig innsatsområde for Statens vegvesen.”</q></div>
+      <div class="say alt"><small>Statens vegvesen, 30.10.2026, s. 3</small><q>Ved Nardo har de “ikke budsjettmessig grunnlag eller forankring i NTP for å kunne bidra til finansiering av en ny støyskjerm på strekningen”.</q></div>
+    </div>
+    <p class="more">Kildene sier rehabilitering og utbedring, ikke høyere skjermer. Ved Nardo trengs en ny og høyere skjerm. <a href="/#m-rehab">Les mer og se kilder</a></p>
+  </div>
+
+  <div class="contra">
+    <h3>Støyvurderingen fra 1986 bygger på 60 km/t</h3>
+    <div class="pair">
+      <div class="say"><small>Statens vegvesen, 30.11.2026, s. 2</small><q>“Rapporten fra 1986 bygger på skiltet hastighet 60 km/t.”</q></div>
+      <div class="say alt"><small>Statens vegvesen, 30.11.2026, s. 2</small><q>“Vi har ikke funnet dokumentasjon på eksakt dato for når fartsgrensen ble hevet fra 60 til 70 km/t.”</q></div>
+    </div>
+    <p class="more">Vegvesenet har sagt nei til 60 km/t og streknings-ATK. <a href="/#m-fartstoy">Les mer og se kilder</a></p>
+  </div>
+
+  <div class="contra">
+    <h3>Miljøpakkens egen evaluering: støyen er forverret</h3>
+    <div class="pair">
+      <div class="say"><small>Miljøpakken, evaluering av måloppnåelse 2023, 2024 og 2025</small><q>“Samtidig viser beregninger i Trondheim kommune at støy fra vegtrafikk er forverret i perioden 2017-2022.”</q></div>
+    </div>
+    <p class="more">Beregningene gjelder hele Trondheim, ikke bare Nardo. Målet er et felles mål i byvekstavtalen, ikke et krav i forskrift. <a href="/#m-eval">Les mer og se kilder</a></p>
+  </div>
+</section>
+
+<section aria-labelledby="krav">
+  <span class="eyebrow">4 · Hva vi ber om</span>
+  <div class="ask">
+    <h2 id="krav" style="margin:0">Ny støyskjerm for hele strekninga Nidarvoll-Moholtlia</h2>
+    <p>Vi ber fylket, staten og de andre partene i Miljøpakken om å slutte seg til at planlegging av ny skjerm for hele strekninga, også forbi boligene, tas inn i handlingsprogrammet 2027-2030. Planlegginga må ha bygging som mål. Hva skjermen vil koste, og hvor mye den demper, er det planlegginga skal avklare.</p>
+    <p>Til skjermen står ber vi om midlertidig 60 km/t.</p>
+    <div class="btns">
+      <a class="btn" href="/">Hele saksmappa med kilder</a>
+      <a class="btn ghost" href="mailto:stoyskjerm.nardo@gmail.com">Ta kontakt</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="meta">Sist oppdatert <span id="updated">03.12.2026</span>. Alt på denne sida står med kilde på hovedsida, og sitater er gjengitt ordrett. Aksjonsgruppa for ny støyskjerm på Nardo.</p>
+</footer>
+
+</div>
+<script data-goatcounter="https://rasmus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
