@@ -81,6 +81,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:10px;align-items:center;font:500 .85rem/1 var(--mono)}
 .bar .t{background:var(--accent-soft);border-radius:3px;height:26px}
+.bar .f.future{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,#3a74a8 8px 16px)}
 .bar .f{height:100%;background:var(--accent);border-radius:3px;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-variant-numeric:tabular-nums}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar .f{color:#10161d}}
 
@@ -163,14 +164,15 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   <div class="card">
     <h3>Kjøretøy i døgnet forbi Nardo</h3>
-    <div class="bars" role="img" aria-label="Årsdøgntrafikk forbi Nardo: 21 580 i 1990, 31 195 i 2004 og 47 200 i 2025.">
-      <div class="bar"><span>1990</span><div class="t"><div class="f" style="width:46%">21 580</div></div></div>
-      <div class="bar"><span>2004</span><div class="t"><div class="f" style="width:66%">31 195</div></div></div>
-      <div class="bar"><span>2025</span><div class="t"><div class="f" style="width:100%">47 200</div></div></div>
+    <div class="bars" role="img" aria-label="Årsdøgntrafikk forbi Nardo: 21 580 i 1990, 31 195 i 2004, 47 200 i 2025, og 53 170 i Statens vegvesens beregninger for 2027.">
+      <div class="bar"><span>1990</span><div class="t"><div class="f" style="width:41%">21 580</div></div></div>
+      <div class="bar"><span>2004</span><div class="t"><div class="f" style="width:59%">31 195</div></div></div>
+      <div class="bar"><span>2025</span><div class="t"><div class="f" style="width:89%">47 200</div></div></div>
+      <div class="bar"><span>2027</span><div class="t"><div class="f future" style="width:100%">53 170</div></div></div>
     </div>
-    <span class="src">Kilde: Statens vegvesen, historisk årsdøgntrafikk og Vegkart 2025. Se <a href="/#tall">hovedsida</a> for lenker.</span>
+    <p>Trafikken er mer enn doblet siden skjermen kom. 2027-tallet er det Statens vegvesens støyberegninger bruker.</p>
+    <span class="src">Kilde: Statens vegvesen, historisk årsdøgntrafikk, Vegkart 2025 og støyberegningene for 2027. Se <a href="/#tall">hovedsida</a> for lenker.</span>
   </div>
-  <p>36 av 52 naboer som svarte på et skjema i sommer, kan ikke ha vinduene åpne. 35 sover dårligere. <a href="/historier.html">Les hva naboene forteller</a>.</p>
 </section>
 
 <section aria-labelledby="gar">
