@@ -128,7 +128,9 @@ button{font:600 .85rem/1 var(--body);color:var(--accent);background:transparent;
 .zones{display:flex;height:10px}
 .zones span{flex:1}
 .zone-lbl span{flex:1;padding-left:8px}
-.zone-lbl{display:flex;padding:6px 0 14px;font:500 .72rem/1 var(--mono);color:#c9d6e4;background:#0f1f33}
+.zone-cap{padding:0 8px 14px;font:500 .72rem/1.3 var(--mono);color:#c9d6e4;background:#0f1f33}
+.hero-links{font:500 .9rem/1.5 var(--body);color:#c9d6e4}.hero-links a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.hero-links a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zone-lbl{display:flex;padding:6px 0 4px;font:500 .72rem/1 var(--mono);color:#c9d6e4;background:#0f1f33}
 .demands{display:grid;gap:12px}
 .demand{border-radius:8px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line)}
 .demand.main{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -321,9 +323,11 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
     <span class="eyebrow">E6 Omkjøringsvegen, Nidarvoll-Moholtlia, Trondheim</span>
     <h1>Ny støyskjerm på Nardo</h1>
     <p>Skjermen langs Omkjøringsvegen er 35 år gammel, og trafikken er doblet siden den ble satt opp. Statens vegvesen har selv anslått at over 600 personer langs strekninga har støy over 60 dB ved boligen, både i 2013 og i 2018.</p>
+    <p class="hero-links">For presse og politikere: <a href="#motstrid">Motstrid</a>, <a href="#veien">Saksgang</a> og <a href="#dok">Kildene</a></p>
   </div>
   <div class="zones" aria-hidden="true"><span style="background:#f2ee4e"></span><span style="background:#f7c96b"></span><span style="background:#f2343c"></span><span style="background:#a63fc2"></span><span style="background:#5b7fd6"></span></div>
   <div class="zone-lbl" aria-hidden="true"><span>55-59 dB</span><span>60-64</span><span>65-69</span><span>70-74</span><span>75+</span></div>
+  <div class="zone-cap">Fargene følger kommunens støykart (dB)</div>
 </header>
 
 <div class="nypanel" id="nypanel" role="dialog" aria-label="Siste endringer" hidden>
