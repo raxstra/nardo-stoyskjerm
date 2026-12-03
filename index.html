@@ -287,12 +287,12 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 .pills{position:absolute;top:16px;right:16px;z-index:1;display:flex;gap:8px;align-items:center}
 .fbpill{font:700 .9rem/1 var(--body);text-decoration:none;background:#f2c94c;color:#0f1f33;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .fbpill:hover{background:#ffd95e}
-.kortpill{font:700 .9rem/1 var(--body);text-decoration:none;background:#fff;color:#0f1f33;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hero-top{position:relative}
+.kortpill{position:absolute;right:20px;bottom:20px;font:700 .95rem/1 var(--body);text-decoration:none;background:#fff;color:#0f1f33;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .kortpill:hover{background:#eef4fb}.kortpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.kortpill .short{display:none}
-@media (max-width:380px){.fbpill .bm{display:none}.pills{margin-left:14px!important}}
+@media (max-width:600px){.kortpill{position:static;display:block;width:fit-content;margin:0 20px 18px auto}}
 .fbpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:600px){.pills{position:static;flex-wrap:nowrap;justify-content:space-between;gap:6px;margin:10px 14px 0 18px}.wrap{padding-top:16px}.pills>*{white-space:nowrap}.pills .fbpill{order:1;font-size:.76rem;padding:9px 10px}.pills .kortpill{order:2;font-size:.76rem;padding:9px 10px}.kortpill .full{display:none}.kortpill .short{display:inline}.pills .nypill{order:3;font-size:.78rem;padding:8px 11px;font-weight:600;background:rgba(15,31,51,.55);border-color:rgba(255,255,255,.4);box-shadow:none}.nypill .full{display:none}.nypill .short{display:inline}.nypill .dot{width:7px;height:7px;margin-left:6px}.hero-in{padding-top:16px}}
+@media (max-width:600px){.pills{position:static;flex-wrap:nowrap;justify-content:space-between;gap:6px;margin:10px 14px 0 18px}.wrap{padding-top:16px}.pills>*{white-space:nowrap}.pills .fbpill{order:1;font-size:.76rem;padding:9px 10px}.pills .nypill{order:2;font-size:.78rem;padding:8px 11px;font-weight:600;background:rgba(15,31,51,.55);border-color:rgba(255,255,255,.4);box-shadow:none}.nypill .full{display:none}.nypill .short{display:inline}.nypill .dot{width:7px;height:7px;margin-left:6px}.hero-in{padding-top:16px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc a.on{color:#0b1a2b}}
 :root[data-theme="dark"] .toc a.on{color:#0b1a2b}
 
@@ -321,11 +321,14 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 <div class="wrap">
 
 <header class="hero">
-  <div class="pills"><a class="kortpill" href="/kort"><span class="full">Kortversjon &rarr;</span><span class="short">Kort</span></a><button type="button" class="nypill" id="nybtn" aria-expanded="false" aria-controls="nypanel" aria-label="Siste endringer"><span class="full">Siste endringer</span><span class="short">Nytt</span><span class="dot" id="nydot" hidden></span></button><a class="fbpill" href="https://www.facebook.com/groups/1323976876523782" target="_blank" rel="noopener"><span class="bm">Bli med i </span>Facebook-gruppa &#8599;</a></div>
+  <div class="pills"><button type="button" class="nypill" id="nybtn" aria-expanded="false" aria-controls="nypanel" aria-label="Siste endringer"><span class="full">Siste endringer</span><span class="short">Nytt</span><span class="dot" id="nydot" hidden></span></button><a class="fbpill" href="https://www.facebook.com/groups/1323976876523782" target="_blank" rel="noopener">Bli med i Facebook-gruppa &#8599;</a></div>
+  <div class="hero-top">
   <div class="hero-in">
     <span class="eyebrow">E6 Omkjøringsvegen, Nidarvoll-Moholtlia, Trondheim</span>
     <h1>Ny støyskjerm på Nardo</h1>
     <p>Skjermen langs Omkjøringsvegen er 35 år gammel, og trafikken er doblet siden den ble satt opp. Statens vegvesen har selv anslått at over 600 personer langs strekninga har støy over 60 dB ved boligen, både i 2013 og i 2018.</p>
+  </div>
+  <a class="kortpill" href="/kort">Kortversjon &rarr;</a>
   </div>
   <div class="zones" aria-hidden="true"><span style="background:#f2ee4e"></span><span style="background:#f7c96b"></span><span style="background:#f2343c"></span><span style="background:#a63fc2"></span><span style="background:#5b7fd6"></span></div>
   <div class="zone-lbl" aria-hidden="true"><span>55-59 dB</span><span>60-64</span><span>65-69</span><span>70-74</span><span>75+</span></div>
