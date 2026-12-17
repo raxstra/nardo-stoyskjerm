@@ -353,6 +353,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
   <h2>Siste endringer</h2>
   <p class="meta">Trykk for å gå dit det er endret.</p>
   <ul id="nylist">
+    <li data-d="2026-12-16"><a href="#s-ku-16-12"><b>16.12.2026</b>Kontaktutvalget behandlet støyskjerm ved Omkjøringsvegen. Saken behandles på KU-møtet 29. januar, under Saksgang</a></li>
     <li data-d="2026-12-15"><a href="#s-sok-15-12"><b>15.12.2026</b>Kommunen har søkt Statens vegvesen om midlertidig 60&nbsp;km/t, finansiering av støytiltak og støymåling, under Saksgang</a></li>
     <li data-d="2026-12-13"><a href="henvendelser.html"><b>13.12.2026</b>Ny underside: henvendelser om støy fra Omkjøringsvegen til Statens vegvesen og kommunen, med sitater fra både henvendelsene og svarene</a></li>
     <li data-d="2026-12-10"><a href="#s-budsjettinnstilling"><b>10.12.2026</b>Høyres medlemmer i samferdselskomiteen ber i budsjettinnstillinga regjeringa følge bystyrets oppmoding om planlegging av skjerm for hele strekninga, under Saksgang</a></li>
@@ -1100,8 +1101,16 @@ document.getElementById('copy').addEventListener('click', function(){
 (function(){
   var b=document.getElementById('stepsmore'),l=document.getElementById('stepslist');
   if(!b||!l) return;
+  var lab='Vis tidligere oppføringer';
+  (function(){var it=[].slice.call(l.querySelectorAll('li')).filter(function(x){return !x.classList.contains('upcoming')&&!x.classList.contains('nowline')});
+    function dt(x){var w=x.querySelector('.when');var m=w&&w.textContent.match(/^(\d{1,2})\.(\d{2})\.(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():null}
+    var ds=it.map(dt).filter(function(v){return v!==null});if(!ds.length)return;
+    var cut=Math.max.apply(null,ds)-30*864e5,first=null,last=null;
+    it.forEach(function(x){x.classList.remove('early');var t=dt(x);if(t!==null&&t<cut){x.classList.add('early');var s=x.querySelector('.when').textContent.slice(0,5);if(!first)first=s;last=s;}});
+    if(first)lab='Vis tidligere oppføringer ('+first+'. til '+last+'.)';else b.parentNode.style.display='none';
+    b.textContent=lab;})();
   function ho(){var e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&e.classList.contains('early')){l.classList.add('show-early');b.setAttribute('aria-expanded','true');b.textContent='Skjul tidligere oppføringer';e.scrollIntoView();}} ho();window.addEventListener('hashchange',ho);
-  b.addEventListener('click',function(){var on=!l.classList.contains('show-early');l.classList.toggle('show-early',on);b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?'Skjul tidligere oppføringer':'Vis tidligere oppføringer (17.08. til 06.10.)';});
+  b.addEventListener('click',function(){var on=!l.classList.contains('show-early');l.classList.toggle('show-early',on);b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?'Skjul tidligere oppføringer':lab;});
 })();
 </script>
 <script>
