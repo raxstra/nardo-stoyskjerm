@@ -1102,12 +1102,11 @@ document.getElementById('copy').addEventListener('click', function(){
   var b=document.getElementById('stepsmore'),l=document.getElementById('stepslist');
   if(!b||!l) return;
   var lab='Vis tidligere oppføringer';
-  (function(){var it=[].slice.call(l.querySelectorAll('li')).filter(function(x){return !x.classList.contains('upcoming')&&!x.classList.contains('nowline')});
-    function dt(x){var w=x.querySelector('.when');var m=w&&w.textContent.match(/^(\d{1,2})\.(\d{2})\.(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():null}
-    var ds=it.map(dt).filter(function(v){return v!==null});if(!ds.length)return;
-    var cut=Math.max.apply(null,ds)-30*864e5,first=null,last=null;
-    it.forEach(function(x){x.classList.remove('early');var t=dt(x);if(t!==null&&t<cut){x.classList.add('early');var s=x.querySelector('.when').textContent.slice(0,5);if(!first)first=s;last=s;}});
-    if(first)lab='Vis tidligere oppføringer ('+first+'. til '+last+'.)';else b.parentNode.style.display='none';
+  (function(){var SHOW=10,it=[].slice.call(l.querySelectorAll('li')).filter(function(x){return !x.classList.contains('upcoming')&&!x.classList.contains('nowline')});
+    it.forEach(function(x){x.classList.remove('early')});
+    var hide=it.slice(0,Math.max(0,it.length-SHOW));
+    hide.forEach(function(x){x.classList.add('early')});
+    if(hide.length){function d(x){return x.querySelector('.when').textContent.slice(0,5)+'.'}lab='Vis tidligere oppføringer ('+d(hide[0])+' til '+d(hide[hide.length-1])+')';}else b.parentNode.style.display='none';
     b.textContent=lab;})();
   function ho(){var e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&e.classList.contains('early')){l.classList.add('show-early');b.setAttribute('aria-expanded','true');b.textContent='Skjul tidligere oppføringer';e.scrollIntoView();}} ho();window.addEventListener('hashchange',ho);
   b.addEventListener('click',function(){var on=!l.classList.contains('show-early');l.classList.toggle('show-early',on);b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?'Skjul tidligere oppføringer':lab;});
