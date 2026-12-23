@@ -80,13 +80,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .say{border-left:4px solid var(--accent);padding:4px 0 4px 12px;display:grid;gap:3px;align-content:start}
 .say small{font:500 .74rem/1.3 var(--mono);color:var(--muted)}
 .ask{background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
-.strekning{margin:0;display:grid;gap:6px;min-width:0}
-.kartboks{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
-.kartboks img{display:block;width:100%;height:auto}
-.kartboks svg{position:absolute;inset:0;width:100%;height:100%}
-.kartboks text{font:800 34px var(--display);fill:#0f1f33;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}
-@media (max-width:600px){.kartboks text{font-size:44px;stroke-width:10px}}
-.strekning figcaption{font:400 .76rem/1.4 var(--mono);color:var(--muted)}
 .wrap{gap:28px}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -100,11 +93,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .kpi{padding:7px;gap:3px}.kpi b,.facts .kpi b{font-size:12.5pt}.kpi span{font-size:8.5pt}
   .pair{grid-template-columns:repeat(2,minmax(0,1fr))}.say{font-size:9pt}
   .ask{padding:9px;gap:5px}
-  .strekning{width:72%;margin:0 auto;gap:2px}
-  .src,.say small,.strekning figcaption,.meta{font-size:7pt}
+  .src,.say small,.meta{font-size:7pt}
   .top{display:none}
   footer .meta{margin:0}.contact{margin-bottom:2px}
-  .kpi,.ask,.say,.strekning{break-inside:avoid}
+  .kpi,.ask,.say{break-inside:avoid}
   a{color:#000;text-decoration:none}
 }
 </style>
@@ -133,25 +125,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <span class="src">Kilder: <a href="https://miljopakken.ams3.digitaloceanspaces.com/wp-content/uploads/2026/10/06073103/Moteinnkalling-KU-12.-oktober.pdf#page=2" target="_blank" rel="noopener">innkalling til kontaktutvalget 12.10.2026, s. 2</a>, <a href="/#status">Status</a> og <a href="/#veien">Saksgang</a>.</span>
 </section>
 
-<figure class="strekning">
-  <div class="kartboks">
-    <img src="/kart-strekninga.jpg" width="1208" height="544" alt="Kart over E6 Omkjøringsvegen fra Nidarvoll til Moholtlia, med boliger på begge sider og Nardo skole og barnehage nord for vegen.">
-    <svg viewBox="0 0 1208 544" aria-hidden="true">
-      <path d="M100 461 L155 445 L295 412 L380 365 L470 295 L550 235 L625 178 L700 135 L750 114 L820 100 L900 116 L975 144 L1050 168 L1110 167" fill="none" stroke="#e8a400" stroke-opacity=".62" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="555" cy="158" rx="62" ry="50" fill="none" stroke="#0b4f8a" stroke-width="6" stroke-dasharray="12 8"/>
-      <g text-anchor="middle">
-        <text x="118" y="522">Nidarvoll</text>
-        <text x="1095" y="228">Moholtlia</text>
-        <text x="790" y="58">Nardokrysset</text>
-        <text x="395" y="72">Skole og barnehage</text>
-      </g>
-    </svg>
-  </div>
-  <figcaption>Markeringa viser omtrent hvor vi ber om utredning. Trasé, lengde og høyde er ikke bestemt. Kart: &copy; <a href="https://www.kartverket.no" target="_blank" rel="noopener">Kartverket</a>.</figcaption>
-</figure>
-
 <section aria-labelledby="tall">
   <h2 id="tall">Støyen</h2>
+  <p><a href="https://norgeskart.no/?zoom=13&amp;lat=7038850&amp;lon=271300&amp;backgroundLayer=norgeskart_standard" target="_blank" rel="noopener">Se strekninga på kart (Norgeskart)</a></p>
   <div class="kpis">
     <div class="kpi"><b>69-71 dB</b><span>ved fasaden i Njords veg, døgnekvivalent. Beregnet for 2027, EFLA for Statens vegvesen.</span></div>
     <div class="kpi"><b>600+</b><span>personer med over 60 dB ved boligen (kommunens handlingsplan 2013, Statens vegvesen 2018).</span></div>

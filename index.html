@@ -306,14 +306,6 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc a.on{color:#0b1a2b}}
 :root[data-theme="dark"] .toc a.on{color:#0b1a2b}
 
-/* oversiktskart */
-.strekning{margin:0;display:grid;gap:6px;min-width:0}
-.kartboks{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
-.kartboks img{display:block;width:100%;height:auto}
-.kartboks svg{position:absolute;inset:0;width:100%;height:100%}
-.kartboks text{font:800 34px var(--display);fill:#0f1f33;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}
-@media (max-width:600px){.kartboks text{font-size:44px;stroke-width:10px}}
-.strekning figcaption{font:400 .76rem/1.4 var(--mono);color:var(--muted)}
 
 /* kort meny på mobil */
 .toc .tocmer{display:none;flex:none;font:600 .88rem/1 var(--body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer}
@@ -423,22 +415,6 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 <section aria-labelledby="krav">
   <span class="eyebrow">Våre krav</span>
   <h2 id="krav">Dette ber vi om</h2>
-  <figure class="strekning">
-  <div class="kartboks">
-    <img src="/kart-strekninga.jpg" width="1208" height="544" alt="Kart over E6 Omkjøringsvegen fra Nidarvoll til Moholtlia, med boliger på begge sider og Nardo skole og barnehage nord for vegen.">
-    <svg viewBox="0 0 1208 544" aria-hidden="true">
-      <path d="M100 461 L155 445 L295 412 L380 365 L470 295 L550 235 L625 178 L700 135 L750 114 L820 100 L900 116 L975 144 L1050 168 L1110 167" fill="none" stroke="#e8a400" stroke-opacity=".62" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="555" cy="158" rx="62" ry="50" fill="none" stroke="#0b4f8a" stroke-width="6" stroke-dasharray="12 8"/>
-      <g text-anchor="middle">
-        <text x="118" y="522">Nidarvoll</text>
-        <text x="1095" y="228">Moholtlia</text>
-        <text x="790" y="58">Nardokrysset</text>
-        <text x="395" y="72">Skole og barnehage</text>
-      </g>
-    </svg>
-  </div>
-  <figcaption>Markeringa viser omtrent hvor vi ber om utredning. Trasé, lengde og høyde er ikke bestemt. Kart: &copy; <a href="https://www.kartverket.no" target="_blank" rel="noopener">Kartverket</a>.</figcaption>
-</figure>
   <div class="demands">
     <div class="demand main">
       <span class="tag">Hovedkrav</span>
@@ -470,6 +446,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 <section aria-labelledby="tall">
   <span class="eyebrow">Nøkkeltall</span>
   <h2 id="tall">Strekninga i tall</h2>
+  <p><a href="https://norgeskart.no/?zoom=13&amp;lat=7038850&amp;lon=271300&amp;backgroundLayer=norgeskart_standard" target="_blank" rel="noopener">Se strekninga på kart (Norgeskart)</a></p>
   <div class="kpis">
     <div class="kpi wide tall2">
       <h3>Kjøretøy i døgnet forbi Nardo</h3>
