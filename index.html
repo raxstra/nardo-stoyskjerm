@@ -141,6 +141,7 @@ button{font:600 .85rem/1 var(--body);color:var(--accent);background:transparent;
 .demand{border-radius:8px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line)}
 .demand.main{background:var(--accent);border-color:var(--accent);color:#fff}
 .demand.main h3,.demand.main p{color:#fff}
+.demand.main p a{color:#fff}
 .demand h3{font-size:1.2rem}
 .tag{justify-self:start;align-self:start;font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:var(--signal-soft);color:var(--fg)}
 .demand.main .tag{background:#f2c94c;color:#0f1f33}
@@ -305,6 +306,27 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc a.on{color:#0b1a2b}}
 :root[data-theme="dark"] .toc a.on{color:#0b1a2b}
 
+/* oversiktskart */
+.strekning{margin:0;display:grid;gap:6px;min-width:0}
+.kartboks{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
+.kartboks img{display:block;width:100%;height:auto}
+.kartboks svg{position:absolute;inset:0;width:100%;height:100%}
+.kartboks text{font:800 34px var(--display);fill:#0f1f33;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}
+@media (max-width:600px){.kartboks text{font-size:44px;stroke-width:10px}}
+.strekning figcaption{font:400 .76rem/1.4 var(--mono);color:var(--muted)}
+
+/* kort meny på mobil */
+.toc .tocmer{display:none;flex:none;font:600 .88rem/1 var(--body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer}
+.toc .tocmer.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc .tocmer.on{color:#0b1a2b}}
+:root[data-theme="dark"] .toc .tocmer.on{color:#0b1a2b}
+@media (max-width:760px){
+  .toc.js{flex-wrap:wrap;justify-content:space-between;overflow:visible}
+  .toc.js .tocmer{display:block}
+  .toc.js:not(.open) a:not(.fast){display:none}
+  .toc.js.open{justify-content:flex-start}
+}
+
 /* flyfoto med markeringer */
 .mapfig{position:relative}
 .mapfig svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -401,6 +423,22 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 <section aria-labelledby="krav">
   <span class="eyebrow">Våre krav</span>
   <h2 id="krav">Dette ber vi om</h2>
+  <figure class="strekning">
+  <div class="kartboks">
+    <img src="/kart-strekninga.jpg" width="1208" height="544" alt="Kart over E6 Omkjøringsvegen fra Nidarvoll til Moholtlia, med boliger på begge sider og Nardo skole og barnehage nord for vegen.">
+    <svg viewBox="0 0 1208 544" aria-hidden="true">
+      <path d="M100 461 L155 445 L295 412 L380 365 L470 295 L550 235 L625 178 L700 135 L750 114 L820 100 L900 116 L975 144 L1050 168 L1110 167" fill="none" stroke="#e8a400" stroke-opacity=".62" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="555" cy="158" rx="62" ry="50" fill="none" stroke="#0b4f8a" stroke-width="6" stroke-dasharray="12 8"/>
+      <g text-anchor="middle">
+        <text x="118" y="522">Nidarvoll</text>
+        <text x="1095" y="228">Moholtlia</text>
+        <text x="790" y="58">Nardokrysset</text>
+        <text x="395" y="72">Skole og barnehage</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Markeringa viser omtrent hvor vi ber om utredning. Trasé, lengde og høyde er ikke bestemt. Kart: &copy; <a href="https://www.kartverket.no" target="_blank" rel="noopener">Kartverket</a>.</figcaption>
+</figure>
   <div class="demands">
     <div class="demand main">
       <span class="tag">Hovedkrav</span>
@@ -462,7 +500,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
       <g stroke="var(--fg)" stroke-width="1"><line x1="195.7" y1="42" x2="195.7" y2="62"/><line x1="278.6" y1="20" x2="278.6" y2="62"/><line x1="444.3" y1="128" x2="444.3" y2="86"/></g>
       <text class="lbl" x="190" y="38" text-anchor="end">Mål for uteareal: 55 dB</text>
       <text class="lbl" x="273" y="16" text-anchor="end">Tiltak vurderes over 60 dB</text>
-      <text class="big" x="444.3" y="146" text-anchor="middle">I dag: 69-71 dB</text><text x="444.3" y="166" text-anchor="middle">beregnet ved fasaden (døgnekvivalent, EFLA 2025)</text>
+      <text class="big" x="444.3" y="146" text-anchor="middle">Ved fasaden: 69-71 dB</text><text x="444.3" y="166" text-anchor="middle">beregnet for 2027, EFLA for Statens vegvesen</text>
     </svg>
     <svg class="sm" viewBox="0 0 340 196" xmlns="http://www.w3.org/2000/svg">
       <rect x="16.0" y="70" width="88.0" height="16" fill="var(--accent-soft)"/><rect x="104.0" y="70" width="44.0" height="16" fill="#f2ee4e"/><rect x="148.0" y="70" width="44.0" height="16" fill="#f7c96b"/><rect x="192.0" y="70" width="44.0" height="16" fill="#f2343c"/><rect x="236.0" y="70" width="44.0" height="16" fill="#a63fc2"/><rect x="280.0" y="70" width="44.0" height="16" fill="#5b7fd6"/>
@@ -472,9 +510,9 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
       <g stroke="var(--fg)" stroke-width="1"><line x1="104.0" y1="24" x2="104.0" y2="70"/><line x1="148.0" y1="48" x2="148.0" y2="70"/><line x1="236.0" y1="94" x2="236.0" y2="130"/></g>
       <text class="lbl" x="108.0" y="20">Mål for uteareal: 55 dB</text>
       <text class="lbl" x="152.0" y="44">Tiltak vurderes over 60 dB</text>
-      <text class="big" x="236.0" y="148" text-anchor="middle">I dag: 69-71 dB</text>
-      <text x="236.0" y="168" text-anchor="middle">beregnet ved fasaden i Njords veg</text>
-      <text x="236.0" y="186" text-anchor="middle">(døgnekvivalent, EFLA 2025)</text>
+      <text class="big" x="236.0" y="148" text-anchor="middle">Ved fasaden: 69-71 dB</text>
+      <text x="236.0" y="168" text-anchor="middle">beregnet for 2027,</text>
+      <text x="236.0" y="186" text-anchor="middle">EFLA for Statens vegvesen</text>
     </svg>
   </div>
   <p class="src">Fargene følger kommunens støysonekart (se under). Mål og kriterium: Miljøpakkens <a href="/dok/Miljopakken_tilbudsforesporsel_utendors_stoy_2021.pdf" target="_blank" rel="noopener">tilbudsforespørsel 2021</a>, sak 2020/77502, vedlegg 4, s. 5. Beregning: EFLA, Tiltaksutredning, samlerapport 13.05.2025, tabell 4.</p>
@@ -645,7 +683,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 <section aria-labelledby="motstrid">
   <span class="eyebrow">Motstrid</span>
   <h2 id="motstrid">Det som ble skrevet før, og det som gjelder nå</h2>
-  <p>Statens vegvesen har skrevet om saken i mange brev, og kommunen og Miljøpakken har lagt føringer i planer og vedtak. Her er elleve spørsmål der utsagnene etter vår vurdering ikke henger sammen.</p>
+  <p>Statens vegvesen har skrevet om saken i mange brev, og kommunen og Miljøpakken har lagt føringer i planer og vedtak. Her er tretten spørsmål der utsagnene etter vår vurdering ikke henger sammen.</p>
   <div class="flips">
     <article class="flip" id="m-boligene">
       <h3>Vegvesenet og byrådet skrev selv at boligene trenger ny skjerm</h3>
@@ -1111,11 +1149,19 @@ document.getElementById('copy').addEventListener('click', function(){
 (function(){
   var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
   if(!('IntersectionObserver' in window)||!links.length) return;
+  var nav=document.querySelector('.toc'), mer=document.createElement('button');
+  mer.type='button'; mer.className='tocmer'; mer.textContent='Mer'; mer.setAttribute('aria-expanded','false');
+  links.forEach(function(a){if(/^#(status|krav|db)$/.test(a.getAttribute('href')))a.classList.add('fast');});
+  nav.appendChild(mer); nav.classList.add('js');
+  function meny(open){nav.classList.toggle('open',open);mer.setAttribute('aria-expanded',open?'true':'false');mer.textContent=open?'Lukk':'Mer';}
+  mer.addEventListener('click',function(){meny(!nav.classList.contains('open'));});
+  links.forEach(function(a){a.addEventListener('click',function(){meny(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){meny(false);mer.focus();}});
   var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
   var current=null;
   function set(id){ if(id===current) return; current=id;
     links.forEach(function(a){a.classList.toggle('on',a===map[id]);});
-    var a=map[id]; if(a&&a.scrollIntoView){ var n=a.parentNode; n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'}); }
+    var a=map[id]; mer.classList.toggle('on',!!a&&!a.classList.contains('fast')&&window.matchMedia('(max-width:760px)').matches); if(a&&a.scrollIntoView){ var n=a.parentNode; n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'}); }
   }
   var heads=Object.keys(map).map(function(id){return document.getElementById(id);}).filter(Boolean);
   var io=new IntersectionObserver(function(){

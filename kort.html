@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kortversjon: ny støyskjerm på Nardo</title>
+<title>Kortversjon: ny og bedre støyskjerm på Nardo</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Kortversjon på én side: skjermen langs E6 ved Nardo er fra 1991, trafikken er doblet, og Statens vegvesen anslår over 600 personer med støy over 60 dB ved boligen. Hva som er avgjort, hva som gjenstår, og hvor kildene står.">
+<meta name="description" content="Kortversjon på én side: 3 mill. kr er tildelt til planlegging ved Nardo skole og barnehage. Vi ber om at boligene langs E6 tas med før 29. januar 2027.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="Aksjonsgruppa for ny støyskjerm på Nardo">
-<meta property="og:title" content="Kortversjon: ny støyskjerm på Nardo">
-<meta property="og:description" content="Skjermen langs E6 er 35 år gammel, og trafikken er doblet. Hva som er avgjort, hva som gjenstår, og hvor kildene står.">
+<meta property="og:title" content="Kortversjon: ny og bedre støyskjerm på Nardo">
+<meta property="og:description" content="Planlegginga må ta med boligene langs E6 ved Nardo. Partene samordner 29. januar 2027.">
 <link rel="canonical" href="https://stoyskjermnardo.no/kort">
 <meta property="og:url" content="https://stoyskjermnardo.no/kort">
 <meta property="og:image" content="https://stoyskjermnardo.no/og.jpg">
@@ -68,60 +68,43 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
 .kpi b{font:800 2rem/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
 .kpi span{font-size:.95rem}
+@media (max-width:639px){.kpis .kpi b{font-size:1.65rem;white-space:nowrap}}
 @media (min-width:640px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;min-width:0}
-.gauge{position:relative;padding-top:34px;padding-bottom:4px}
-.gauge .track{position:relative;display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--line)}
-.gauge .track i{display:block;height:100%}
-.gauge .mark{position:absolute;top:0;display:grid;justify-items:center;font:700 .82rem/1.2 var(--body);transform:translateX(-50%);text-align:center;white-space:nowrap}
-.gauge .mark::after{content:"";width:2px;height:16px;background:var(--fg);margin-top:2px}
-.gauge .range{position:absolute;top:28px;height:34px;border:3px solid var(--fg);border-radius:3px}
-.gauge .ticks{display:flex;justify-content:space-between;font:400 .72rem/1 var(--mono);color:var(--muted);margin-top:6px}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:10px;align-items:center;font:500 .85rem/1 var(--mono)}
-.bar .t{background:var(--accent-soft);border-radius:3px;height:26px}
-.bar .f.future{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,#3a74a8 8px 16px)}
-.bar .f{height:100%;background:var(--accent);border-radius:3px;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar .f{color:#10161d}}
-
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:3px solid var(--line);margin-left:6px}
-.tl li{position:relative;padding:0 0 14px 18px;display:grid;gap:2px}
-.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
-.tl li.next::before{background:var(--bg);border-color:var(--accent)}
-.tl b{font:500 .82rem/1.3 var(--mono);color:var(--accent)}
-.tl li.next b{color:var(--muted)}
-.tl li.nowline{padding:0 0 10px 18px;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.tl li.nowline::before{display:none}
-
+.facts{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.facts .kpi b{font-size:1.25rem;line-height:1.2}
+@media (min-width:640px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pair{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pair q{display:block;quotes:none}
-.say{border-left:4px solid var(--accent);padding:4px 0 4px 12px;display:grid;gap:3px}
-.say.alt{border-color:var(--signal)}
+.say{border-left:4px solid var(--accent);padding:4px 0 4px 12px;display:grid;gap:3px;align-content:start}
 .say small{font:500 .74rem/1.3 var(--mono);color:var(--muted)}
-.contra{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;min-width:0}
-.contra .more{font-size:.92rem}
 .ask{background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;font:700 1rem/1.2 var(--body);text-decoration:none;padding:12px 16px;border-radius:6px;background:var(--accent);color:#fff}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);cursor:pointer}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10161d}}
+.strekning{margin:0;display:grid;gap:6px;min-width:0}
+.kartboks{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;line-height:0}
+.kartboks img{display:block;width:100%;height:auto}
+.kartboks svg{position:absolute;inset:0;width:100%;height:100%}
+.kartboks text{font:800 34px var(--display);fill:#0f1f33;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}
+@media (max-width:600px){.kartboks text{font-size:44px;stroke-width:10px}}
+.strekning figcaption{font:400 .76rem/1.4 var(--mono);color:var(--muted)}
+.wrap{gap:28px}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{background:#fff;color:#000;font-size:11pt;padding:0}
-  @page{size:A4;margin:14mm 14mm}
-  body{font-size:10pt;line-height:1.4}
-  .wrap{padding-block:0;gap:12px;max-width:none}
-  h2{font-size:13pt;margin-bottom:4px}
-  .hero-in{padding:16px 22px;gap:8px}.hero h1{font-size:22pt}.hero p{font-size:10.5pt}
-  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kpi{padding:10px}.kpi b{font-size:16pt}.kpi span{font-size:9pt}
-  .card,.contra,.ask{padding:12px;gap:8px}
-  .tl li{padding-bottom:6px}
-  .contact a{text-decoration:underline}
-  .top,.btns{display:none}
-  .hero,.zones span,.gauge .track i,.bar .f,.kpi,.card,.contra,.ask{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .card,.contra,.kpi,.tl li,.ask{break-inside:avoid}
-  h2,.eyebrow{break-after:avoid}
+  @page{size:A4;margin:11mm 12mm}
+  body{background:#fff;color:#000;font-size:10pt;line-height:1.35;padding:0}
+  .wrap{padding-block:0;gap:7px;max-width:none}
+  section{gap:6px}
+  h2{font-size:12.5pt;margin-bottom:2px}
+  .hero-in{padding:12px 18px;gap:5px;max-width:none}.hero h1{font-size:19pt}.hero p{font-size:10pt}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kpi{padding:7px;gap:3px}.kpi b,.facts .kpi b{font-size:12.5pt}.kpi span{font-size:8.5pt}
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}.say{font-size:9pt}
+  .ask{padding:9px;gap:5px}
+  .strekning{width:72%;margin:0 auto;gap:2px}
+  .src,.say small,.strekning figcaption,.meta{font-size:7pt}
+  .top{display:none}
+  footer .meta{margin:0}.contact{margin-bottom:2px}
+  .kpi,.ask,.say,.strekning{break-inside:avoid}
   a{color:#000;text-decoration:none}
 }
 </style>
@@ -134,119 +117,64 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <header class="hero">
   <div class="hero-in">
     <span class="eyebrow">Kortversjon, E6 Omkjøringsvegen, Trondheim</span>
-    <h1>Ny støyskjerm på Nardo</h1>
-    <p>Skjermen langs Omkjøringsvegen er fra 1991, og trafikken er mer enn doblet. Boligene, Nardo skole og barnehagen ligger tett på. Dette er hva som er avgjort, hva som gjenstår, og hvor kildene står.</p>
+    <h1>Ny og bedre støyskjerm på Nardo</h1>
+    <p>Det er tildelt penger til planlegging ved Nardo skole og barnehage. Vi ber om at boligene langs resten av strekninga tas med.</p>
   </div>
   <div class="zones" aria-hidden="true"><span style="background:#f2ee4e"></span><span style="background:#f7c96b"></span><span style="background:#f2343c"></span><span style="background:#a63fc2"></span><span style="background:#5b7fd6"></span></div>
 </header>
 
+<section aria-labelledby="na">
+  <h2 id="na">Dette haster før 29. januar</h2>
+  <div class="facts">
+    <div class="kpi"><b>3 mill. kr tildelt</b><span>av Miljøpakkens programråd til planlegging ved Nardo skole og barnehage. Boligene er ikke nevnt.</span></div>
+    <div class="kpi"><b>Boligene mangler</b><span>Fylkestinget vedtok 10.12 punktet <q>Støyskjermende tiltak ved Omkjøringsvegen</q>, uten strekning, boliger eller beløp.</span></div>
+    <div class="kpi"><b>29. januar 2027</b><span>samordner partene i Miljøpakken handlingsprogrammet for 2027-2030. Bygging av skjermen er ikke vedtatt eller finansiert.</span></div>
+  </div>
+  <span class="src">Kilder: <a href="https://miljopakken.ams3.digitaloceanspaces.com/wp-content/uploads/2026/10/06073103/Moteinnkalling-KU-12.-oktober.pdf#page=2" target="_blank" rel="noopener">innkalling til kontaktutvalget 12.10.2026, s. 2</a>, <a href="/#status">Status</a> og <a href="/#veien">Saksgang</a>.</span>
+</section>
+
+<figure class="strekning">
+  <div class="kartboks">
+    <img src="/kart-strekninga.jpg" width="1208" height="544" alt="Kart over E6 Omkjøringsvegen fra Nidarvoll til Moholtlia, med boliger på begge sider og Nardo skole og barnehage nord for vegen.">
+    <svg viewBox="0 0 1208 544" aria-hidden="true">
+      <path d="M100 461 L155 445 L295 412 L380 365 L470 295 L550 235 L625 178 L700 135 L750 114 L820 100 L900 116 L975 144 L1050 168 L1110 167" fill="none" stroke="#e8a400" stroke-opacity=".62" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="555" cy="158" rx="62" ry="50" fill="none" stroke="#0b4f8a" stroke-width="6" stroke-dasharray="12 8"/>
+      <g text-anchor="middle">
+        <text x="118" y="522">Nidarvoll</text>
+        <text x="1095" y="228">Moholtlia</text>
+        <text x="790" y="58">Nardokrysset</text>
+        <text x="395" y="72">Skole og barnehage</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Markeringa viser omtrent hvor vi ber om utredning. Trasé, lengde og høyde er ikke bestemt. Kart: &copy; <a href="https://www.kartverket.no" target="_blank" rel="noopener">Kartverket</a>.</figcaption>
+</figure>
+
 <section aria-labelledby="tall">
-  <span class="eyebrow">1 · Tallene</span>
-  <h2 id="tall">Skjermen er 35 år, støyen er høy</h2>
+  <h2 id="tall">Støyen</h2>
   <div class="kpis">
-    <div class="kpi"><b>35 år</b><span>gammel er dagens skjerm, satt opp 1991.</span></div>
-    <div class="kpi"><b>47 200</b><span>kjøretøy i døgnet i 2025. I 1990 var det 21 580.</span></div>
-    <div class="kpi"><b>600+</b><span>personer med over 60 dB ved boligen, ifølge kommunens handlingsplan (2013) og Statens vegvesen (2018).</span></div>
-    <div class="kpi"><b>69-71 dB</b><span>beregnet ved fasaden (døgnekvivalent, EFLA 2025) i Njords veg. Tilbudsforespørselen 2021: mål 55 dB for uteareal, tiltak vurderes over 60 dB.</span></div>
+    <div class="kpi"><b>69-71 dB</b><span>ved fasaden i Njords veg, døgnekvivalent. Beregnet for 2027, EFLA for Statens vegvesen.</span></div>
+    <div class="kpi"><b>600+</b><span>personer med over 60 dB ved boligen (kommunens handlingsplan 2013, Statens vegvesen 2018).</span></div>
+    <div class="kpi"><b>47 200</b><span>kjøretøy i døgnet i 2025, mot 21 580 i 1990.</span></div>
+    <div class="kpi"><b>35 år</b><span>gammel er skjermen forbi boligene, satt opp i 1991.</span></div>
   </div>
-
-  <div class="card">
-    <h3>Støynivå i desibel</h3>
-    <div class="gauge" role="img" aria-label="Skala i desibel fra 45 til 80. Tilbudsforespørselen 2021: mål for uteareal 55 dB, tiltak vurderes over 60 dB. Beregnet støy ved fasaden i Njords veg er 69 til 71 dB døgnekvivalent.">
-      <div class="track" aria-hidden="true">
-        <i style="width:28.57%;background:var(--line)"></i><i style="width:14.29%;background:#f2ee4e"></i><i style="width:14.29%;background:#f7c96b"></i><i style="width:14.29%;background:#f2343c"></i><i style="width:14.29%;background:#a63fc2"></i><i style="width:14.29%;background:#5b7fd6"></i>
-      </div>
-      <div class="mark" style="left:28.57%;top:0" aria-hidden="true">Mål: 55 dB</div>
-      <div class="range" style="left:68.57%;width:5.71%" aria-hidden="true"></div>
-      <div class="mark" style="left:71.43%;top:0" aria-hidden="true">I dag: 69-71 dB</div>
-      <div class="ticks" aria-hidden="true"><span>45</span><span>50</span><span>55</span><span>60</span><span>65</span><span>70</span><span>75</span><span>80</span></div>
-    </div>
-    <p>Fargene følger kommunens støykart. Husveggene er fasadenivå, målet gjelder uteareal, så de to er ikke samme måling.</p>
-    <span class="src">Kilder: <a href="/#db">Støynivå</a> og <a href="/#tall">Strekninga i tall</a> på hovedsida.</span>
-  </div>
-
-  <div class="card">
-    <h3>Kjøretøy i døgnet forbi Nardo</h3>
-    <div class="bars" role="img" aria-label="Årsdøgntrafikk forbi Nardo: 21 580 i 1990, 31 195 i 2004, 47 200 i 2025, og 53 170 i Statens vegvesens beregninger for 2027.">
-      <div class="bar"><span>1990</span><div class="t"><div class="f" style="width:41%">21 580</div></div></div>
-      <div class="bar"><span>2004</span><div class="t"><div class="f" style="width:59%">31 195</div></div></div>
-      <div class="bar"><span>2025</span><div class="t"><div class="f" style="width:89%">47 200</div></div></div>
-      <div class="bar"><span>2027</span><div class="t"><div class="f future" style="width:100%">53 170</div></div></div>
-    </div>
-    <p>Trafikken er mer enn doblet siden skjermen kom. 2027-tallet er det Statens vegvesens støyberegninger bruker forbi Njords veg 1-19A.</p>
-    <span class="src">Kilde: Statens vegvesen, historisk årsdøgntrafikk, Vegkart 2025 og støyberegningene for 2027. Se <a href="/#tall">hovedsida</a> for lenker.</span>
-  </div>
+  <span class="src">Kilder: <a href="/#db">Støynivå</a> og <a href="/#tall">Strekninga i tall</a> på hovedsida.</span>
 </section>
 
-<section aria-labelledby="gar">
-  <span class="eyebrow">2 · Avgjort og gjenstår</span>
-  <h2 id="gar">Bystyret har bedt om planlegging av skjerm, nå er det de andre partene</h2>
-  <p>Innbyggerforslaget er naboenes forslag om ny skjerm, lagt fram på <a href="https://minsak.no/sak/3665" target="_blank" rel="noopener">minsak.no</a> og behandlet av kommunen i 2026.</p>
-  <p>Bystyret vedtok 19.11 enstemmig at byrådet skal foreslå at prosjektering og planlegging av støyskjerm for hele strekninga, også forbi boligene, tas inn i Miljøpakkens handlingsprogram 2027-2030, og at byrådet skal anmode Statens vegvesen som veieier om å finansiere nødvendige tiltak. Det er et vedtak om å be og foreslå, ikke et vedtak om å bygge. Bare tiltak som alle partene slutter seg til, tas inn i handlingsprogrammet.</p>
-  <p>I fylkesdirektørens forslag til handlingsprogram står bare <q>Støyskjerm Nardo skole</q>, med 3 mill. kr i 2027. Boligene er ikke med. Fylkestinget vedtok 10.12 fylkesutvalgets innstilling med det nye punktet, som ikke nevner strekning, boliger eller beløp.</p>
-  <ol class="tl" style="list-style:none">
-    <li><b>1991</b>Dagens skjerm settes opp da vegen får fire felt.</li>
-    <li><b>2013 og 2018</b>Kommunens handlingsplan (2013) og Statens vegvesen (2018) anslår over 600 personer med støy over 60 dB ved boligen.</li>
-    <li><b>17.08.2026</b>Forretningsutvalget sender innbyggerforslaget enstemmig videre.</li>
-    <li><b>19.11.2026</b>Bystyret ber enstemmig om planlegging av skjerm for hele strekninga.</li>
-    <li><b>24.11.2026</b>Fylkesutvalget tar inn punktet “Støyskjermende tiltak ved Omkjøringsvegen” i innstillinga til fylkestinget (13 mot 1).</li>
-    <li><b>03.12.2026</b>Skriftlig spørsmål 15:892 til samferdselsministeren om at staten bidrar til planlegging og finansiering. Besvart 09.12.2026.</li>
-    <li><b>09.12.2026</b>Høyres medlemmer i samferdselskomiteen ber i budsjettinnstillinga regjeringa følge bystyrets oppmoding (ikke et vedtak).</li>
-    <li><b>10.12.2026</b>Fylkestinget vedtar innstillinga med punktet “Støyskjermende tiltak ved Omkjøringsvegen” (51 mot 7).</li>
-    <li><b>15.12.2026</b>Kommunen søker Statens vegvesen om midlertidig 60 km/t, finansiering av støytiltak og støymåling. Statens vegvesen skrev 17.12 at de ennå ikke hadde mottatt anmodningen.</li>
-    <li><b>16.12.2026</b>Kontaktutvalget behandlet støyskjerm ved Omkjøringsvegen, ifølge Miljøpakkens sekretariat. Saken behandles i KU 29. januar.</li>
-    <li><b>17.12.2026</b>Statens vegvesen svarer at forprosjektet ved Nardo skole ikke er startet, og at det avhenger av bestillinga om boligene beregnes. Om finansiering viser de til det de skrev i 2024, at skjermer som gir bedre støyforhold enn i dag, må finansieres gjennom Miljøpakken.</li>
-    <li class="nowline">Kommer</li>
-    <li class="next"><b>28.01.2027</b>Bystyret vedtar Trondheims innspill til handlingsprogrammet.</li>
-    <li class="next"><b>29.01.2027</b>Partene samordner handlingsprogrammet i Kontaktutvalget.</li>
-  </ol>
-  <span class="src">Kilder: <a href="/#status">Status</a> og <a href="/#veien">Saksgang</a> på hovedsida, med lenker til protokoller og saksframlegg. Spørsmålet: <a href="/#skriftlige">Skriftlige spørsmål på Stortinget</a>.</span>
-</section>
-
-<section aria-labelledby="motstrid">
-  <span class="eyebrow">3 · I deres egne ord</span>
-  <h2 id="motstrid">Tre ting som er skrevet av partene selv</h2>
-
-  <div class="contra">
-    <h3>Vegvesenet og byrådet skrev selv at boligene trenger ny skjerm</h3>
-    <div class="pair">
-      <div class="say"><small><a href="/dok/SVV_innspill_handlingsplan_stoy_2024-2029.pdf#page=11" target="_blank" rel="noopener">Statens vegvesen, innspill til kommunens handlingsplan, 19.06.2024</a></small><q>“E6 Nidarvoll - Moholtlia. Utskifting til ny og bedre støyskjerm vil kunne gi mange av beboerne i området bedre støyforhold utendørs og innendørs samt at Nardo skole og barnehager i området vil forbedre støysituasjonen i uteområdene.”</q></div>
-      <div class="say"><small><a href="https://trondheim.kommune.no/contentassets/cba566a94eb94d98af0d5bb59d905137/cmhbyh3n3cux70px3g0p00hkq.pdf#page=3" target="_blank" rel="noopener">Byrådet i Trondheim, saksframlegg 28.10.2025, s. 3</a></small><q>“Strekningen har støyskjerm i dag, men på grunn av økt trafikk er skjermen for lav til at den gir tilstrekkelig skjerming for skolen, barnehagen og store boligområder.”</q></div>
-      <div class="say alt"><small><a href="https://miljopakken.ams3.digitaloceanspaces.com/wp-content/uploads/2026/10/06073103/Moteinnkalling-KU-12.-oktober.pdf#page=2" target="_blank" rel="noopener">Miljøpakkens programråd, 28.09.2026, gjengitt i kontaktutvalgets innkalling 12.10.2026, s. 2</a></small><span>3 mill. kr i bompenger til planlegging ved Nardo skole og barnehage. Boligene er ikke nevnt.</span></div>
-    </div>
-    <p class="more"><a href="/#m-boligene">Les mer og se kilder</a></p>
+<section aria-labelledby="boligene">
+  <h2 id="boligene">Vegvesenet og byrådet har selv pekt på boligene</h2>
+  <div class="pair">
+    <div class="say"><small><a href="/dok/SVV_innspill_handlingsplan_stoy_2024-2029.pdf#page=11" target="_blank" rel="noopener">Statens vegvesen, innspill til kommunens handlingsplan, 19.06.2024</a></small><q>“E6 Nidarvoll - Moholtlia. Utskifting til ny og bedre støyskjerm vil kunne gi mange av beboerne i området bedre støyforhold utendørs og innendørs samt at Nardo skole og barnehager i området vil forbedre støysituasjonen i uteområdene.”</q></div>
+    <div class="say"><small><a href="https://trondheim.kommune.no/contentassets/cba566a94eb94d98af0d5bb59d905137/cmhbyh3n3cux70px3g0p00hkq.pdf#page=3" target="_blank" rel="noopener">Byrådet i Trondheim, saksframlegg 28.10.2025, s. 3</a></small><q>“Strekningen har støyskjerm i dag, men på grunn av økt trafikk er skjermen for lav til at den gir tilstrekkelig skjerming for skolen, barnehagen og store boligområder.”</q></div>
   </div>
-
-  <div class="contra">
-    <h3>Oslo rehabiliterer skjermer, Nardo mangler budsjett</h3>
-    <div class="pair">
-      <div class="say"><small><a href="https://www.oslo.kommune.no/get-file/985228/aa79af9ddbc4d81aeeb811f15554e8ea212f1545624f9a4e83afa900a580bce1#page=15" target="_blank" rel="noopener">Statens vegvesen, Handlingsplan mot støy i Oslo 2024-2029, s. 15</a></small><q>“Rehabilitering av eldre støyskjermer er derfor et viktig innsatsområde for Statens vegvesen.”</q></div>
-      <div class="say alt"><small><a href="/dok/SVV_brev_30-10-2026_26-199383-30.pdf#page=3" target="_blank" rel="noopener">Statens vegvesen, 30.10.2026, s. 3</a></small><span>Ved Nardo har de ikke “budsjettmessig grunnlag eller forankring i NTP for å kunne bidra til finansiering av en ny støyskjerm på strekningen”.</span></div>
-    </div>
-    <p class="more">Kildene sier rehabilitering og utbedring, ikke høyere skjermer. Ved Nardo trengs en ny og bedre støyskjerm. <a href="/#m-rehab">Les mer og se kilder</a></p>
-  </div>
-
-
-  <div class="contra">
-    <h3>Miljøpakkens egen evaluering: støyen er forverret</h3>
-    <div class="pair">
-      <div class="say"><small><a href="https://miljopakken.ams3.digitaloceanspaces.com/wp-content/uploads/2026/06/09085229/Sak-22-Evalueringsrapport-Miljopakken-2025.pdf#page=23" target="_blank" rel="noopener">Miljøpakken, evaluering av måloppnåelse 2025, s. 23 (samme konklusjon i 2023 og 2024)</a></small><q>“Samtidig viser beregninger i Trondheim kommune at støy fra vegtrafikk er forverret i perioden 2017-2022.”</q></div>
-    </div>
-    <p class="more">Beregningene gjelder hele Trondheim, ikke bare Nardo. Målet er et felles mål i byvekstavtalen, ikke et krav i forskrift. <a href="/#m-eval">Les mer og se kilder</a></p>
-  </div>
+  <p>Kommunens <a href="https://digdem.blob.core.windows.net/trondheim-elements/cli2v0nfr001501nm6pq6bnoq-oznns24c33d9jba4d7vmsp.pdf" target="_blank" rel="noopener">støyrapport</a> beregner at Miljøpakkens mål kan nås ved de aller fleste boligene med høyere eller nye skjermer.</p>
 </section>
 
 <section aria-labelledby="krav">
-  <span class="eyebrow">4 · Hva vi ber om</span>
   <div class="ask">
-    <h2 id="krav" style="margin:0">Ny støyskjerm for hele strekninga Nidarvoll-Moholtlia</h2>
-    <p>Vi ber fylket, staten og de andre partene i Miljøpakken om å slutte seg til at planlegging av ny skjerm for hele strekninga, også forbi boligene, tas inn i handlingsprogrammet 2027-2030. Planlegginga må ha bygging som mål. Hva skjermen vil koste, og hvor mye den demper, er det planlegginga skal avklare. Kommunens egen <a href="https://digdem.blob.core.windows.net/trondheim-elements/cli2v0nfr001501nm6pq6bnoq-oznns24c33d9jba4d7vmsp.pdf" target="_blank" rel="noopener">støyrapport</a> beregner at Miljøpakkens mål kan nås ved de aller fleste boligene med høyere eller nye skjermer.</p>
-    <p>Det holder ikke å bytte bordene i dagens skjerm. Da Statens vegvesen planla å skifte skjermene i 2017, konkluderte de med at ny skjerm på <q>eksisterende fundamentering og bæresystem</q> ikke ville gi <q>planlagt effekt i forhold til støy</q>, og at <q>utforming og høyde på skjerm [må] endres vesentlig</q>. <a href="/dok/SVV_epost_21-08-2017_17-34060-20.pdf" target="_blank" rel="noopener">Kilde: Statens vegvesen, e-post 21.08.2017</a></p>
-    <p>Miljøpakken har gjort dette før. Kommunens Klima- og miljøenhet skriver at Miljøpakken har finansiert skjermer blant annet for <q>boligers uteområde langs Utleirvegen</q> og <q>Okstadbakken</q>: <q>Disse prosjektene er prioritert etter at beregninger har vist at store deler av uteområdene har lydnivå over 60 dB.</q> <a href="https://digdem.blob.core.windows.net/trondheim-elements/cm1sxgyuz037j01nm6gsz714z-dcxqbwc1z8pyn454pjwj.pdf#page=4" target="_blank" rel="noopener">Kilde: Klima- og miljøenhetens notat 27.10.2026, s. 1, vedlegg til byrådets tilleggsnotat</a></p>
-    <p>Til skjermen står ber vi om midlertidig 60 km/t, som et eget tiltak.</p>
-    <div class="btns">
-      <a class="btn" href="/">Hele saksmappa med kilder</a>
-    </div>
+    <h2 id="krav" style="margin:0">Dette ber vi om</h2>
+    <p>Vi ber fylket, staten og de andre partene i Miljøpakken ta inn prosjektering og planlegging av ny og bedre støyskjerm for hele strekninga Nidarvoll-Moholtlia, også forbi boligene, i handlingsprogrammet for 2027-2030. Planlegginga må ha bygging som mål. Bystyret ba enstemmig om dette 19.11.2026.</p>
+    <p>Til skjermen står ber vi om midlertidig 60 km/t, som et eget tiltak. Kommunen søkte Statens vegvesen 15.12.2026.</p>
   </div>
 </section>
 
