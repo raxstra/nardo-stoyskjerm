@@ -31,6 +31,8 @@
 .hjem{color:#c9d5e2;font:500 14px "IBM Plex Mono",monospace;white-space:nowrap}header{border-bottom:5px solid;border-image:linear-gradient(90deg,#f2ee4e 0 20%,#f7c96b 20% 40%,#f2343c 40% 60%,#a63fc2 60% 80%,#5b7fd6 80%) 1}
 input[type=checkbox]{width:18px;height:18px;vertical-align:-4px;accent-color:#0b4f8a}
 @media(max-width:840px){header{flex-wrap:wrap;gap:4px 10px}.hjem{width:100%;font-size:13px}.tools button{min-width:42px;min-height:42px}}
+.skille{font-weight:600;font-size:14px;margin-left:8px}.cases[hidden]{display:none}.ekstra{background:#f7f9fb}.ekstra .skille{margin-left:0}#mer{margin-left:auto;border-style:dashed}#om{margin:0;padding:8px 20px;font-size:15px;background:#fff;border-bottom:1px solid #d6dce3;min-height:39px}.trio b i{margin-right:4px}
+@media(max-width:840px){.cases{display:flex}.cases button,.cases button:first-of-type{flex:1 1 auto;font-size:14px;min-height:42px;padding:6px 8px}.cases button:first-of-type{flex-basis:100%}.ekstra button:first-of-type{flex-basis:auto}.skille{flex-basis:100%;margin:2px 4px 0}#om{padding:8px 12px;font-size:14px}#mer{margin-left:0}}
 </style>
 </head>
 <body>
@@ -38,17 +40,20 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:-4px;accent-color:#0b
 <header><a class=hjem href="/">&larr; Til hovedsida</a><b>Støykart E6, hus for hus</b><span>Nidarvoll til Moholt</span><button onclick="el('info').showModal()">Om tallene</button></header>
 <nav><div id=find><input type=search id=q placeholder="Søk etter adresse eller bygningsnummer" aria-label="Adresse eller bygningsnummer" autocomplete=off><div id=hits></div></div>
 <label>Fra E6 <select id=range><option>100 m</option><option>150 m</option><option selected>200 m</option><option>250 m</option></select></label>
-<select id=filter aria-label="Støy ved vegg"><option value=0>Alle bygg</option><option value=55>Vegg ≥55 dB</option><option value=60>Vegg ≥60 dB</option><option value=65>Vegg ≥65 dB</option><option value=70>Vegg ≥70 dB</option><option value=75>Vegg ≥75 dB</option><option value=-1>Uten sone</option></select>
+<select id=filter aria-label="Støynivå"><option value=0>Alle bygg</option><option value=55>Fra 55 dB</option><option value=60>Fra 60 dB</option><option value=65>Fra 65 dB</option><option value=70>Fra 70 dB</option><option value=75>Fra 75 dB</option><option value=-1>Mangler data</option></select>
 <select id=area aria-label=Område><option>Hele strekninga</option><option>Ved Nardokrysset</option><option>Uten Nardokrysset</option><option>Nordsida</option><option>Sørsida</option></select>
-<select id=layer aria-label=Bakgrunn><option>Kun bygg · vegg 4 m</option><option>Soner · vegg 4 m</option><option>Soner og bygg · ute 1,5 m</option><option>Kun bygg · ute 1,5 m</option><option>Sammenlign tiltak · ute</option></select></nav><div class=cases><em>Uteareal · 1,5 m</em><button onclick="scenario(0)">I dag</button><button onclick="scenario(1)">60 km/t</button><button onclick="scenario(2)">Nye støyskjermer</button><button onclick="scenario(3)">Sammenlign tiltak</button><small>Separate beregninger · veggkartet er uendret</small></div>
+</nav><div class=cases><button data-v=0>Ved husveggen</button><span class=skille>Ute ved huset:</span><button data-v=1>I dag</button><button data-v=2>60 km/t</button><button data-v=3>Nye støyskjermer</button><button id=mer aria-expanded=false aria-controls=ekstra>Flere tall</button></div>
+<div class="cases ekstra" id=ekstra hidden><span class=skille>Areal over 60 dB:</span><button data-v=4>I dag</button><button data-v=5>60 km/t</button><button data-v=6>Nye støyskjermer</button><button data-v=7>Sammenlign tiltakene</button></div>
+<p id=om role=status></p>
 <main><div id=map><canvas aria-label="Kart over beregnet vegtrafikkstøy. Bruk søkefeltet for å åpne et bygg."></canvas><div class=tools><button id=plus aria-label="Zoom inn">+</button><button id=minus aria-label="Zoom ut">−</button><button id=home title="Vis hele strekninga" aria-label="Vis hele strekninga">⌂</button></div><div id=tip></div><div class=legend id=legend></div></div>
-<aside><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:12px"><span style="border-bottom:5px solid #5c6f82">Ramper</span><label><input type=checkbox id=walls8> Vis skjermer i blått</label></div><div id=sheet aria-live=polite></div><button id=download>Last ned utvalget som CSV</button></aside></main>
+<aside><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:12px"><span style="border-bottom:5px solid #5c6f82">Ramper</span><label id=sonevalg><input type=checkbox id=zonesw> Vis støysonene</label><label><input type=checkbox id=walls8> Vis støyskjermene (blå)</label></div><div id=sheet aria-live=polite></div><button id=download>Last ned utvalget som CSV</button></aside></main>
 <dialog id=info><button style="float:right" onclick="this.parentElement.close()">Lukk</button>
 <em>Metode og kilder</em><h2>Slik er kartet laget</h2>
 <p>Alt er beregnet støy fra veitrafikk utendørs (Lden i dB), ikke målinger. Lden er et gjennomsnitt for året der støy om kvelden og natta teller ekstra. Andre veier enn E6 bidrar også, særlig ved Nardokrysset. Opptellinga er vår egen.</p>
 <h3>Ved husveggen, 4 meter over bakken</h3><p>Fargen viser den høyeste støysonen som berører huset, altså det mest utsatte stedet på veggen. Det er ikke et gjennomsnitt. Sonene kommer fra <a href="https://kartkatalog.miljodirektoratet.no/Dataset/Details/1006" target="_blank" rel="noopener">den strategiske støykartlegginga fra 2022</a>, med trafikk fra 2019 framskrevet til 2021. Innen 200 meter fra midten av E6 viser kartet 495 bygg.</p>
-<h3>Uteområdet, 1,5 meter over bakken</h3><p>Tallet er arealet over 60 dB på egen tomt innen 10 meter fra huset. 169 av 436 boligbygg har minst 4 m² slikt areal i dag, 130 med 60 km/t og 95 med nye støyskjermer. Areal som ligger nær flere hus, er bare telt én gang. Arealet kan være hage eller innkjørsel, og 15 bygg mangler kartdekning.</p><p>Arealet er regnet ut fra tegningene i støyrapporten Brekke &amp; Strand Akustikk AS laget for Trondheim kommune, <a href="https://digdem.blob.core.windows.net/trondheim-elements/cli2v0nfr001501nm6pq6bnoq-oznns24c33d9jba4d7vmsp.pdf" target="_blank" rel="noopener">AKU-01, 18.11.2026</a>: X001 og X002 (i dag, 70 km/t), X101 og X102 (60 km/t) og X201 og X202 (nye støyskjermer, 70 km/t). 60 km/t og nye støyskjermer er beregnet hver for seg, ikke samlet. Rapporten kaller skjermene “endrede”, men skriver at det mest sannsynlig må bygges helt nye (s. 10). Den vurderer ikke teknisk gjennomførbarhet og har ingen kostnadsoverslag.</p>
-<h3>Hvorfor kan veggen ha mer støy enn hagen?</h3><p>Fire meter over bakken kan lyden nå veggen over skjermen. Nede på plenen kan skjermen stå mellom deg og trafikken. De to beregningene er fra ulike år og har med ulike veier, så de kan ikke sammenlignes direkte.</p>
+<h3>Ute ved huset, 1,5 meter over bakken</h3><p>Fargen viser den høyeste støysonen på egen tomt inntil 10 meter fra huset, også når sonen bare dekker en liten del av tomta. “I dag”, “60 km/t” og “Nye støyskjermer” gjelder samme sted og bruker samme farger, så de kan sammenlignes direkte. Arealet kan være hage eller innkjørsel.</p>
+<h3>Flere tall</h3><p>Her er det størrelsen på området med over 60 dB som teller. 169 av 436 boligbygg har minst 4 m² slikt areal i dag, 130 med 60 km/t og 95 med nye støyskjermer. I disse tallene er areal som ligger nær flere hus, bare telt én gang. 15 bygg mangler kartdekning.</p><p>Støysonene og arealet ute er hentet fra tegningene i støyrapporten Brekke &amp; Strand Akustikk AS laget for Trondheim kommune, <a href="https://digdem.blob.core.windows.net/trondheim-elements/cli2v0nfr001501nm6pq6bnoq-oznns24c33d9jba4d7vmsp.pdf" target="_blank" rel="noopener">AKU-01, 18.11.2026</a>: X001 og X002 (i dag, 70 km/t), X101 og X102 (60 km/t) og X201 og X202 (nye støyskjermer, 70 km/t). 60 km/t og nye støyskjermer er beregnet hver for seg, ikke samlet. Rapporten kaller skjermene “endrede”, men skriver at det mest sannsynlig må bygges helt nye (s. 10). Den vurderer ikke teknisk gjennomførbarhet og har ingen kostnadsoverslag.</p>
+<h3>Hvorfor kan veggen ha mer støy enn hagen?</h3><p>Fire meter over bakken kan lyden nå veggen over skjermen. Nede på plenen kan skjermen stå mellom deg og trafikken. De to beregningene er fra ulike år og har med ulike veier. Sammenlign derfor “Ute i dag” med tiltakene, ikke med husveggen.</p>
 <h3>Avstander</h3><p>Avstandene er målt i kartet, fra huset til senterlinja i nærmeste kjørebane eller rampe og til nærmeste støyskjerm. Vegkanten er anslått.</p>
 <h3>Kilder</h3><p>Støysoner: inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Miljødirektoratet. Veier og støyskjermer: data under NLOD tilgjengeliggjort av Statens vegvesen (NVDB). Adresser, bygninger og tomter: © Kartverket. Husomriss og støyflater i 1,5 meters høyde: Brekke &amp; Strand Akustikk AS, AKU-01.</p>
 <p>Er noe feil på huset ditt? Skriv til <a href="mailto:stoyskjerm.nardo@gmail.com">stoyskjerm.nardo@gmail.com</a>.</p></dialog>
@@ -56,6 +61,7 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:-4px;accent-color:#0b
 <script>
 
 const el=id=>document.getElementById(id),c=document.querySelector('canvas'),ctx=c.getContext('2d'),colors={0:'#87928e',50:'#7fc08a',55:'#f2ee4e',60:'#f5b041',65:'#f2343c',70:'#a63fc2',75:'#3f63c8'},bins=[50,55,60,65,70,75],fmt=n=>n?n===75?'75+':n+'-'+(n+5):'Uavklart',dot=n=>'<i style="background:'+colors[n]+'"></i>',dec=n=>n.toLocaleString('nb-NO'),row=(a,b)=>'<div class=row><span>'+a+'</span><b>'+b+'</b></div>';
+const GRA='#a9b1ba',nivaa=o=>mode<2?o.wall||-1:o.kl?o.kl[sc]:-1,farge=o=>{let n=nivaa(o);return n<0?GRA:colors[Math.max(50,n)]};
 let W,H,S,X,Y,min,chosen=null,shown=[],subset=[],mode=0,rad=200;
 const screen=([x,y])=>[(x-X)*S+W/2,(y-Y)*S+H/2],world=(x,y)=>[X+(x-W/2)/S,Y+(y-H/2)/S];
 function line(pts){for(let i=0;i<pts.length;i++){let [x,y]=pts[i];if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)}}
@@ -66,7 +72,7 @@ const streets=[0,1,2,3,4].map(t=>{let p=new Path2D();for(let [v,pts] of D.roads)
 function paint(){
 ctx.setTransform(c.width/W,0,0,c.height/H,0,0);ctx.fillStyle='#f1f3f5';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H/2);ctx.scale(S,S);ctx.translate(-X,-Y);ctx.lineJoin=ctx.lineCap='round';
 ctx.fillStyle='#e3edf6';ctx.fill(D.band[rad],'evenodd');
-if(mode===1||mode===2){let table=mode===1?D.zone:D.actions[sc];ctx.globalAlpha=.5;for(let n of bins){ctx.fillStyle=(mode===2&&n===50)?'#fff':colors[n];ctx.fill(table[n],'evenodd')}ctx.globalAlpha=1}
+if(mode===1||mode===2){let table=mode===1?D.zone:D.actions[sc];ctx.globalAlpha=.5;for(let n of bins){ctx.fillStyle=colors[n];ctx.fill(table[n],'evenodd')}ctx.globalAlpha=1}
 ctx.lineWidth=1/S;ctx.setLineDash([4/S,4/S]);ctx.strokeStyle='#6b86a0';ctx.stroke(D.band[rad]);ctx.setLineDash([])
 for(let i of [0,1,2]){
  ctx.lineWidth=[6,5,8][i]+1.2/S;ctx.strokeStyle=mode?'#6e766d65':'#cdd5cd';ctx.stroke(streets[i]);
@@ -87,7 +93,7 @@ if(chosen&&D.lots[chosen.lot]){ctx.strokeStyle='#0b4f8a';ctx.lineWidth=2/S;ctx.s
 for(let o of D.items){
 let [x,y]=screen(o.xy);if(x < -o.r*S-6||x>W+o.r*S+6||y < -o.r*S-6||y>H+o.r*S+6)continue
 let sel=o===chosen,show=o.show||sel;
-ctx.fillStyle=!show?'#d0d4cf':mode>=3?(!o.sc?'#c1c8c4':mode===4?cmpColors[cmp(o)]:(o.dek.startsWith('Ukjent')?'#999':o.sc[sc]>=4?'#ae3425':'#fffdf1')):mode===2&&o.wall?'#fffdf1':mode===1&&o.wall?'rgba(255,255,255,.16)':colors[o.wall];ctx.strokeStyle=sel?'#072728':show?'#394741':'#b5bcb8';ctx.lineWidth=(sel?3:show?.75:.4)/S;
+ctx.fillStyle=!show?'#d0d4cf':mode===4?cmpColors[cmp(o)]:mode===5?(o.kl[sc]<0?GRA:o.sc[sc]>=4?'#ae3425':'#fff'):farge(o);ctx.strokeStyle=sel?'#072728':show?'#394741':'#b5bcb8';ctx.lineWidth=(sel?3:show?.75:.4)/S;
 if(o.p){ctx.fill(o.p);ctx.stroke(o.p)}else{ctx.beginPath();ctx.arc(...o.xy,Math.max(3/S,3),0,7);ctx.fill();ctx.stroke()}
 if(sel){ctx.beginPath();ctx.arc(...o.xy,Math.max(15/S,o.r+3),0,7);ctx.strokeStyle='#fff';ctx.lineWidth=5/S;ctx.stroke();ctx.lineWidth=2/S;ctx.strokeStyle='#0b4f8a';ctx.stroke()}
 }
@@ -99,23 +105,25 @@ if(S>2.7)for(let o of shown){let [x,y]=screen(o.xy);if(x<5||x>W-5||y<0||y>H)cont
 let m=[500,200,100,50,20,10,5,2,1].find(n=>n*S<105)||1;ctx.fillStyle='#17202b';ctx.fillRect(15,17,m*S,3);ctx.textAlign='left';ctx.font='bold 12px system-ui';ctx.fillText(m+' m',15,35)
 }
 function home(){X=980;Y=645;S=min;paint()}
-function size(){document.documentElement.style.setProperty('--top',document.querySelector('.cases').getBoundingClientRect().bottom+'px');W=c.clientWidth;H=c.clientHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;min=Math.min(W/2450,H/1330);if(!S||!chosen)home();else paint()}
+function size(){document.documentElement.style.setProperty('--top',el('om').getBoundingClientRect().bottom+'px');W=c.clientWidth;H=c.clientHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;min=Math.min(W/2450,H/1330);if(!S||!chosen)home();else paint()}
 function zoom(f,x=W/2,y=H/2){let [a,b]=world(x,y);S=Math.max(min*.75,Math.min(20,S*f));X=a-(x-W/2)/S;Y=b-(y-H/2)/S;paint()}
 function moved(o){return o.shifts&&o.shifts.some(n=>n!==o.wall)}
-const cases=['Dagens situasjon','60 km/t','Nye støyskjermer'],short=['Dagens','60 km/t','Nye støyskjermer'];let sc=0
-let preferZones=false;
-const cmpNames=['Under 4 m² i dag','Under 4 m² med hvert tiltak for seg','Under 4 m² bare med nye støyskjermer','Minst 4 m² med hvert tiltak for seg','Under 4 m² bare ved 60 km/t','Uten felles nærareal'],cmpColors=['#f7f5e9','#65bdaa','#d29035','#a3341a','#576dbd','#999'];
+const cases=['Ute i dag','60 km/t','Nye støyskjermer'],short=['I dag','60 km/t','Nye støyskjermer'];let sc=0
+const cmpNames=['Under 60 dB i dag','Under 60 dB med hvert av tiltakene','Under 60 dB bare med nye støyskjermer','Over 60 dB med hvert av tiltakene','Under 60 dB bare med 60 km/t','Mangler data'],cmpColors=['#ffffff','#65bdaa','#d29035','#a3341a','#576dbd','#a9b1ba'];
 function cmp(o){return !o.sc?-1:o.dek.startsWith('Ukjent')?5:o.sc[0]<4?0:o.sc[2]>=4?(o.sc[1]>=4?3:4):o.sc[1]>=4?2:1}
-function outside(o){return !o.sc?'Uten tiltaksdata':mode===4?cmpNames[cmp(o)]:cmp(o)===5?cmpNames[5]:dec(+o.sc[sc].toFixed(2))+' m² over 60 dB'}
-function scenario(n){if(n<3)sc=n;el('layer').selectedIndex=n===3?4:preferZones?2:3;update(false)}
-function intro(o){return '<h2>'+(mode===4?'Sammenlign tiltak':cases[sc])+'</h2><p>Minst 4 m² over 60 dB på egen tomt innen 10 m, uten dobbelttelling. Lden i 1,5 m høyde. Hvert tiltak er beregnet for seg. Små treff og manglende dekning kan gi utslag.</p>'+(sc===2||mode===4?'<p>Nye støyskjermer er slik de er beregnet i støyrapporten Brekke &amp; Strand laget for Trondheim kommune i 2026.</p>':'')+(o?'<b>'+outside(o)+'</b>':mode===4?cmpNames.map((n,k)=>row(n,shown.filter(v=>cmp(v)===k).length+' bygg')).join(''):'')}
-
-
-
+let visning=0;
+const OM=['Høyeste støysone som berører husveggen, 4 meter over bakken.','Høyeste støysone på tomta inntil 10 meter fra huset, 1,5 meter over bakken. Slik det er i dag, med 70 km/t.','Samme sted og samme farger som “I dag”, men med 60 km/t på E6.','Samme sted og samme farger som “I dag”, men med nye støyskjermer slik Brekke &amp; Strand har beregnet dem.','Her teller størrelsen: Røde hus har minst 4 m² med over 60 dB på tomta inntil 10 meter fra huset i dag.','Røde hus har fortsatt minst 4 m² med over 60 dB nær huset med 60 km/t.','Røde hus har fortsatt minst 4 m² med over 60 dB nær huset med nye støyskjermer.','Hvilket tiltak får huset under 60 dB? Tiltakene er beregnet hver for seg. Under 60 dB betyr her at mindre enn 4 m² nær huset har mer.'];
+function velgVisning(v){visning=v;if(v)sc=v===7?0:(v-1)%3;if(v>3)merapen(true);update(false)}
+function merapen(b){el('ekstra').hidden=!b;el('mer').setAttribute('aria-expanded',b);el('mer').textContent=b?'Skjul flere tall':'Flere tall'}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>velgVisning(+b.dataset.v===visning?0:+b.dataset.v));
+el('mer').onclick=()=>{let b=el('ekstra').hidden;merapen(b);if(!b&&visning>3)velgVisning(0);size()};
+const ute=n=>n<0?'Mangler data':n<55?'Under 55 dB':fmt(n)+' dB';
+function intro(o){return '<h2>'+(mode===4?'Sammenlign tiltakene':(mode===5?'Areal over 60 dB · ':'')+cases[sc])+'</h2>'+(o?'':mode===4?cmpNames.map((n,k)=>row('<i style="border:1px solid #aaa;background:'+cmpColors[k]+'"></i>'+n,shown.filter(v=>cmp(v)===k).length+' bygg')).join(''):'')}
 function sqm(x){return !x?'0':x<0.1?'&lt;0,1':dec(Math.round(x*10)/10)}
 function trio(label,arr){return '<div class=trio><strong>'+label+'</strong>'+arr.map((x,i)=>'<div class="'+(mode!==4&&i===sc?'on':'')+'"><small>'+short[i]+'</small><b>'+x+'</b></div>').join('')+'</div>'}
-function sums(){return '<p>'+shown.length+' av 436 boligbygg. '+shown.filter(o=>cmp(o)===5).length+' uten felles nærareal. Veggfiltre gjelder bare veggkartet.</p>'+trio('Boligbygg med minst 4 m² over 60 dB',cases.map((_,i)=>shown.filter(o=>o.sc[i]>=4).length))+'<p>Illustrasjonen viser støysoner eller bygg. Velg et hus for å se arealet der.</p>'}
-function detail(o){return !o.sc?'<p>Utenfor tiltaksutvalget.</p>':row('Kartblad i AKU-01',o.blad===33?'X001 / X101 / X201':'X002 / X102 / X202')+row('Dekning',o.dek)+(cmp(o)===5?'':trio('Areal over 60 dB i m²',o.sc.map(n=>dec(+n.toFixed(3)))))}
+function sums(){return mode===4?'':mode===5?trio('Boligbygg med minst 4 m² over 60 dB',cases.map((_,i)=>shown.filter(o=>o.sc[i]>=4).length))+'<p class=muted>Velg et hus for å se arealet der.</p>':'<h3>Bygg i hver støysone</h3>'+stolper()+trio('Bygg med noe over 60 dB nær huset',cases.map((_,i)=>subset.filter(o=>o.kl[i]>=60).length))+'<p class=muted>Verste tilfelle: Den høyeste sonen teller, også når den bare dekker en liten del av tomta. Under “Flere tall” ser du hvor stort arealet er.</p>'}
+function stolper(){let ks=[50,55,60,65,70,75],f=k=>subset.filter(o=>nivaa(o)>=0&&Math.max(50,nivaa(o))===k).length,mx=Math.max(1,...ks.map(f)),t='';for(let k of ks)t+='<div class=count><span>'+dot(k)+(k===50?'Under 55':fmt(k))+'</span><div class=bar style="background:'+colors[k]+';width:'+100*f(k)/mx+'%"></div><b>'+f(k)+'</b></div>';let u=subset.filter(o=>nivaa(o)<0).length;return t+(u?row('Mangler data',u):'')}
+function detail(o){return !o.sc?'<p>Vi mangler beregning av uteområdet her.</p>':cmp(o)===5?'<p>Kartet mangler dekning ved dette huset.</p>':'<div class=trio><strong>Høyeste støysone ute, inntil 10 m fra huset</strong>'+o.kl.map((n,i)=>'<div class="'+(mode!==4&&mode>1&&i===sc?'on':'')+'"><small>'+short[i]+'</small><b><i style="border:1px solid #0004;background:'+colors[Math.max(50,n)]+'"></i>'+ute(n).replace(' dB','')+'</b></div>').join('')+'</div>'+trio('Areal over 60 dB i m²',o.sc.map(n=>n<1?(n>0.01?'under 1':'0'):dec(Math.round(n))))}
 
 
 
@@ -141,18 +149,18 @@ function panel(){
 let o=chosen,t='';
 if(!o){let n=subset.filter(a=>a.wall).length;
 t='<em>Høyeste sone ved veggen</em><h2>'+el('area').value+'</h2><div class=card><div class=big>'+shown.length+' bygg</div>'+'<span>'+el('filter').selectedOptions[0].text+' · innen '+rad+' m</span></div>'.replace(/^/,'')
-t+=row('Med veggtreff',n+' av '+subset.length)+row('Uten avklart sone',subset.length-n)
-t+='<hr><h3>Fordeling før støyfilter</h3>'
-for(let k of bins){let a=subset.filter(o=>o.wall===k).length;t+='<div class=count><span>'+dot(k)+fmt(k)+' dB</span><div class=bar style="background:'+colors[k]+';width:'+100*a/Math.max(1,...bins.map(v=>subset.filter(o=>o.wall===v).length))+'%"></div><b>'+a+'</b></div>'}
-t+='<p class=muted>Klikk på et hus eller søk etter en adresse. Zoom med hjul eller knappene. Grå bygg ligger utenfor utvalget eller mangler sone.</p>'
+t+=''
+t+='<hr><h3>Bygg i hver støysone</h3>'+stolper()
+t+='<p class=muted>Klikk på et hus eller søk etter en adresse. Zoom med hjul eller knappene. Grå bygg ligger utenfor utvalget eller mangler data.</p>'
 
 
 
 
 if(rad===250)t+='<div class=warn>Ufullstendig dekning i ytterkant. </div>'
-if(mode>=2)t=intro(null)+sums();
+if(mode>=2)t=intro(null)+sums()+'<p class=muted>Klikk på et hus eller søk etter en adresse.</p>';
 }else{
-t='<button id=back>‹ Tilbake til oversikt</button><h2>'+o.name+'</h2><small>Bygg '+o.id+(o.west?' · Nidarvoll':' · '+o.side+' · '+Math.round(o.dist)+' m fra E6s midtlinje')+'</small>'+(mode>=2?intro(o)+detail(o):'')+(o.west?'':'<div class=card><em>Vegg · 4 m · Lden</em><div class=big>'+dot(o.wall)+' '+fmt(o.wall)+(o.wall?' dB':'')+'</div>Høyeste sone inntil bygget</div>')
+t='<button id=back>‹ Tilbake til oversikt</button><h2>'+o.name+'</h2><small>Bygg '+o.id+(o.west?' · Nidarvoll':' · '+o.side+' · '+Math.round(o.dist)+' m fra E6s midtlinje')+'</small>'+(o.west?'':'<div class=card><em>Ved husveggen</em><div class=big>'+dot(o.wall)+' '+fmt(o.wall)+(o.wall?' dB':'')+'</div>Høyeste støysone, 4 meter over bakken</div>')
+t+=detail(o);
 if(!o.west&&o.touch!==undefined){
  t+=row('Vegg i høyeste sone',o.touch<.1?'Under 10 cm':dec(Math.round(o.touch*10)/10)+' m')+'<p class=muted>Turkis strek gjelder veggen i 4 m høyde, også når bakgrunnen viser tomta i 1,5 m. Lengden er omtrentlig.</p>'
  
@@ -160,28 +168,26 @@ if(!o.west&&o.touch!==undefined){
 if(o.near)t+='<small>Ved Nardokrysset. Flere veger bidrar.</small>'
 if(o.src){
 if(o.wall)t+=row('Andel av bygget i sonen',o.frac<.01?'Under 0,01 %':dec(o.frac)+' %')+row('Sone med størst areal',o.dom?fmt(o.dom)+' dB':'Uavklart')
-t+='<hr><h3>Dagens situasjon · tomt 1,5 m</h3>'
-if(o.mx){t+=row('Høyeste treff','Over '+o.mx+' dB')+row('Areal i øverste klasse',o.sz<0.1?'Under 0,1 m²':dec(Math.round(o.sz*10)/10)+' m²')+row('Inntil 10 m fra huset',o.local?'Over '+o.local+' dB':'Ingen kjente treff')+row('Hvis treffet må være ≥ 4 m²',o.stable?'Over '+o.stable+' dB':'Ingen kjente treff')}
-else t+='<p>'+(o.cov>=99?'Ingen karttreff over 55 dB.':'Uavklart støysone på tomta.')+'</p>'
-t+='<p class=muted>'+(o.cov?'Kartdekning '+dec(o.cov)+' %. ':'')+'Tomtegrensa er stiplet når den finnes. Treff kan gjelde areal utenfor uteplassen.</p><hr><h3>Boliger i bygget</h3>'+row('Boenheter',o.units==='IKKE FUNNET'?'Uavklart':o.units)+'<p class=muted>'+(o.typ?o.typ[0].toUpperCase()+o.typ.slice(1).replace(/ \(141\)/,'')+'. ':'')+'Tallet er tolket fra matrikkelen eller oppgitt av styrer, og kan ha feil.</p>'
+t+='<hr><h3>Boliger i bygget</h3>'+row('Boenheter',o.units==='IKKE FUNNET'?'Uavklart':o.units)+'<p class=muted>'+(o.typ?o.typ[0].toUpperCase()+o.typ.slice(1).replace(/ \(141\)/,'')+'. ':'')+'Tallet er tolket fra matrikkelen eller oppgitt av styrer, og kan ha feil.</p>'
 }else if(!o.west)t+='<p>Mer enn 200 m fra E6. Bare støy ved veggen.</p>'
 }
-if(o&&D.age[o.id]){let ix=t.indexOf('</small>')+8;t=t.slice(0,ix)+ageDetail(D.age[o.id])+t.slice(ix)}
+if(o&&D.age[o.id]){let ix=t.indexOf('<hr><h3>Boliger');if(ix<0)ix=t.length;t=t.slice(0,ix)+ageDetail(D.age[o.id])+t.slice(ix+(ix<t.length?4:0))}
 if(!o)t+='<hr><p class=muted>Kilder: Miljødirektoratet, Brekke &amp; Strand Akustikk AS for Trondheim kommune, Kartverket og Statens vegvesen. Se “Om tallene”.</p>'
 el('sheet').innerHTML=t;el('download').textContent='Last ned utvalg ('+shown.length+' bygg)';document.querySelector('aside').scrollTop=0;if(el('back'))el('back').onclick=()=>{chosen=null;panel();home()}
 }
 function update(reset=true){
-if(reset)chosen=null;rad=parseInt(el('range').value);mode=el('layer').selectedIndex;if(mode!==4)preferZones=mode===1||mode===2;let v=+el('filter').value,a=el('area').selectedIndex
-el('filter').disabled=el('range').disabled=mode>=2;subset=D.items.filter(o=>(mode>=2?!!o.sc:!o.west&&o.dist<=rad)&&[true,o.near,!o.near,o.side==='nord',o.side==='sør'][a]);shown=mode>=2?subset:subset.filter(o=>v===-3?moved(o):v===-2?o.touch<2:v===-1?!o.wall:o.wall>=v);
+if(reset)chosen=null;rad=parseInt(el('range').value);let zon=el('zonesw').checked;mode=visning===7?4:visning>3?5:visning?(zon?2:3):(zon?1:0);let v=+el('filter').value,a=el('area').selectedIndex
+el('sonevalg').style.display=visning>3?'none':'';el('filter').style.display=visning>3?'none':'';
+subset=D.items.filter(o=>(mode>=2?!!o.sc&&(o.west?rad>=200:o.dist<=rad):!o.west&&o.dist<=rad)&&[true,o.near,!o.near,o.side==='nord',o.side==='sør'][a]);shown=mode>=4||!v?subset:subset.filter(o=>v<0?nivaa(o)<0:nivaa(o)>=v);
 D.items.forEach(o=>o.show=false);shown.forEach(o=>o.show=true);
-document.querySelectorAll('.cases button').forEach((b,i)=>{b.classList.toggle('on',(mode===4?i===3:mode>=2&&sc===i));b.setAttribute('aria-pressed',String((mode===4?i===3:mode>=2&&sc===i)))});el('legend').innerHTML='<b>'+(mode===2?cases[sc]+' · 1,5 m':'Bygg · vegg 4 m')+' · beregnet Lden i dB</b><div class=line>'+bins.map(n=>'<span>'+(mode===2&&n===50?'<i style="background:white;border:1px solid #ccc"></i>':dot(n))+(mode===2?(n===50?'≤55':'&gt;'+n):fmt(n))+'</span>').join('')+'</div>'
-if(mode===3)el('legend').innerHTML='<b>Over 60 dB innen 10 m</b><div class=line><span><i style="background:#ae3425"></i>Minst 4 m²</span><span><i style="background:#fffdf1;border:1px solid"></i>Under 4 m²</span><span>Grått · uten data</span></div>'
-if(mode===4)el('legend').innerHTML='<b>Nær bygget · hvert tiltak for seg</b><div class=line>'+cmpNames.map((n,i)=>'<span><i style="border:1px solid #aaa;background:'+cmpColors[i]+'"></i>'+n+'</span>').join('')+'</div>'
+document.querySelectorAll('[data-v]').forEach(b=>{let p=+b.dataset.v===visning;b.classList.toggle('on',p);b.setAttribute('aria-pressed',p)});el('om').innerHTML=OM[visning];
+let lg=(c,t)=>'<span><i style="border:1px solid #0003;background:'+c+'"></i>'+t+'</span>';
+el('legend').innerHTML=mode===4?'<div class=line>'+cmpNames.map((n,i)=>lg(cmpColors[i],n)).join('')+'</div>':mode===5?'<b>Over 60 dB nær huset</b><div class=line>'+lg('#ae3425','Minst 4 m²')+lg('#fff','Under 4 m²')+lg(GRA,'Mangler data')+'</div>':'<b>'+(visning?cases[sc]:'Ved husveggen')+' · beregnet støy i dB (Lden)</b><div class=line>'+bins.map(n=>lg(colors[n],n===50?'Under 55':fmt(n))).join('')+lg(GRA,'Mangler data')+'</div>'
 panel();paint()
 }
-function choose(o){if(o.west&&mode<2)el('layer').selectedIndex=3;if(!o.sc&&mode>=2)el('layer').selectedIndex=0;chosen=o;el('q').value='';el('hits').innerHTML='';el('tip').textContent='';if(!o.show){el('area').selectedIndex=el('filter').selectedIndex=0;if(rad<o.dist)el('range').selectedIndex=3}
+function choose(o){if(o.west&&!visning){visning=1;sc=0}if(!o.sc&&visning)visning=0;chosen=o;el('q').value='';el('hits').innerHTML='';el('tip').textContent='';if(!o.show){el('area').selectedIndex=el('filter').selectedIndex=0;if(rad<o.dist)el('range').selectedIndex=3}
 X=o.xy[0];Y=o.xy[1];S=Math.min(W/150,H/145);update(false)}
-for(let k of ['range','filter','area','layer'])el(k).onchange=()=>update(k!=='layer')
+for(let k of ['range','filter','area','zonesw'])el(k).onchange=()=>update(k!=='zonesw')
 el('home').onclick=()=>{chosen=null;panel();home()};el('plus').onclick=()=>zoom(1.5);el('minus').onclick=()=>zoom(1/1.5)
 el('q').oninput=()=>{let q=el('q').value.trim().toLowerCase(),h=el('hits');h.innerHTML='';if(!q)return;for(let o of D.items.filter(o=>o.key.includes(q)).sort((a,b)=>Number(b.name.toLowerCase().split(', ').includes(q))-Number(a.name.toLowerCase().split(', ').includes(q))||a.name.localeCompare(b.name,'nb',{numeric:true})).slice(0,7)){let btn=document.createElement('button');btn.textContent=o.name+' · '+o.id;btn.onclick=()=>choose(o);h.appendChild(btn)}}
 el('q').onkeydown=e=>{if(e.key==='Enter')el('hits').firstChild?.click();if(e.key==='Escape')el('hits').innerHTML=''}
@@ -190,7 +196,7 @@ function pick(x,y){let hit=null,best=13;for(let o of shown){let [a,b]=screen(o.x
 let drag=null,pek=new Map(),knip=null;const midt=()=>{let [a,b]=[...pek.values()];return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]};
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pek.set(e.pointerId,[e.offsetX,e.offsetY]);el('tip').textContent='';if(pek.size===2){knip=midt();drag=null}else if(pek.size===1)drag=[e.offsetX,e.offsetY,X,Y]}
 c.onpointermove=e=>{let x=e.offsetX,y=e.offsetY;if(pek.has(e.pointerId))pek.set(e.pointerId,[x,y]);if(knip&&pek.size===2){let n=midt();X-=(n[0]-knip[0])/S;Y-=(n[1]-knip[1])/S;zoom(n[2]/knip[2],n[0],n[1]);knip=n;return}if(knip)return;if(drag){X=drag[2]-(x-drag[0])/S;Y=drag[3]-(y-drag[1])/S;paint();return}
-let o=pick(x,y),t=el('tip');t.textContent=o?o.name+' · '+(mode>=3?outside(o):fmt(o.wall)+(o.wall?' dB ved vegg':'')):'';t.style.left=Math.max(0,Math.min(W-275,x+12))+'px';t.style.top=Math.max(2,y-58)+'px';c.style.cursor=o?'pointer':'grab'}
+let o=pick(x,y),t=el('tip');t.textContent=o?o.name+' · '+(mode===4?cmpNames[cmp(o)]:mode===5?(cmp(o)===5?'Mangler data':dec(Math.round(o.sc[sc]))+' m² over 60 dB'):ute(nivaa(o))+(visning?' ute':' ved veggen')):'';t.style.left=Math.max(0,Math.min(W-275,x+12))+'px';t.style.top=Math.max(2,y-58)+'px';c.style.cursor=o?'pointer':'grab'}
 c.onpointerup=e=>{pek.delete(e.pointerId);if(knip){if(!pek.size)knip=null;return}if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<5){let o=pick(e.offsetX,e.offsetY);if(o)choose(o)}drag=null}
 c.onpointercancel=e=>{pek.delete(e.pointerId);drag=null;if(!pek.size)knip=null};c.onpointerleave=()=>el('tip').textContent=''
 c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)}
