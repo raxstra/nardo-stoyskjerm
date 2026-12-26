@@ -301,9 +301,10 @@ figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
 .cmpv{display:flex;flex-wrap:wrap;gap:8px}
 .cmpv button{min-height:44px;padding:10px 14px;font-size:.95rem}
 .cmpv button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-.cmpy{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cmpy span{flex:0 0 5.6rem;font-size:.95rem;font-weight:600}
-.cmpy button{min-height:44px;padding:10px 12px;font-size:.95rem}.cmpy button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-@media (max-width:600px){.cmpy span{flex-basis:100%}.cmpy button{padding:10px 11px}}
+#cmps{display:grid;grid-template-columns:1fr 1fr}
+.cmpy{display:grid;grid-template-columns:5.6rem repeat(4,minmax(0,1fr));gap:8px;align-items:center}.cmpy span{font-size:.95rem;font-weight:600}
+#cmps button,.cmpy button{min-height:44px;padding:10px 6px;font-size:.95rem}.cmpy button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+@media (max-width:600px){.cmpy{grid-template-columns:repeat(4,minmax(0,1fr))}.cmpy span{grid-column:1/-1}#cmps button{line-height:1.2}}
 .cmpr{width:100%;height:32px;margin:0;accent-color:var(--accent)}
 .tl li{scroll-margin-top:16px}.tl li:target{background:rgba(232,164,0,.2);box-shadow:-12px 0 0 rgba(232,164,0,.2),12px 0 0 rgba(232,164,0,.2)}
 @media (max-width:620px){.tl li{grid-template-columns:1fr;gap:4px}}
@@ -331,16 +332,16 @@ figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
     <div class="cmpv" id="cmps" role="group" aria-label="Velg side av Nardokrysset">
       <button type="button" data-s="0" aria-pressed="true">Vest for Nardokrysset</button><button type="button" data-s="1" aria-pressed="false">Øst for Nardokrysset</button>
     </div>
-    <div class="cmpy" id="cmpl" role="group" aria-label="Til venstre"><span>Til venstre</span><button type="button" data-y="0" aria-pressed="true">1964</button><button type="button" data-y="1" aria-pressed="false">1980-tallet</button><button type="button" data-y="2" aria-pressed="false">2003</button><button type="button" data-y="3" aria-pressed="false">2026</button></div>
-    <div class="cmpy" id="cmph" role="group" aria-label="Til høyre"><span>Til høyre</span><button type="button" data-y="0" aria-pressed="false">1964</button><button type="button" data-y="1" aria-pressed="false">1980-tallet</button><button type="button" data-y="2" aria-pressed="false">2003</button><button type="button" data-y="3" aria-pressed="true">2026</button></div>
+    <div class="cmpy" id="cmpl" role="group" aria-label="Til venstre"><span>Til venstre</span><button type="button" data-y="0" aria-pressed="true">1964</button><button type="button" data-y="1" aria-pressed="false">1985</button><button type="button" data-y="2" aria-pressed="false">2003</button><button type="button" data-y="3" aria-pressed="false">2026</button></div>
+    <div class="cmpy" id="cmph" role="group" aria-label="Til høyre"><span>Til høyre</span><button type="button" data-y="0" aria-pressed="false">1964</button><button type="button" data-y="1" aria-pressed="false">1985</button><button type="button" data-y="2" aria-pressed="false">2003</button><button type="button" data-y="3" aria-pressed="true">2026</button></div>
     <div class="cmp" id="cmp">
       <img class="under" src="/historie/luft-vest-2026.jpg" width="1685" height="865" alt="Flyfoto fra april 2026, vest for Nardokrysset. E6 har fire felt, med boliger på begge sider.">
       <img class="over" src="/historie/luft-vest-1964.jpg" width="1685" height="865" alt="Flyfoto fra 1964 av samme sted. En smal vei går skrått gjennom bildet, med boliger på sørsida og jorder på nordsida.">
       <span class="str"></span><b class="l">1964</b><b class="r">2026</b>
     </div>
     <input class="cmpr" id="cmpr" type="range" min="0" max="100" value="50" aria-label="Flytt skillet mellom de to flyfotoene">
-    <figcaption><span id="cmpt" aria-live="polite">I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 og 2026 har den fire.</span>
-      <span class="src">Flyfoto: <a href="https://norgeibilder.no/" target="_blank" rel="noopener">© norgeibilder.no</a>, Kartverket. Trondheim-Meldal 1964, 1980-tallet, Trondheim tettbebyggelse 2003 og Trondheim 2026 (tatt 17.04.2026). Utsnitt lagt oppå hverandre av aksjonsgruppa, 1964 er gjort lysere, og kartnåla fra søket er fjernet.</span></figcaption>
+    <figcaption><span id="cmpt" aria-live="polite">I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. I 1985 var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 og 2026 har den fire.</span>
+      <span class="src">Flyfoto: <a href="https://norgeibilder.no/" target="_blank" rel="noopener">© norgeibilder.no</a>, Kartverket. Trondheim-Meldal 1964, Trondheim 1985 (tatt 05.07.1985), Trondheim tettbebyggelse 2003 og Trondheim 2026 (tatt 17.04.2026). Utsnitt lagt oppå hverandre av aksjonsgruppa, 1964 er gjort lysere, og kartnåla fra søket er fjernet.</span></figcaption>
   </figure>
   <figure>
     <div class="mapfig">
@@ -494,9 +495,9 @@ figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
 <script>
 (function(){
   var c=document.getElementById('cmp'),r=document.getElementById('cmpr'),o=c.querySelector('.over'),u=c.querySelector('.under'),l=c.querySelector('.l'),h=c.querySelector('.r');
-  var Y=['1964','1980-tallet','2003','2026'],F=['1964','1980','2003','2026'];
-  var S=[{m:'/historie/luft-vest-',r:'1685/865',t:'I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 og 2026 har den fire.',a:[o.alt,'Flyfoto fra 1980-tallet av samme sted. Veien har to felt, med boliger på begge sider.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger på begge sider.',u.alt]},
-         {m:'/historie/luft-',r:'1728/758',t:'I 1964 var det mest åkrer og enger mot Moholt, og et lyst spor følger kurven der E6 går i dag. På 1980-tallet var veien bygd med to felt. I 2003 og 2026 har den fire.',a:['Flyfoto fra 1964, øst for Nardokrysset. Åkrer og enger, noen boliger til venstre, og et lyst spor der veien går i dag.','Flyfoto fra 1980-tallet av samme sted. Veien er bygd med to felt, og blokkene på Moholt står der.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.','Flyfoto fra april 2026 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.']}];
+  var Y=['1964','1985','2003','2026'],F=['1964','1980','2003','2026'];
+  var S=[{m:'/historie/luft-vest-',r:'1685/865',t:'I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. I 1985 var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 og 2026 har den fire.',a:[o.alt,'Flyfoto fra juli 1985 av samme sted. Veien har to felt, med boliger på begge sider.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger på begge sider.',u.alt]},
+         {m:'/historie/luft-',r:'1728/758',t:'I 1964 var det mest åkrer og enger mot Moholt, og et lyst spor følger kurven der E6 går i dag. I 1985 var veien bygd med to felt. I 2003 og 2026 har den fire.',a:['Flyfoto fra 1964, øst for Nardokrysset. Åkrer og enger, noen boliger til venstre, og et lyst spor der veien går i dag.','Flyfoto fra juli 1985 av samme sted. Veien er bygd med to felt, og blokkene på Moholt står der.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.','Flyfoto fra april 2026 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.']}];
   var k=0,a=0,z=3,t=document.getElementById('cmpt');
   function s(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--p',v+'%');r.value=v;}
   r.addEventListener('input',function(){s(+r.value)});
