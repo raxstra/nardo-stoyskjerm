@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik virker en støyskjerm</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Aksjonsgruppa for ny støyskjerm på Nardo">
+<meta property="og:title" content="Slik virker en støyskjerm">
+<meta property="og:description" content="Bygg din egen støyskjerm og se hvordan lyden bøyer seg over toppen.">
+<link rel="canonical" href="https://stoyskjermnardo.no/slik-virker-en-stoyskjerm">
+<meta property="og:url" content="https://stoyskjermnardo.no/slik-virker-en-stoyskjerm">
+<meta property="og:image" content="https://stoyskjermnardo.no/og-slik-virker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hus, hage og lydbølger fra modellen, med teksten Slik virker en støyskjerm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Bygg din egen støyskjerm og se hvordan lyden fra veien bøyer seg over toppen og treffer huset.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--natt:#0f1f33;--bla:#0b4f8a;--ink:#17202b;--dus:#56616e;--strek:#d6dce3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.tall b{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;line-height:1.1;margin:0}
+a{color:var(--bla)}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e8a400;outline-offset:2px}
+.inn{max-width:1240px;margin:auto;padding:0 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topp{background:var(--natt);color:#fff;border-bottom:5px solid;border-image:linear-gradient(90deg,#f2ee4e 0 20%,#f7c96b 20% 40%,#f2343c 40% 60%,#a63fc2 60% 80%,#5b7fd6 80%) 1}
+.topp .inn{padding-block:14px}.topp a{color:#c9d5e2;font-size:15px}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display:inline-block;font:600 16px/1 "Source Sans 3",Arial,sans-serif;padding:6px 10px;border-radius:6px;background:#f2c94c;color:#0f1f33;vertical-align:middle}.topp p{margin:0;max-width:85ch;color:#dbe4ee}
+#scene{position:relative;background:#cfe6ef;overflow:hidden}
+@media(min-height:640px){#scene{position:sticky;top:0;z-index:2}}
+#scene canvas{display:block;width:100%}
+.grep{position:absolute;transform:translate(-50%,-50%);height:44px;min-width:44px;padding:0;border:0;background:none;touch-action:none;font-size:15px;font-weight:600;white-space:nowrap;color:#fff}
+.grep span{display:block;padding:3px 9px;border-radius:7px;background:var(--natt);box-shadow:0 1px 4px #0005}
+.grep:hover span{background:var(--bla)}.opp{cursor:ns-resize}.bort{cursor:ew-resize}
+.linje{background:var(--natt);color:#fff}.linje .inn{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:10px;align-items:center}
+.valg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:0;padding:0;margin:0;font-size:15px}
+.valg button,#pause{min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid #5d7896;background:none;cursor:pointer}
+.valg button[aria-pressed=true]{background:#fff;color:var(--natt);border-color:#fff;font-weight:600}
+#lydtekst{margin:0;width:100%;color:#dbe4ee;font-size:16px}#volum{width:120px;accent-color:#f2c94c}#lydknapp,.valg #lydknapp[aria-pressed=true]{background:#f2c94c;color:var(--natt);border-color:#f2c94c;width:50px;padding:0;display:grid;place-items:center}#lydknapp[aria-busy] svg{opacity:.45}#lydknapp[aria-pressed=true] .av1,#lydknapp[aria-pressed=false] .paa{display:none}
+.valg>span{margin-right:4px}.valg[hidden]{display:none}
+.skala{display:flex;margin-left:auto;font-size:13px;line-height:1.2;color:var(--natt)}.skala i{font-style:normal;padding:7px 8px;white-space:nowrap}
+.skala i:nth-child(n+4){color:#fff}.skala i:nth-child(4){background:#c81e27}
+@media(max-width:700px){.skala{margin:0;width:100%}.skala i{flex:1 0 auto;text-align:center;padding:7px 3px}}
+</style>
+<header class="topp"><div class="inn"><a href="/">&larr; Til hovedsida</a>
+<h1>Slik virker en støyskjerm <span class="beta">Beta</span></h1>
+<p>Bygg din egen skjerm og se hvordan lyden bøyer seg over toppen. Dra i målene i tegninga, eller bruk bryterne under. Dette er en tenkt vei, ikke Nardo. Tallene sammenligner med ingen skjerm, ikke med dagens skjerm.</p></div></header>
+<div class="lab"><div id="scene"><canvas id="c" role="img" aria-label="Tverrsnitt av en firefelts vei med støyskjermer, hager og hus på begge sider. Lydbølger går ut fra bilene og bøyes over skjermen."></canvas>
+<button class="grep opp" data-s="0"><span></span></button><button class="grep bort" data-s="0"><span></span></button><button class="grep opp" data-s="1"><span></span></button><button class="grep bort" data-s="1"><span></span></button></div>
+<div class="linje"><div class="inn">
+<div class="valg"><button id="pause">Pause</button><button id="lydknapp" aria-pressed="false" aria-label="Slå på lyden" title="Lyd"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="paa" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.3a8 8 0 0 1 0 11.4"/><path class="av1" d="M3.5 3.5l17 17"/></svg></button></div>
+<div class="valg" id="lydvalg" hidden><fieldset class="valg" id="lytt"><span>Hør hagen:</span><button data-v="1" aria-pressed="true">Med skjermer</button><button data-v="0" aria-pressed="false">Uten skjermer</button></fieldset><label for="volum">Volum</label><input type="range" id="volum" min="0" max="100" value="80"></div>
+<fieldset class="valg" data-k="lyd"><span>Tone i tegninga:</span><button data-v="dyp">Dyp</button><button data-v="middels">Middels</button><button data-v="lys">Lys</button></fieldset>
+<fieldset class="valg" data-k="type"><span>Bølger:</span><button data-v="faa">Få</button><button data-v="flere">Flere</button><button data-v="tette">Tette</button></fieldset>
+<fieldset class="valg" data-k="trafikk"><span>Fra:</span><button data-v="en">Én bil</button><button data-v="alle">Alle felt</button></fieldset>
+<fieldset class="valg" data-k="vis"><span>Vis:</span><button data-v="bolger">Lydbølger</button><button data-v="soner">Støysoner</button></fieldset>
+<div class="skala" aria-label="Fargeskala i desibel"><i style="background:#7fc08a">under 55</i><i style="background:#f2ee4e">55</i><i style="background:#f5b041">60</i><i>65</i><i style="background:#a63fc2">70</i><i style="background:#3f63c8">75 dB</i></div>
+<p id="lydtekst"></p>
+
+</div></div>
+
+<style>
+.tall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--strek)}
+.tall div{padding:12px clamp(10px,2vw,24px);border-top:10px solid var(--f,#ccc);border-right:1px solid var(--strek)}.tall div:last-child{border-right:0}
+.tall b{display:block;font-size:clamp(26px,4.4vw,42px);font-weight:800}.tall small{font-size:15px;color:var(--dus);display:block;line-height:1.3}
+#dom{padding-block:14px;font-size:18px;min-height:76px}
+@media(max-width:700px){.tall{grid-template-columns:1fr 1fr}.tall div:nth-child(2){border-right:0}#dom{min-height:102px}}
+</style>
+<section aria-label="Beregnet støy i modellen"><div class="tall" id="tall"></div><p class="inn" id="dom" role="status" style="margin:auto"></p></section>
+
+<style>
+.bygg{background:#eaf1f8;padding:26px 0 30px}.bygg h2{font-size:28px;margin-bottom:12px}
+.bygg .valg button{border-color:#8fa6bd;background:#fff}.bygg .valg button[aria-pressed=true]{background:var(--bla);color:#fff;border-color:var(--bla)}
+.rad{display:flex;flex-wrap:wrap;gap:10px 28px}
+.to{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px 40px;margin-top:20px;align-items:start}
+.naert{padding:30px 0}.naert h2{font-size:28px;margin-bottom:10px}.naert p{margin:0 0 10px;max-width:68ch}.naert ul{margin:0 0 12px;padding-left:20px;max-width:68ch}.naert li{margin-bottom:4px}.naert .to{margin-top:0}.naert .to{margin-inline:auto}
+#naer{background:#dcecf2;border-radius:12px;overflow:hidden}#naer svg{display:block;width:100%}
+#kontroll{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px}
+#kontroll h3{grid-column:1/-1;font-size:20px;margin-top:4px}#kontroll .valg{grid-column:1/-1}
+@media(max-width:860px){.to{grid-template-columns:1fr}#naer{max-width:420px}}@media(max-width:560px){#kontroll{grid-template-columns:minmax(0,1fr);gap:12px}}
+#kontroll label{font-weight:600;display:block}#kontroll output{float:right;font-weight:600;color:var(--bla)}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--bla);cursor:pointer}
+#kontroll .av{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.av input{width:22px;height:22px;accent-color:var(--bla);flex:none}
+#kontroll [hidden]{display:none}
+.form button{display:flex;align-items:center;gap:8px}.form svg{width:26px;height:30px;stroke:currentColor;stroke-width:4;fill:none;stroke-linejoin:round}
+</style>
+<section class="bygg"><div class="inn"><h2>Bygg skjermene</h2>
+<div class="rad"><fieldset class="valg" id="ferdig"><span>Start med:</span><button>Ingen skjerm</button><button>2,5 m, hard</button><button>4 m, nær veien, absorberende</button><button>Alt samlet</button></fieldset></div>
+<div class="rad" style="margin-top:12px"><fieldset class="valg" id="likhet"><span>Skjermene på hver side av veien:</span><button data-v="1">Like</button><button data-v="0">Ulike</button></fieldset>
+<fieldset class="valg" id="hvem"><span>Endre skjermen:</span><button data-v="0">Ved huset</button><button data-v="1">Ved naboen</button></fieldset></div>
+<div id="kontroll">
+<h3 id="hvilken">Begge skjermene</h3>
+<fieldset class="valg form" id="topp"><span>Topp:</span><button data-v="rett"><svg viewBox="0 0 26 30"><path d="M13 29V3"/></svg>Rett</button><button data-v="vinklet"><svg viewBox="0 0 26 30"><path d="M17 29V13L7 3"/></svg>Vinklet</button><button data-v="t"><svg viewBox="0 0 26 30"><path d="M13 29V5M2 5H24"/></svg>T-form</button></fieldset>
+<div><label for="hoyde">Høyde <output id="o_hoyde"></output></label><input type="range" id="hoyde" min="0" max="8" step=".25"></div>
+<div><label for="avstand">Fra veikanten til skjermen <output id="o_avstand"></output></label><input type="range" id="avstand" min="1" max="10" step=".5"></div>
+<div id="vinkelboks"><label for="vinkel">Vinkel inn mot veien <output id="o_vinkel"></output></label><input type="range" id="vinkel" min="0" max="90" step="5"></div>
+<div id="lengdeboks"><label for="lengde">Lengde på den vinklede delen <output id="o_lengde"></output></label><input type="range" id="lengde" min=".5" max="3" step=".25"></div>
+<div id="breddeboks"><label for="bredde">Bredde på T-en <output id="o_bredde"></output></label><input type="range" id="bredde" min=".5" max="3" step=".25"></div>
+<div><label for="glippe">Glipper og hull <output id="o_glippe"></output></label><input type="range" id="glippe" min="0" max="5" step=".5"></div>
+<label class="av"><input type="checkbox" id="absorb">Absorberende kledning mot veien</label>
+<h3>Veien og husene</h3>
+<div><label for="midt">Skjerm i midtdeleren <output id="o_midt"></output></label><input type="range" id="midt" min="0" max="4" step=".5"></div>
+<label class="av" id="midtboks"><input type="checkbox" id="midtAbs">Absorberende kledning på midtskjermen</label>
+<div><label for="hus">Fra veikanten til husene <output id="o_hus"></output></label><input type="range" id="hus" min="6" max="24" step="1"></div>
+</div></div></section></div>
+<section class="naert"><div class="inn to"><div id="naer" role="img" aria-label="Nærbilde av skjermen"></div>
+<div><h2>Skjermen på nært hold</h2>
+<p>Lyden må over kanten, og jo lengre omvei den får, desto mer dempes den. Disse valgene styrer hvor stor omveien blir:</p>
+<ul><li><b>Høyden</b> betyr mest.</li><li><b>Avstanden</b> til veien og huset. Kanten virker best nær bilene eller nær det stedet som skal skjermes, og dårligst midt imellom.</li><li><b>Vinkelen og lengden</b> på en vinklet topp flytter kanten nærmere bilene.</li><li><b>Bredden</b> på en T gir lyden to kanter å bøye seg rundt. En bred T virker bedre enn en smal.</li><li><b>Kledninga</b> endrer ikke omveien, men fjerner lyd som ellers kastes videre.</li></ul>
+<p>Modellen regner bare med formen på toppen. Absorberende materiale oppå T-en kan gi mer enn tallene her viser.</p></div></div></section>
+
+<style>
+.fakta{padding:34px 0}.fakta h2{font-size:30px;margin-bottom:18px}
+.fakta dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 44px}.fakta dt{font:700 20px/1.2 Archivo,Arial,sans-serif;margin-bottom:4px}.fakta dd{margin:0;max-width:64ch}
+@media(max-width:760px){.fakta dl{grid-template-columns:1fr}}
+.forbehold{background:var(--natt);color:#e6edf5;padding:30px 0 36px}.forbehold h2{font-size:26px;color:#fff;margin-bottom:10px}.forbehold p{margin:0 0 12px;break-inside:avoid}@media(min-width:761px){.spalter{columns:2;column-gap:44px}}.forbehold a{color:#f2d774}
+</style>
+<section class="fakta"><div class="inn"><h2>Hva sier fagkildene?</h2><dl>
+<div><dt>Høyden betyr mye, men mest de første meterne</dt><dd>Den danske håndregelen for en firefelts motorvei er rundt 2 dB per meter skjerm opp til 4 meter, og deretter rundt 1 dB per meter. Det gjelder en lang skjerm på flatt terreng, regnet 1,5 meter over bakken (<a href="https://vejdirektoratet.dk/api/drupal/kls-download/b5366b4e-5a69-4291-b444-34f4ae3087f3">Vejdirektoratet 2021</a>).</dd></div>
+<div><dt>Nær veien virker som regel best</dt><dd>En skjerm for et helt område bør stå så nær lydkilden som mulig. En liten skjerm for én uteplass kan stå tett ved uteplassen (<a href="https://www.tiltak.no/e-beskytte-eller-reparere-miljoeet/e1-stoey-og-vibrasjoner/e-1-1/">Tiltakskatalogen</a>).</dd></div>
+<div><dt>Harde flater kaster lyden videre</dt><dd>Glatte skjermer kan gi mer støy på andre sida av veien. Porøs eller ujevn kledning demper det (<a href="https://www.tiltak.no/e-beskytte-eller-reparere-miljoeet/e1-stoey-og-vibrasjoner/e-1-1/">Tiltakskatalogen</a>). Det danske Vejdirektoratet bruker absorberende skjermer som utgangspunkt (<a href="https://vejdirektoratet.dk/api/drupal/kls-download/b5366b4e-5a69-4291-b444-34f4ae3087f3">Vejdirektoratet 2021</a>).</dd></div>
+<div><dt>Toppen kan gi litt ekstra</dt><dd>Vi har ikke funnet noen fast standard for bredden på T-formen. En eldre studie fant 3,1 dB bedre virkning med en 2,44 meter bred topp (gjengitt i <a href="https://acoustics.ippt.pan.pl/index.php/aa/article/download/2280/pdf_432">Archives of Acoustics</a>). Forsøk med absorberende flate oppå T-en har gitt rundt 2,5 dB mer enn en rett skjerm (<a href="https://www.vejdirektoratet.dk/sites/default/files/publications/optimised_noise_barriers.pdf">Vejdirektoratet, rapport 194</a>). De to tallene kan ikke legges sammen.</dd></div>
+<div><dt>Midtdeleren tar de fjerneste feltene</dt><dd>For Motorring 3 ved København er 4 meter skjerm i midtdeleren, i tillegg til skjermene på sidene, beregnet å gi 2 til 3 dB (<a href="https://www.ft.dk/samling/20222/almdel/TRU/bilag/290/2750299.pdf">Vejdirektoratet 2023, s. 20</a>). Rekkverk, drift og sikkerhet må også vurderes.</dd></div>
+<div><dt>Skjermen må være tett</dt><dd>Statens vegvesens håndbok sier at skjermen må være tett, og peker på vedlikehold gjennom hele levetida (<a href="https://www.vegvesen.no/globalassets/fag/handboker/hb-v135.pdf">V135, s. 49</a>). Prøv bryteren for glipper sammen med en høy skjerm.</dd></div>
+<div><dt>Andre etasje får mindre hjelp</dt><dd>En skjerm på 2 til 3 meter hjelper normalt bare i første etasje (<a href="https://www.vegvesen.no/globalassets/fag/handboker/hb-v135.pdf">V135, s. 50</a>). Der oppe ser lyden lettere over kanten.</dd></div>
+<div><dt>Dyp lyd bøyer seg mest</dt><dd>Lange bølger går lettere rundt toppen enn korte. Motorlyd er dypere enn dekkstøy. Bytt mellom dyp og lys lyd og se på skyggen bak skjermen.</dd></div>
+</dl></div></section>
+<section class="forbehold"><div class="inn"><h2>Dette er en modell, ikke en støyberegning</h2><div class="spalter">
+<p>Tallene viser retning og størrelse, ikke støyen ved et bestemt hus. Startnivået er valgt som et eksempel på en firefelts vei med mye trafikk. Terrenget er flatt, veien og skjermen er uendelig lange, og vær, vind og hus rundt er ikke med.</p>
+<p>Lydbølgene er en ekte bølgesimulering i to dimensjoner, med korte lydstøt eller sammenhengende lyd, vist omtrent 30 ganger saktere enn i virkeligheten.</p><p>Desibeltallene regnes for seg, etter prinsippene i ISO 9613-2, men med flere forenklinger. Det er altså ikke en beregning etter standarden, og tallene er ikke årsgjennomsnitt som i støykartene. Tallene gjelder all trafikken, også når bølgene bare vises fra én bil. Skjermene er tegnet litt tykkere enn de er, og svake bølger er tegnet litt tydeligere, så de synes.</p><p>Vi har prøvd modellen mot to kilder, med skjerm på én side: En 4 meter høy skjerm gir rundt 7 dB 50 meter fra veien, mot rundt 8 dB etter håndregelen til Vejdirektoratet. Mot tabellen i V135 (s. 50) gir modellen 2 til 5 dB mindre virkning.</p>
+<p>Trafikklyden er laget i nettleseren og er ikke et opptak. Den er ikke stilt inn etter ekte lydstyrke, men forskjellen med og uten skjermer følger modellen. Statens vegvesen og SINTEF har laget <a href="https://www.vegvesen.no/fag/fokusomrader/klima-miljo-og-omgivelser/forurensning-fra-vei/stoy-fra-trafikk/stoy/">AuralVeg</a>, der du kan høre biltrafikk med ulike valg.</p><p>Hva som er riktig løsning på et bestemt sted, må beregnes av fagfolk når skjermen prosjekteres.</p></div></div></section>
+
+<script>
+{
+// ---------- Støymodellen: forenklet, etter prinsippene i ISO 9613-2 ----------
+// x i meter fra veikanten mot huset (0 = veikant), z i meter over bakken.
+const FELT=[-1.9,-5.4,-11.8,-15.3], MIDT=-8.6;
+const KILDER=[[.3,.75],[1.5,.25]];            // høyde over veien og andel av lydenergien
+const BAND=[[125,.036],[250,.096],[500,.193],[1000,.41],[2000,.229],[4000,.072]].map(([f,w])=>[f/343,w/1.036]);
+const VINKEL=[10,30,50,70].map(v=>Math.tan(v*Math.PI/180));
+const NIVAA=88.4;                             // felles startnivå, valgt som eksempel
+const hyp=Math.hypot;
+const VEI=17.2, SP=new Float64Array(6);        // veibredde, og energien i siste utregning fordelt på oktavbånd
+const speil=x=>-VEI-x;                        // venstre side er et speilbilde av høyre
+const side=(s,n)=>s.lik?s.sider[0]:s.sider[n];
+function kanter(b){                           // toppunktene til én skjerm, sett fra husets side
+  if(!(b.hoyde>0))return[];
+  if(b.topp==='vinklet'){const v=b.vinkel*Math.PI/180,k=Math.min(b.lengde,b.hoyde);return[[b.avstand,b.hoyde-k*Math.cos(v)],[b.avstand-k*Math.sin(v),b.hoyde]]}
+  if(b.topp==='t')return[[b.avstand-b.bredde/2,b.hoyde],[b.avstand+b.bredde/2,b.hoyde]];
+  return[[b.avstand,b.hoyde]];
+}
+function topper(A,B,midt){
+  const t=kanter(A).map(p=>[...p,1]).concat(kanter(B).map(p=>[speil(p[0]),p[1],3]));
+  if(midt>0)t.push([MIDT,midt,2]);
+  return t;
+}
+function sti(x0,z0,x1,z1,pkt){                // strammeste vei over alle toppene
+  const r=x1>x0?1:-1, P=[[x0,z0]], d=hyp(x1-x0,z1-z0);
+  const m=pkt.filter(p=>(p[0]-x0)*r>0&&(x1-p[0])*r>0).sort((a,b)=>(a[0]-b[0])*r);
+  for(const q of [...m,[x1,z1]]){
+    while(P.length>1){const a=P[P.length-2],b=P[P.length-1];
+      if((b[1]-a[1])*(q[0]-a[0])*r<=(q[1]-a[1])*(b[0]-a[0])*r)P.pop();else break}
+    P.push(q);
+  }
+  let L=0;for(let i=1;i<P.length;i++)L+=hyp(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+  const n=P.length-2;
+  if(n>0){const l=i=>hyp(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);let e=0;for(let i=2;i<=n;i++)e+=l(i);return{d,L,tegn:1,e,ss:l(1),sr:l(n+1),P}}
+  let b=1e9;for(const p of m)b=Math.min(b,hyp(p[0]-x0,p[1]-z0)+hyp(x1-p[0],z1-p[1]));
+  return{d,L:b,tegn:m.length?-1:0,e:0,P};
+}
+const BE=new Float64Array(6);
+function energi(s){
+  BE.fill(0);
+  const {d,L,tegn,e}=s, agr=Math.pow(10,-Math.max(0,4.8-(s.hm*2/d)*(17+300/d))/10);
+  let sum=0;
+  for(const t of VINKEL){
+    const l=d*t, sk=hyp(1,t), z=tegn?tegn*(hyp(L,l)-hyp(d,l)):0;
+    const met=z>0?Math.exp(-Math.sqrt(s.ss*s.sr*d*sk**3/(2*z))/2000):1;
+    for(let n=0;n<6;n++){
+      const [k,w]=BAND[n];
+      let D=1;
+      if(tegn){let c=1;if(e>0){const q=(5/k/(e*sk))**2;c=(1+q)/(1/3+q)}
+        D=Math.min(e>0?316:100,Math.max(1,3+20*k*c*z*met))}
+      const v=w*Math.min(1/D,agr);sum+=v;BE[n]+=v/4/d;
+    }
+  }
+  return sum/4/d;
+}
+function lydnivaa(x,z,s){
+  let A=side(s,0),B=side(s,1);
+  if(x<MIDT){x=speil(x);[A,B]=[B,A]}          // regn alltid som om mottakeren står til høyre
+  let E=0;SP.fill(0);const pluss=(w,q)=>{E+=w*energi(q);for(let i=0;i<6;i++)SP[i]+=w*BE[i]};const T=topper(A,B,s.midt),uten=T.filter(p=>p[2]!==1),m=s.midt>0;
+  const rho=a=>a?.15:.75, midtR=rho(s.midtAbs);
+  for(const f of FELT){
+    const fjern=f<MIDT;                       // veggene kilden står mellom, [plass, høyde, refleksjon]
+    const bak=(m&&!fjern)?[MIDT,s.midt,midtR]:B.hoyde>0?[speil(B.avstand),B.hoyde,rho(B.absorb)]:null;
+    const foran=(m&&fjern)?[MIDT,s.midt,midtR]:A.hoyde>0?[A.avstand,A.hoyde,rho(A.absorb)]:null;
+    for(const [zk,w] of KILDER){
+      const p=sti(f,zk,x,z,T);p.hm=(zk+z)/2;pluss(w,p);
+      if(A.hoyde>0&&x>A.avstand){             // lyd gjennom glipper og selve veggen
+        const g=sti(f,zk,x,z,uten);g.hm=p.hm;pluss(w*(A.glippe/100+.002),g)}
+      if(!bak)continue;
+      const W=foran?foran[0]-bak[0]:0,O=T.filter(t=>t[0]>bak[0]+.01);
+      for(let o=1;o<=(foran?3:1);o++){        // speilbilder av kilden
+        const xb=o%2?2*bak[0]-f-W*(o-1):f-W*o, q=sti(xb,zk,x,z,O);
+        const a=q.P[1],st=(a[1]-zk)/(a[0]-xb);let v=1;
+        for(let i=0;i<o;i++){const vg=i%2?foran:bak,zr=zk+st*(bak[0]-W*i-xb);v*=vg[2]*Math.max(0,Math.min(1,(vg[1]-zr)/.6+.5))}
+        if(v<1e-3)break;
+        q.hm=p.hm;pluss(w*v,q);
+      }
+    }
+  }
+  return NIVAA+10*Math.log10(E/FELT.length);
+}
+
+// ---------- Tilstand ----------
+const el=i=>document.getElementById(i), alle=s=>document.querySelectorAll(s), rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SKJERM={hoyde:2.5,avstand:4,topp:'rett',vinkel:45,lengde:1.5,bredde:1,glippe:0,absorb:false};
+let S={sider:[{...SKJERM},{...SKJERM}],lik:true,hvem:0,hus:20,midt:0,midtAbs:false,lyd:'middels',trafikk:'en',type:'flere',vis:'bolger'}, pause=rolig;
+const FERDIG=[[{hoyde:0},0],[{},0],[{hoyde:4,avstand:1,absorb:true},0],[{hoyde:4,avstand:1.5,absorb:true,topp:'vinklet'},2.5]];
+const no=(v,d=1)=>v.toFixed(d).replace('.',','), m=v=>no(v,v%1?(v*2%1?2:1):0)+' m';
+const hageX=s=>s.hus*.65;                    // fast punkt i hagen, uavhengig av skjermen
+const maksAvst=()=>Math.min(10,Math.floor((hageX(S)-1)*2)/2);
+const na=()=>S.lik?0:S.hvem;                  // hvilken skjerm bryterne gjelder
+
+// ---------- Farger ----------
+const SONE=[[55,'#7fc08a'],[60,'#f2ee4e'],[65,'#f5b041'],[70,'#c81e27'],[75,'#a63fc2'],[999,'#3f63c8']];
+const farge=d=>SONE.find(s=>Math.round(d)<s[0])[1], lysTekst=d=>Math.round(d)>=65;
+const SONERGB=SONE.map(s=>[1,3,5].map(i=>parseInt(s[1].slice(i,i+2),16)));
+
+// ---------- Bølgene: rutenett med faste flater og dempende kanter ----------
+const DX=.14, X1=33.5, X0=speil(X1), Z1=22, KANT=24;
+const NX=Math.round((X1-X0)/DX)+2*KANT, NZ=Math.round(Z1/DX)+KANT+1;
+const ix=x=>Math.round((x-X0)/DX)+KANT, iz=z=>Math.round(z/DX)+1;
+let p=new Float32Array(NX*NZ), q=new Float32Array(NX*NZ);
+const apen=new Float32Array(NX*NZ), d1=new Float32Array(NX*NZ), d2=new Float32Array(NX*NZ), niva=new Float32Array(NX*NZ), styrke=new Float32Array(NX*NZ);
+const C2=.45, DT=Math.sqrt(C2)*DX/343, HZ={dyp:125,middels:250,lys:500};
+function nyVerden(){
+  const sig=new Float32Array(NX*NZ);
+  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
+    const k=j*NX+i, u=Math.max(0,KANT-i,i-(NX-1-KANT),j-(NZ-1-KANT))/KANT;
+    sig[k]=(S.lyd==='lys'?.0018:.0006)+.35*u*u*u;apen[k]=(j<1||j>=NZ-1||i<1||i>=NX-1)?0:1;
+  }
+  const fast=(i,j)=>{if(i>0&&i<NX&&j>0&&j<NZ)apen[j*NX+i]=0};
+  const strek=(a,b,c,d)=>{const n=Math.ceil(hyp(c-a,d-b)/DX*2);for(let t=0;t<=n;t++){const i=ix(a+(c-a)*t/n),j=iz(b+(d-b)*t/n);fast(i,j);fast(i+1,j);fast(i,j-1)}};
+  const demp=(x,h,r)=>{for(let n=1;n<=6;n++)for(let j=1;j<=iz(h);j++){const k=j*NX+ix(x)+r*(n+1);sig[k]=Math.max(sig[k],.34*(1-n/7))}};
+  for(const n of [0,1]){
+    const b=side(S,n),f=n?speil:x=>x,K=kanter(b);if(!K.length)continue;
+    const fot=b.topp==='vinklet'?K[0][1]:b.hoyde;
+    strek(f(b.avstand),0,f(b.avstand),fot);if(K.length>1)strek(f(K[0][0]),K[0][1],f(K[1][0]),K[1][1]);
+    if(b.absorb)demp(f(b.avstand),fot,n?1:-1);
+    for(const z of hull(b)){const j=iz(z);for(let i=-1;i<3;i++)apen[j*NX+ix(f(b.avstand))+i]=1}
+  }
+  if(S.midt>0){strek(MIDT,0,MIDT,S.midt);if(S.midtAbs){demp(MIDT,S.midt,-1);demp(MIDT,S.midt,1)}}
+  for(const a of [S.hus,speil(S.hus+8)])for(let i=ix(a);i<=ix(a+8);i++)for(let j=1;j<=iz(6+2.6*(1-Math.abs(X0+(i-KANT)*DX-a-4)/4));j++)fast(i,j);
+  for(let k=0;k<NX*NZ;k++){d1[k]=(1-sig[k])/(1+sig[k]);d2[k]=1/(1+sig[k]);if(!apen[k])p[k]=q[k]=0}
+}
+const hull=b=>{if(!(b.glippe>0&&b.hoyde>0))return[];const n=1+Math.round(b.glippe/1.7);return Array.from({length:n},(_,g)=>b.hoyde*(g+.5)/n*.8)};
+let tid=0;
+function steg(){
+  const N=NX;
+  for(let j=1;j<NZ-1;j++)for(let k=j*N+1,e=k+N-2;k<e;k++){
+    if(apen[k]===0)continue;
+    const c=p[k];
+    q[k]=2*c*d2[k]-d1[k]*q[k]+d2[k]*C2*(apen[k-1]*(p[k-1]-c)+apen[k+1]*(p[k+1]-c)+apen[k-N]*(p[k-N]-c)+apen[k+N]*(p[k+N]-c));
+  }
+  if(S.type==='tette'){                        // sammenhengende lyd, som gir et tettere mønster
+    const en=S.trafikk==='en',f=HZ[S.lyd];
+    for(let n=0;n<(en?1:4);n++)q[iz(.45)*N+ix(FELT[n])]+=Math.min(1,tid*60)*(en?.3:.18)*f/170*Math.sin(2*Math.PI*f*(1+[0,.045,-.05,.09][n])*tid);
+    tid+=DT;[p,q]=[q,p];return;
+  }
+  // korte lydstøt med pause mellom, så bølgefrontene kan følges med øyet
+  const f=HZ[S.lyd],en=S.trafikk==='en',flere=S.type==='flere',T=(en?.1:.065)*(flere?.8:1),nr=Math.floor(tid/T),t=tid-nr*T,lengde=(flere?[4,6,9][[125,250,500].indexOf(f)]:2)/f;
+  if(t<lengde){const n=en?0:[0,2,1,3][nr%4];q[iz(.45)*N+ix(FELT[n])]+=.5*f/170*Math.sin(2*Math.PI*f*t)*(flere?Math.min(1,3*Math.sin(Math.PI*t/lengde)**2)*.75:Math.sin(Math.PI*t/lengde)**2)}
+  tid+=DT;[p,q]=[q,p];
+}
+function nyttKart(){
+  const A=Math.ceil(X1-X0)+1,B=Math.ceil(Z1)+1,G=new Float32Array(A*B);
+  for(let b=0;b<B;b++)for(let a=0;a<A;a++)G[b*A+a]=lydnivaa(X0+a+.01,Math.max(.4,b),S);
+  for(let j=1;j<NZ;j++)for(let i=0;i<NX;i++){
+    const x=Math.min(A-1.001,Math.max(0,(i-KANT)*DX)),z=Math.min(B-1.001,j*DX),a=x|0,b=z|0,u=x-a,v=z-b;
+    niva[j*NX+i]=(G[b*A+a]*(1-u)+G[b*A+a+1]*u)*(1-v)+(G[(b+1)*A+a]*(1-u)+G[(b+1)*A+a+1]*u)*v;
+    styrke[j*NX+i]=15*10**((70-niva[j*NX+i])*.03);   // svake bølger bak skjermen tegnes litt tydeligere
+  }
+}
+
+// ---------- Tegning ----------
+const c=el('c'), skjerm=c.getContext('2d'), lerret=()=>{const k=document.createElement('canvas');return[k,k.getContext('2d')]};
+const [bakC,bakG]=lerret(),[forC,forG]=lerret(),[lag,lg]=lerret();
+let g=bakG,W,H,px,V0,V1,bakke,bilde,smal,grunn;
+const sx=x=>(x-V0)*px, sz=z=>bakke-z*px;
+const boks=(x,z,b,h,f,r=0)=>{g.fillStyle=f;g.beginPath();g.roundRect(sx(x),sz(z+h),b*px,h*px,r*px);g.fill()};
+const flate=(P,f)=>{g.fillStyle=f;g.beginPath();P.forEach((q,i)=>g[i?'lineTo':'moveTo'](sx(q[0]),sz(q[1])));g.closePath();g.fill()};
+const strek=(P,f,b)=>{g.strokeStyle=f;g.lineWidth=b*px;g.beginPath();P.forEach((q,i)=>g[i?'lineTo':'moveTo'](sx(q[0]),sz(q[1])));g.stroke()};
+const rund=(x,z,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(sx(x),sz(z),r*px,0,7);g.fill()};
+const skrift=(t,x,y,s,f,v=600,a='center')=>{g.font=`${v} ${s}px ${v>700?'Archivo':'"Source Sans 3"'},Arial`;g.fillStyle=f;g.textAlign=a;g.textBaseline='middle';g.fillText(t,x,y)};
+function gran(x,h,f1,f2,z=0){boks(x-.12,z,.24,h*.2,'#6b4a35');for(let i=0;i<4;i++){const a=z+h*(.12+i*.2),b=h*(.24-.047*i);flate([[x-b,a],[x+b,a],[x,a+h*.36]],f1);flate([[x,a],[x+b,a],[x,a+h*.36]],f2)}}
+function lauv(x,h){boks(x-.14,0,.28,h*.55,'#7b5b43');for(const [a,b,r,f] of [[-.2,.62,.23,'#5c9a5b'],[.2,.6,.22,'#4c8a50'],[0,.8,.24,'#6aa965'],[.03,.62,.22,'#5c9a5b']])rund(x+a*h,b*h,r*h,f)}
+function storrelse(){
+  W=el('scene').clientWidth;smal=W<760;
+  V1=S.hus+9;V0=smal?-11.5:speil(V1);if(smal&&na()===1)[V0,V1]=[speil(V1),speil(V0)];
+  px=W/(V1-V0);grunn=smal?50:62;
+  const hz=Math.min(Z1,smal?23:Math.min(18,Math.min(440,Math.max(190,innerHeight*.52))/px));bakke=Math.round(hz*px);H=bakke+grunn;
+  const r=Math.min(2.5,devicePixelRatio||1);
+  for(const [k,G] of [[c,skjerm],[bakC,bakG],[forC,forG]]){k.width=W*r;k.height=H*r;G.setTransform(r,0,0,r,0,0)}
+  c.style.height=H+'px';lag.width=Math.round((V1-V0)/DX);lag.height=Math.round(hz/DX);bilde=lg.createImageData(lag.width,lag.height);
+}
+function tegnBak(){
+  g=bakG;const G=g.createLinearGradient(0,0,0,bakke);G.addColorStop(0,'#a9d3e8');G.addColorStop(.7,'#dceef2');G.addColorStop(1,'#f4f5ea');g.fillStyle=G;g.fillRect(0,0,W,H);
+  const as=(h,a,f)=>{const P=[[V0,0]];for(let x=V0;x<=V1+1;x+=.5)P.push([x,h+a*Math.sin(x*.075+h)+a*.45*Math.sin(x*.19+2*h)]);P.push([V1+1,0]);flate(P,f)};
+  as(6.6,1.3,'#c3dcdf');as(4.4,.9,'#aed0c9');
+  for(let i=0;i<46;i++){const x=-51+i*1.9+Math.sin(i*7)*.7;flate([[x-.6,2],[x+.6,2],[x,4.6+Math.sin(i*3.3)*.8]],'#97c1b3')}
+  as(2.3,.35,'#97c1b3');
+}
+function tegnGrunn(){
+  const y=bakke,h=grunn;
+  g.fillStyle='#8a6a4f';g.fillRect(0,y,W,h);g.fillStyle='#755840';g.fillRect(0,y+h*.62,W,h);
+  for(let i=0;i<70;i++){g.fillStyle=i%2?'#a28467':'#5f4633';g.beginPath();g.ellipse((i*157.3)%W,y+16+(i*37.7)%(h-18),2.6,1.7,0,0,7);g.fill()}
+  g.fillStyle='#5fa052';g.fillRect(0,y,W,7);g.fillStyle='#4b8743';g.fillRect(0,y+6,W,3);
+  const vei=(a,b)=>{const l=sx(a),w=sx(b)-l;g.fillStyle='#b8b2a6';g.fillRect(l-5,y+11,w+10,13);g.fillStyle='#8f8a80';g.fillRect(l-5,y+19,w+10,5);g.fillStyle='#4a5058';g.fillRect(l,y-1,w,13);g.fillStyle='#5b626b';g.fillRect(l,y-1,w,3)};
+  vei(-VEI-.6,-9.8);vei(-7.4,.6);
+  for(const x of [-VEI,-13.55,-9.95,-7.25,-3.65,0]){g.fillStyle='#fff';g.fillRect(sx(x)-px*.09,y-1,px*.18,2.5)}
+}
+function rekkverk(x){boks(x-.07,0,.14,.75,'#8b949d');boks(x-.17,.45,.34,.34,'#c9d0d6',.06)}
+function bil(x,i){
+  const bakfra=x<MIDT, F=[['#d8443c','#b5342d'],0,['#e9edf0','#c6ced5'],['#3c78a8','#2d5f88']][i];
+  g.fillStyle='#0003';g.beginPath();g.ellipse(sx(x),bakke,1.35*px,3,0,0,7);g.fill();
+  if(i===1){                                   // lastebil forfra
+    boks(x-1.05,0,.45,.95,'#1d2228',.1);boks(x+.6,0,.45,.95,'#1d2228',.1);
+    boks(x-1.27,.75,2.54,3.1,'#eef1f3',.08);boks(x-1.27,3.6,2.54,.25,'#cfd6db',.08);
+    boks(x-1.17,.45,2.34,2.55,'#e0a02c',.22);boks(x-1.17,.45,2.34,.6,'#3a424b',.1);
+    boks(x-1,1.75,2,.95,'#27394c',.12);flate([[x-.7,1.8],[x-.25,1.8],[x+.1,2.65],[x-.35,2.65]],'#48617a');
+    boks(x-.6,1.15,1.2,.1,'#a87415');boks(x-.6,1.35,1.2,.1,'#a87415');
+    for(const s of [-1,1]){boks(x+s*.88-.2,.62,.4,.24,'#fff6c9',.08);boks(x+s*1.36-.09,1.8,.18,.7,'#2a323a',.05)}
+    return;
+  }
+  for(const s of [-1,1])boks(x+s*.72-.16,0,.32,.55,'#1d2228',.08);
+  flate([[x-.72,.9],[x-.55,1.45],[x+.55,1.45],[x+.72,.9]],F[0]);boks(x-.56,1.36,1.12,.14,F[0],.07);
+  flate([[x-.6,.93],[x-.47,1.36],[x+.47,1.36],[x+.6,.93]],'#27394c');flate([[x-.4,.95],[x-.12,.95],[x+.08,1.34],[x-.2,1.34]],'#4d687f');
+  boks(x-.92,.28,1.84,.68,F[0],.18);boks(x-.92,.28,1.84,.22,F[1],.1);
+  boks(x-.26,.36,.52,.13,'#fff',.02);
+  for(const s of [-1,1]){boks(x+s*.7-.17,.64,.34,.18,bakfra?'#8e1717':'#fff6c9',.07);boks(x+s*.96-.1,.95,.2,.14,F[1],.05)}
+  if(!bakfra)boks(x-.4,.58,.8,.16,'#2a323a',.06);
+}
+function vegg(b,f,midt){                       // én støyskjerm i snitt
+  const K=kanter(b),x=b.avstand,fot=b.topp==='vinklet'?K[0][1]:b.hoyde,t=.34;
+  const X=v=>f(v), ln=(P,fa,br)=>{g.lineJoin='round';g.lineCap='butt';strek(P.map(q=>[X(q[0]),q[1]]),fa,br)};
+  g.fillStyle='#b9bdc1';g.fillRect(sx(X(x))-.42*px,bakke,.84*px,Math.min(1.3*px,grunn*.45));g.fillStyle='#9da2a7';g.fillRect(sx(X(x))-.42*px,bakke,.84*px,3);
+  const P=b.topp==='vinklet'?[[x,0],...K]:[[x,0],[x,b.hoyde]];
+  if(b.absorb){const O=P.map((q,i)=>i===2?[q[0]-.3*Math.cos(b.vinkel*Math.PI/180),q[1]-.3*Math.sin(b.vinkel*Math.PI/180)]:[q[0]-.3,q[1]-(i===1&&P.length>2?-.02:0)]);ln(O,'#c98a2b',.32);
+    g.fillStyle='#8a5a14';for(let z=.25;z<fot-.1;z+=.4){g.beginPath();g.arc(sx(X(x-.3)),sz(z),Math.max(.7,.055*px),0,7);g.fill()}
+    if(midt){ln([[x+.3,0],[x+.3,b.hoyde]],'#c98a2b',.32)}}
+  ln(P,'#5e4632',t);ln(P.map(q=>[q[0]+.04,q[1]]),'#94714f',t*.55);
+  if(b.topp==='t'){boks(X(x)-b.bredde/2,b.hoyde-.3,b.bredde,.34,'#5e4632',.05);boks(X(x)-b.bredde/2+.05,b.hoyde-.12,b.bredde-.1,.12,'#94714f',.03)}
+  for(const z of hull(b))boks(X(x)-.45,z-.09,.9,.18,'#e8f4f8');
+}
+function hus(a,N1,N2,sp){                      // gavlen mot oss, sp = speilvendt
+  const X=(u,b=0)=>sp?a+8-u-b:a+u, M=a+4;
+  boks(a-.1,0,8.2,.35,'#a3a8ab');
+  boks(X(5.6,.7),7,.7,2.1,'#8d4f41');boks(X(5.5,.9),9,.9,.2,'#5f6468');
+  for(const [z,d] of [[.35,N1],[3.1,N2]])boks(a,z,8,z<1?2.75:2.9,farge(d));
+  flate([[a,6],[a+8,6],[M,8.6]],farge(N2));
+  g.save();g.beginPath();g.moveTo(sx(a),sz(.35));g.lineTo(sx(a),sz(6));g.lineTo(sx(M),sz(8.6));g.lineTo(sx(a+8),sz(6));g.lineTo(sx(a+8),sz(.35));g.clip();
+  g.fillStyle='#0f1f331c';for(let u=.35;u<8;u+=.35)g.fillRect(sx(a+u),0,1,bakke);g.restore();
+  boks(a-.05,3,8.1,.16,'#fff');for(const u of [-.05,7.87])boks(a+u,.35,.18,5.7,'#fff');
+  strek([[a-.75,5.62],[M,8.75],[a+8.75,5.62]],'#fff',.3);strek([[a-.85,5.8],[M,9],[a+8.85,5.8]],'#3d444c',.32);
+  const vindu=(u,z,b,h)=>{const x=X(u,b);boks(x-.13,z-.13,b+.26,h+.26,'#fff');boks(x,z,b,h,'#35536b');flate([[x+b*.1,z],[x+b*.45,z],[x+b*.8,z+h],[x+b*.45,z+h]],'#6f93ab');boks(x+b/2-.045,z,.09,h,'#fff');boks(x-.2,z-.25,b+.4,.12,'#e4e8ea')};
+  vindu(.75,1.15,1.5,1.25);vindu(.75,4,1.5,1.25);vindu(5.75,4,1.5,1.25);rund(M,7.25,.5,'#fff');rund(M,7.25,.36,'#35536b');
+  boks(X(5.75,1.25),.35,1.25,2.25,'#fff');boks(X(5.87,1.01),.35,1.01,2.12,'#28455e');boks(X(6.1,.55),1.6,.55,.6,'#9fc0d3');boks(X(5.5,1.75),0,1.75,.3,'#c4c8ca');
+  const s=Math.max(17,Math.min(27,1.65*px));
+  for(const [z,d] of [[1.75,N1],[4.65,N2]])skrift(Math.round(d),sx(M),sz(z),s,lysTekst(d)?'#fff':'#0f1f33',800);
+}
+function folk(x){                              // en voksen og et barn med ball
+  const f=(x,h,bu,ge,ha)=>{const u=h/1.75;for(const s of [-1,1]){boks(x+s*.12*u-.1*u,0,.2*u,.8*u,bu,.05);boks(x+s*.13*u-.13*u,0,.26*u,.1,'#2b2b2b',.04)}
+    boks(x-.27*u,.72*u,.54*u,.66*u,ge,.14*u);for(const s of [-1,1])boks(x+s*.33*u-.075*u,.75*u,.15*u,.58*u,ge,.07*u);rund(x,1.57*u,.19*u,'#f0c49c');g.fillStyle=ha;g.beginPath();g.arc(sx(x),sz(1.6*u),.21*u*px,Math.PI,0);g.fill()};
+  f(x-.5,1.75,'#34495e','#e36a4d','#5a3b28');f(x+.65,1.1,'#5b4a8a','#f2c94c','#c98a3c');rund(x+1.35,.2,.2,'#fff');rund(x+1.35,.2,.09,'#c81e27');
+}
+function merke(x,d){                           // støytallet i hagen, som et skilt
+  const s=smal?17:19,b=s*3.4,h=s*1.6,A=side(S,0),X=Math.min(sx(x),sx(S.hus-.8)-b/2);let Y=sz(2.35)-h;
+  if(X-sx(A.avstand)<b/2+40){const y=sz(A.hoyde)-52-h;if(y<Y){Y=y;strek([[x,2],[x,(bakke-Y-h)/px]],'#fff',2/px)}}   // trangt: løft skiltet over høydemålet
+  g.fillStyle=farge(d);g.beginPath();g.moveTo(X-6,Y+h-1);g.lineTo(X+6,Y+h-1);g.lineTo(X,Y+h+8);g.fill();
+  g.beginPath();g.roundRect(X-b/2,Y,b,h,7);g.strokeStyle='#fff';g.lineWidth=4;g.stroke();g.fill();skrift(Math.round(d)+' dB',X,Y+h/2+1,s,lysTekst(d)?'#fff':'#0f1f33',800);
+}
+function tegnFor(){
+  g=forG;g.clearRect(0,0,W,H);tegnGrunn();
+  const hage=hageX(S), nabo=hageX(S);
+  gran(speil(nabo+2.2),5,'#3f7a58','#336749');lauv(speil(nabo-1.6),3.4);
+  FELT.forEach(bil);if(!S.midt)rekkverk(MIDT);
+  if(S.midt>0)vegg({hoyde:S.midt,avstand:0,topp:'rett',glippe:0,absorb:S.midtAbs},x=>MIDT+x,true);
+  vegg2(0);vegg2(1);
+  hus(S.hus,N[1],N[2],false);hus(speil(S.hus+8),N[3],N[4],true);
+  folk(hage);merke(hage,N[0]);
+  const y=bakke+grunn-13,s=smal?14:15,t=(a,x)=>{const X=sx(x);if(X>25&&X<W-25)skrift(a,X,y,s,'#fff')};
+  t('Huset',S.hus+4);t('Naboen',speil(S.hus+4));t('Hagen',hage+1);t('Veien',smal?(na()?-13:-4):MIDT);
+}
+const vegg2=n=>{const b=side(S,n);if(b.hoyde>0)vegg(b,n?speil:x=>x)};
+function tegn(){
+  const D=bilde.data,w=lag.width,h=lag.height,a=ix(V0),soner=S.vis==='soner',gulv=S.type==='tette'?.03:S.type==='flere'?(S.lyd==='lys'?.1:.055):.08;
+  for(let y=0,o=0;y<h;y++){let k=(h-y)*NX+a;for(let x=0;x<w;x++,k++,o+=4){
+    if(soner){const s=SONE.findIndex(v=>niva[k]+.5<v[0]),f=SONERGB[s];D[o]=f[0];D[o+1]=f[1];D[o+2]=f[2];D[o+3]=205}
+    else{const v=p[k]*styrke[k]-gulv;D[o]=11;D[o+1]=79;D[o+2]=138;D[o+3]=v>0?205*Math.min(1,Math.pow(v,.7)):0}
+  }}
+  lg.putImageData(bilde,0,0);
+  skjerm.drawImage(bakC,0,0,W,H);skjerm.imageSmoothingQuality='high';skjerm.drawImage(lag,0,0,W,bakke);skjerm.drawImage(forC,0,0,W,H);
+}
+
+// ---------- Nærbildet ----------
+function naerbilde(){
+  const b=side(S,na()),h=b.hoyde,TB=b.bredde/2,naa=b.topp==='vinklet'?Math.min(b.lengde,h)*Math.sin(b.vinkel*Math.PI/180)+.35:TB,k=Math.min(236/Math.max(3,h+.7),150/Math.max(.1,naa)),G=290,X=x=>180+x*k,Z=z=>G-z*k,r=v=>v.toFixed(1),K=kanter({...b,avstand:0});
+  const vink=b.topp==='vinklet',fot=vink&&h?K[0][1]:h,t=Math.max(8,.2*k),L=K[0]||[0,0],T=K.at(-1)||[0,0];
+  const linje=(P,f,w)=>`<polyline points="${P.map(q=>r(X(q[0]))+','+r(Z(q[1]))).join(' ')}" fill="none" stroke="${f}" stroke-width="${r(w)}" stroke-linejoin="miter"/>`;
+  const P=vink?[[0,0],...K]:[[0,0],[0,h]],ab=Math.max(12,.3*k),off=(t+ab)/2/k;
+  let s=`<rect width="360" height="340" fill="#dcecf2"/><rect y="${G}" width="360" height="50" fill="#8a6a4f"/><rect y="${G}" width="360" height="8" fill="#5fa052"/>`;
+  if(h){
+    s+=`<rect x="${r(180-t*1.3)}" y="${G}" width="${r(t*2.6)}" height="34" fill="#b9bdc1"/>`;
+    if(b.absorb){
+      const c=Math.cos(b.vinkel*Math.PI/180),n=Math.sin(b.vinkel*Math.PI/180);
+      s+=linje(vink?[[-off,0],[-off,fot-off*Math.tan(b.vinkel*Math.PI/360)],[K[1][0]-off*c,K[1][1]-off*n]]:[[-off,0],[-off,h-(b.topp==='t'?.1:0)]],'#d79a3a',ab);
+      for(let z=.18,i=0;z<fot-.15;z+=11/k,i++)s+=`<circle cx="${r(X(-off)+(i%2?3:-3))}" cy="${r(Z(z))}" r="1.8" fill="#8a5a14"/>`;
+    }
+    s+=linje(P,'#6b4f38',t)+linje(P,'#94714f',t*.5);
+    for(let z=.5;z<fot;z+=.5)s+=`<path d="M${r(180-t/2)} ${r(Z(z))}h${r(t)}" stroke="#4f3927" stroke-width="1.5"/>`;
+    if(b.topp==='t')s+=`<rect x="${r(X(-TB))}" y="${r(Z(h)-2)}" width="${r(2*TB*k)}" height="${r(Math.max(9,.17*k))}" rx="2" fill="#6b4f38"/><rect x="${r(X(-TB)+2)}" y="${r(Z(h))}" width="${r(2*TB*k-4)}" height="4" fill="#a9855f"/>`;
+    for(const z of hull(b))s+=`<rect x="${r(180-t/2-(b.absorb?ab:0)-1)}" y="${r(Z(z)-3)}" width="${r(t+(b.absorb?ab:0)+2)}" height="6" fill="#dcecf2"/>`;
+    // lydveien over kantene
+    const o=9/k,hj=(b.absorb?t/2+ab:t/2)/k,hb=t/2/k,cv=Math.cos(b.vinkel*Math.PI/180),sv=Math.sin(b.vinkel*Math.PI/180);
+    const hjorner=vink?[[T[0]-cv*hj-o*(cv+sv)*.7,T[1]-sv*hj+o*(cv-sv)*.7],[T[0]+cv*hb+o*(cv-sv)*.7,T[1]+sv*hb+o*(cv+sv)*.7],[L[0]+hb+o,L[1]+o*.4]]:[[-hj-o,h+o*.7],[hb+o,h+o*.7],...(b.topp==='t'?[[-TB-o,h+o*.7],[TB+o,h+o*.7]]:[])];
+    const V=sti(-165/k,.45,150/k,Math.min(1.5,h*.6),hjorner).P;
+    s+=`<polyline points="${V.map(q=>r(X(q[0]))+','+r(Z(q[1]))).join(' ')}" fill="none" stroke="#0b4f8a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/><circle cx="330" cy="${r(Z(V.at(-1)[1]))}" r="5" fill="#0b4f8a"/>`;
+  }
+  // en voksen på 1,75 m til sammenligning
+  const u=k,q=272;s+=`<g fill="#34495e"><rect x="${r(q-.2*u)}" y="${r(G-.8*u)}" width="${r(.17*u)}" height="${r(.8*u)}"/><rect x="${r(q+.03*u)}" y="${r(G-.8*u)}" width="${r(.17*u)}" height="${r(.8*u)}"/></g><rect x="${r(q-.27*u)}" y="${r(G-1.42*u)}" width="${r(.54*u)}" height="${r(.7*u)}" rx="${r(.13*u)}" fill="#e36a4d"/><circle cx="${q}" cy="${r(G-1.58*u)}" r="${r(.18*u)}" fill="#f0c49c"/><path d="M${r(q-.2*u)} ${r(G-1.6*u)}a${r(.2*u)} ${r(.2*u)} 0 0 1 ${r(.4*u)} 0z" fill="#5a3b28"/>`;
+  s+=`<g font-family="Source Sans 3,Arial" font-weight="600" font-size="16" fill="#fff"><text x="14" y="328">Mot veien</text><text x="346" y="328" text-anchor="end">Mot ${na()?'naboen':'huset'}</text></g><g font-family="Source Sans 3,Arial" font-weight="600" font-size="16" fill="#17202b"><text x="14" y="26">${h?({rett:'Rett topp',vinklet:'Vinklet topp',t:'T-form'})[b.topp]+', '+m(h):'Ingen skjerm'}</text></g>`;
+  if(h)s+=`<text x="14" y="47" font-family="Source Sans 3,Arial" font-size="15" fill="#0b4f8a">Stiplet: veien lyden må ta</text>`;
+  el('naer').innerHTML=`<svg viewBox="0 0 360 340">${s}</svg>`;
+}
+
+// ---------- Tall og tekst ----------
+let N=[0,0,0,0,0],ventKart=0,spekter=null;
+// ---------- Trafikklyd: hver bil lages for seg, med dekkstøy, motor og dopplereffekt ----------
+let ac=null,eq=[],hoved=null,lydPaa=false,medSkjerm=true;
+const FB=[125,250,500,1000,2000,4000], SEK=24;
+function lagTrafikk(sr){
+  const n=sr*SEK,ut=[new Float32Array(n),new Float32Array(n)],P2=2*Math.PI;
+  let fro=7;const tilf=()=>(fro=(fro*16807)%2147483647)/2147483647, jevn=(a,b)=>a+(b-a)*tilf();
+  // filter: smalt bånd rundt f, regnet på nytt etter som bilen passerer
+  const nyttBaand=()=>({l:0,b:0}), baand=(s,x,f,q)=>{const k=2*Math.sin(Math.PI*Math.min(f,sr/7)/sr);s.l+=k*s.b;const h=x-s.l-s.b/q;s.b+=k*h;return s.b/q};
+  let tt=0;const biler=[];
+  while(tt<SEK){biler.push({t:tt,felt:Math.floor(tilf()*4),tung:tilf()<.13});tt+=jevn(.6,2.3)}
+  for(const b of biler){
+    const d=[9,12.5,19,22.5][b.felt], retn=b.felt<2?1:-1, v=(b.tung?18:19.5)*jevn(.93,1.07), T=b.tung?4.5:3.6;
+    const dekk=jevn(760,1000)*(b.tung?.72:1), klang=dekk*jevn(1.25,1.5), f0=b.tung?jevn(62,78):jevn(72,105), styrke=(b.tung?1.75:1)*jevn(.8,1.15);
+    const A=nyttBaand(),B=nyttBaand(),C=nyttBaand(),L=nyttBaand();let fase=tilf()*6,mork=0;
+    for(let i=0,m=Math.floor(2*T*sr);i<m;i++){
+      const u=i/sr-T, x=v*u, r=Math.hypot(d,x), dop=1/(1+v*x/r/343), kant=Math.min(1,(T-Math.abs(u))*1.4), g=styrke*9/r*kant;
+      const w=tilf()*2-1;
+      // dekkstøy: bred topp rundt 800 til 1000 Hz, pluss en svak syngende tone fra mønsteret i dekket
+      let s=1.5*baand(A,w,dekk*dop,.8)+.8*baand(B,w,klang*dop,14)+.5*baand(C,w,2300*dop,.7)*9/r;
+      // motor: grunntone med overtoner, og rumling
+      fase+=P2*f0*dop/sr;
+      const M=Math.sin(fase)+.7*Math.sin(2*fase+.6)+.45*Math.sin(3*fase+1.9)+.3*Math.sin(4*fase+.3)+.2*Math.sin(6*fase+2.2);
+      s+=(b.tung?.16:.035)*M*(1+.35*w)+(b.tung?1.5:.7)*baand(L,w,b.tung?95:120,1);
+      mork+=(s-mork)*Math.min(1,20/r+.2);    // lufta og bakken tar litt av den lyse lyden på avstand
+      const side=.5+.45*retn*x/r, k=(((Math.floor((b.t+u)*sr)%n)+n)%n);
+      ut[0][k]+=mork*g*Math.sqrt(1-side);ut[1][k]+=mork*g*Math.sqrt(side);
+    }
+  }
+  // jevn dur fra trafikken lenger unna, uten bølging
+  for(const o of ut){let a=0,c=0;for(let i=0;i<n;i++){const w=tilf()*2-1;a+=(w-a)*.05;c+=(a-c)*.05;o[i]+=.75*(a-c*.6)*Math.min(1,i/2000,(n-i)/2000)}}
+  // form klangen som vanlig veitrafikk: mer dyp lyd, og lite sus øverst
+  for(const o of ut){let a=0,c=0,d=0,h=0;const k=1-Math.exp(-P2*2300/sr),kd=1-Math.exp(-P2*200/sr),kh=1-Math.exp(-P2*35/sr);
+    for(let i=0;i<n;i++){a+=(o[i]-a)*k;c+=(a-c)*k;d+=(c-d)*kd;h+=(d-h)*kh;o[i]=c+5.5*(d-h)}}
+  let e=0;for(const o of ut)for(let i=0;i<n;i+=3)e+=o[i]*o[i];
+  const k=.13/Math.sqrt(e*3/n/2);for(const o of ut)for(let i=0;i<n;i++)o[i]=Math.tanh(o[i]*k*1.1)/1.1;
+  return ut;
+}
+function byggLyd(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  const sr=24000;hoved=ac.createGain();hoved.gain.value=0;hoved.connect(ac.destination);
+  el('lydknapp').setAttribute('aria-busy','true');
+  const ferdig=ut=>{const buf=ac.createBuffer(2,ut[0].length,sr);ut.forEach((o,i)=>buf.copyToChannel(o,i));
+  const kilde=ac.createBufferSource();kilde.buffer=buf;kilde.loop=true;
+  let siste=kilde;
+  eq=FB.map((f,i)=>{const q=ac.createBiquadFilter();q.type=i===0?'lowshelf':i===5?'highshelf':'peaking';q.frequency.value=i===0?175:i===5?2900:f;q.Q.value=1.2;siste.connect(q);siste=q;return q});
+  siste.connect(hoved);kilde.start();el('lydknapp').removeAttribute('aria-busy');lydInn()};
+  // regn i bakgrunnen, så bølgene ikke stopper opp på mobil
+  try{const w=new Worker(URL.createObjectURL(new Blob([`const SEK=${SEK};${lagTrafikk};onmessage=e=>postMessage(lagTrafikk(e.data))`],{type:'text/javascript'})));
+    w.onmessage=e=>{ferdig(e.data);w.terminate()};w.onerror=()=>{w.terminate();ferdig(lagTrafikk(sr))};w.postMessage(sr)}catch{ferdig(lagTrafikk(sr))}
+}
+function lydInn(){                            // hvert tonebånd dempes like mye som i modellen
+  if(!eq.length||!spekter)return;
+  const D=spekter[0].map((v,i)=>medSkjerm?10*Math.log10(v/spekter[1][i]):0), snitt=D.reduce((a,v)=>a+v,0)/6;
+  eq.forEach((q,i)=>q.gain.setTargetAtTime((D[i]-snitt)*.85,ac.currentTime,.1));
+  hoved.gain.setTargetAtTime(lydPaa?(+el('volum').value/80)**2*10**(snitt/20):0,ac.currentTime,.08);
+}
+
+const tall=s=>[[hageX(s),1.5],[s.hus,2],[s.hus,4.8],[speil(s.hus),2],[speil(s.hus),4.8]].map(([x,z])=>lydnivaa(x,z,s));
+function hold(){                              // toppen skal ikke stikke ut over veien, og hagen skal få plass
+  for(const b of S.sider){
+    const inn=b.topp==='vinklet'?Math.min(b.lengde,b.hoyde)*Math.sin(b.vinkel*Math.PI/180):b.topp==='t'?b.bredde/2:0;
+    b.avstand=Math.min(Math.max(b.avstand,1,Math.ceil(inn*2-.01)/2),maksAvst());
+  }
+}
+const demp=[0,0,0];                           // demping i hagen for dyp, middels og lys lyd
+function oppdater(kart=true){
+  hold();
+  const uten={...S,midt:0,sider:S.sider.map(b=>({...b,hoyde:0}))},U=tall(uten),b=side(S,na());
+  N=tall(S);const R=N.map(Math.round), hagen=hageX(S);
+  lydnivaa(hagen,1.5,uten);const F=[...SP];lydnivaa(hagen,1.5,S);const M=[...SP];
+  spekter=[M,F];for(let i=0;i<3;i++)demp[i]=Math.round(10*Math.log10(F[i]/M[i]));
+  const nr=['dyp','middels','lys'].indexOf(S.lyd);
+  el('lydtekst').textContent=['Dyp lyd (125 Hz) er motorer og tunge kjøretøy.','Middels lyd (250 Hz) ligger mellom motorlyd og dekkstøy.','Lys lyd (500 Hz) er mer som dekkstøy, som er sterkest rundt 1000 Hz.'][nr]+(demp[nr]>0?` Skjermene demper den med ${demp[nr]} dB i hagen.`:'')+' Tallene i tegninga gjelder all lyden samlet.';
+  lydInn();
+  el('tall').innerHTML=['I hagen','Første etasje','Andre etasje','Naboen, første etasje'].map((n,i)=>{
+    const d=Math.round(U[i]-N[i]);return `<div style="--f:${farge(N[i])}"><small>${n}</small><b>${R[i]} dB</b><small>${d>0?d+' dB lavere enn uten skjermer':d<0?-d+' dB høyere enn uten skjermer':'som uten skjermer'}</small></div>`}).join('');
+  const A=side(S,0),B=side(S,1),maks=Math.max(R[0],R[1],R[2]);
+  const hard={...S,sider:S.sider.map(x=>({...x,absorb:true}))},vinn=Math.round(N[1]-tall(hard)[1]);
+  el('dom').textContent=!A.hoyde&&!B.hoyde&&!S.midt?'Uten skjerm går lyden rett på husene. Dra opp en skjerm i tegninga.':
+    N[3]-U[3]>=.5?'Naboen får mer støy enn uten skjermer, fordi lyden kastes tilbake fra den andre sida. Prøv absorberende kledning.':
+    A.glippe>=2&&A.hoyde>=2?'Lyden lekker gjennom glippene. Tett dem, og se hva det gjør for hagen.':
+    !A.absorb&&vinn>=2?`Lyden kastes fram og tilbake mellom harde flater. Absorberende kledning gir ${vinn} dB lavere støy i første etasje.`:
+    maks<60?'Alle tre punktene ved huset er under 60 dB i modellen.':
+    maks<65?'Alle tre punktene ved huset er under 65 dB i modellen. Klarer du å få dem under 60?':
+    R[1]<65?'Punktet ved første etasje er under 65 dB, men andre etasje ligger høyere og får fortsatt mye støy.':
+    'Det er fortsatt 65 dB eller mer ved husveggen i modellen. Klarer du å komme under?';
+  const V={...b,hus:S.hus,midt:S.midt};
+  el('avstand').max=maksAvst();
+  for(const k of ['hoyde','avstand','hus','midt','vinkel','lengde','bredde','glippe']){el(k).value=V[k];el('o_'+k).textContent=k==='vinkel'?V[k]+'°':k==='glippe'?(V[k]?no(V[k],V[k]%1?1:0)+' %':'ingen'):k!=='avstand'&&!V[k]?'ingen':m(V[k])}
+  el('absorb').checked=b.absorb;el('midtAbs').checked=S.midtAbs;el('midtboks').hidden=!S.midt;el('vinkelboks').hidden=el('lengdeboks').hidden=b.topp!=='vinklet';el('breddeboks').hidden=b.topp!=='t';el('hvem').hidden=S.lik;
+  el('hvilken').textContent=S.lik?(S.egen?'Begge skjermene, med valgene fra huset':'Begge skjermene'):S.hvem?'Skjermen ved naboen':'Skjermen ved huset';
+  const trykk=(q,f)=>alle(q).forEach((x,i)=>x.setAttribute('aria-pressed',f(x.dataset.v,i,x)));
+  trykk('.valg[data-k] button',(v,i,x)=>S[x.parentNode.dataset.k]===v);trykk('#topp button',v=>b.topp===v);trykk('#likhet button',v=>S.lik===(v==='1'));trykk('#hvem button',v=>S.hvem===+v);
+  trykk('#ferdig button',(v,i)=>{const F={...SKJERM,...FERDIG[i][0]};return S.lik&&S.midt===FERDIG[i][1]&&(!S.midt||S.midtAbs)&&(F.hoyde===0?b.hoyde===0:Object.keys(F).every(k=>(k==='vinkel'||k==='lengde')&&F.topp!=='vinklet'||k==='bredde'&&F.topp!=='t'||k==='avstand'&&F[k]>maksAvst()||F[k]===b[k]))});
+  storrelse();tegnBak();tegnFor();naerbilde();
+  alle('.grep').forEach(x=>{
+    const n=+x.dataset.s,s=side(S,n),X=sx(n?speil(s.avstand):s.avstand),opp=x.classList.contains('opp');
+    x.hidden=X<0||X>W;x.style.left=Math.min(W-36,Math.max(36,X))+'px';x.style.top=(opp?sz(s.hoyde)-(s.hoyde?25:20):bakke+(smal?20:25))+'px';
+    x.firstChild.textContent=opp?'↕ '+m(s.hoyde):'↔ '+m(s.avstand);
+    x.setAttribute('aria-label',(opp?'Høyde ':'Avstand fra veikanten ')+m(opp?s.hoyde:s.avstand)+(S.lik?', begge skjermene':n?', ved naboen':', ved huset')+'. Dra eller bruk piltastene.');
+  });
+  nyVerden();
+  if(kart){clearTimeout(ventKart);ventKart=setTimeout(()=>{nyttKart();if(pause)stille()},60)}
+}
+const nullstill=()=>{p.fill(0);q.fill(0);tid=0};
+const stille=()=>{nullstill();for(let i=0;i<440;i++)steg();tegn()};
+const sett=o=>{Object.assign(S,o);oppdater()};
+const settSkjerm=(o,n=na())=>{Object.assign(S.sider[S.lik?0:n],o);oppdater()};
+for(const k of ['hoyde','avstand','vinkel','lengde','bredde','glippe'])el(k).oninput=e=>settSkjerm({[k]:+e.target.value});
+for(const k of ['hus','midt'])el(k).oninput=e=>{nullstill();sett({[k]:+e.target.value})};
+el('midtAbs').onchange=e=>{nullstill();sett({midtAbs:e.target.checked})};
+el('absorb').onchange=e=>{nullstill();settSkjerm({absorb:e.target.checked})};
+alle('.valg[data-k] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;if(k!=='vis')nullstill();sett({[k]:b.dataset.v})});
+alle('#topp button').forEach(b=>b.onclick=()=>{nullstill();settSkjerm({topp:b.dataset.v,...(side(S,na()).hoyde?{}:{hoyde:2.5})})});
+alle('#likhet button').forEach(b=>b.onclick=()=>{const lik=b.dataset.v==='1';if(lik===S.lik)return;if(!lik&&!S.egen)S.sider[1]={...S.sider[0]};sett({lik,hvem:0,egen:true})});
+alle('#hvem button').forEach(b=>b.onclick=()=>sett({hvem:+b.dataset.v}));
+alle('#ferdig button').forEach((b,i)=>b.onclick=()=>sett({lik:true,egen:false,hvem:0,midt:FERDIG[i][1],midtAbs:FERDIG[i][1]>0,sider:[0,1].map(()=>({...SKJERM,...FERDIG[i][0]}))}));
+el('lydknapp').onclick=()=>{
+  if(!ac)try{byggLyd()}catch{el('lydtekst').textContent='Lyd virker ikke i denne nettleseren.';return}
+  lydPaa=!lydPaa;ac.resume().catch(()=>{});setTimeout(()=>{if(lydPaa&&ac.state!=='running')el('lydtekst').textContent='Nettleseren stopper lyden. Trykk på knappen en gang til, eller sjekk at fanen ikke er dempet.'},900);el('lydknapp').setAttribute('aria-pressed',lydPaa);el('lydknapp').setAttribute('aria-label',lydPaa?'Slå av lyden':'Slå på lyden');el('lydvalg').hidden=!lydPaa;lydInn();
+};
+el('volum').oninput=lydInn;
+alle('#lytt button').forEach(x=>x.onclick=()=>{medSkjerm=x.dataset.v==='1';alle('#lytt button').forEach(y=>y.setAttribute('aria-pressed',y===x));lydInn()});
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():lydPaa&&ac.resume()});
+el('pause').onclick=()=>{pause=!pause;el('pause').textContent=pause?'Spill av':'Pause'};
+const trinn=(v,s,a,b)=>Math.min(b,Math.max(a,Math.round(v/s)*s));
+alle('.grep').forEach(x=>{
+  const n=+x.dataset.s,opp=x.classList.contains('opp'),velg=()=>{if(!S.lik)S.hvem=n};
+  x.onpointerdown=e=>{velg();x.setPointerCapture(e.pointerId);const s={...side(S,n)},x0=e.clientX,y0=e.clientY,skala=px;
+    x.onpointermove=v=>settSkjerm(opp?{hoyde:trinn(s.hoyde-(v.clientY-y0)/skala,.25,0,8)}:{avstand:trinn(s.avstand+(n?-1:1)*(v.clientX-x0)/skala,.5,1,maksAvst())},n)};
+  x.onpointerup=x.onpointercancel=()=>{x.onpointermove=null};
+  x.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();velg();const s=side(S,n);
+    settSkjerm(opp?{hoyde:trinn(s.hoyde+d*.25,.25,0,8)}:{avstand:trinn(s.avstand+d*(n&&e.key.match(/Left|Right/)?-.5:.5),.5,1,10)},n)};
+});
+let bredde=0;const ro=new ResizeObserver(()=>{const w=el('scene').clientWidth;if(w!==bredde){bredde=w;oppdater(false);tegn()}});
+let sist=0,rest=0,synlig=true;
+new IntersectionObserver(e=>{synlig=e[0].isIntersecting}).observe(el('scene'));
+function lokke(t){
+  if(!pause&&synlig){rest=Math.min(5,rest+(t-sist)/8.33);while(rest>=1){steg();rest--}tegn()}
+  sist=t;requestAnimationFrame(lokke);
+}
+function start(d){
+  if(d&&d.S&&d.S.sider){S={...S,...d.S};S.sider=S.sider.map(b=>({...SKJERM,...b}));if(S.type==='rolige')S.type='flere'}
+  if(rolig)el('pause').textContent='Spill av';
+  oppdater(false);nyttKart();stille();
+  bredde=el('scene').clientWidth;ro.observe(el('scene'));document.fonts?.ready.then(()=>{tegnFor();tegn()});
+  requestAnimationFrame(t=>{sist=t;lokke(t)});
+}
+start();
+
+}
+</script>
+<script data-goatcounter="https://rasmus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

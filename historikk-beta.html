@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fra lokal vei til E6: historikken om Omkjøringsvegen på Nardo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Historikken om E6 Omkjøringsvegen og støyskjermene på Nardo, med flyfoto fra 1964, tegninger, planer og vedtak fra arkivene.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Aksjonsgruppa for ny støyskjerm på Nardo">
+<meta property="og:title" content="Fra lokal vei til E6: historikken om Omkjøringsvegen på Nardo">
+<meta property="og:description" content="Dra i flyfotoene fra 1964, 1980-tallet og 2003, og se hva arkivene sier om støyskjermene.">
+<link rel="canonical" href="https://stoyskjermnardo.no/historikk-beta">
+<meta property="og:url" content="https://stoyskjermnardo.no/historikk-beta">
+<meta property="og:image" content="https://stoyskjermnardo.no/og-historikk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flyfoto av samme sted i 1964 og 2003, med teksten Fra åker til E6">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: én lesekolonne, som et saksdokument. Vegskiltblå som aksent, signalgul bare på dB-skalaen. */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616e; --line:#d6dce3;
+  --accent:#0b4f8a; --accent-soft:#e3edf6; --signal:#e8a400; --signal-soft:#fff3d1; --warn:#a33a1f; --warn-soft:#fbebe6;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161d; --surface:#18212b; --fg:#e6ebf0; --muted:#9aa6b3; --line:#2c3845;
+  --accent:#7db4e6; --accent-soft:#1c2c3d; --signal:#f2bd3a; --signal-soft:#3a2f12; --warn:#ef8a6c; --warn-soft:#3a231c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161d; --surface:#18212b; --fg:#e6ebf0; --muted:#9aa6b3; --line:#2c3845;
+  --accent:#7db4e6; --accent-soft:#1c2c3d; --signal:#f2bd3a; --signal-soft:#3a2f12; --warn:#ef8a6c; --warn-soft:#3a231c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:60rem;margin:0 auto;padding-block:40px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:14px}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+section{display:grid;gap:14px}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--fg)}
+.meta{font:400 .8rem/1.4 var(--mono);color:var(--muted)}
+.src{display:block;font:400 .76rem/1.4 var(--mono);color:var(--muted);margin-top:4px}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:grid;gap:16px;border-bottom:3px solid var(--accent);padding-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 .85rem/1.4 var(--mono);color:var(--muted)}
+.facts b{color:var(--fg);font-weight:500}
+
+.krav{background:var(--accent-soft);border-radius:6px;padding:22px 22px 20px;display:grid;gap:12px}
+.krav ol{margin:0;padding-left:1.3rem;display:grid;gap:8px}
+
+/* dB-skala */
+.scale{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 18px 14px;overflow-x:auto}
+.scale svg{display:block;width:100%;min-width:520px;height:auto}
+.scale text{font-family:var(--body);fill:var(--muted);font-size:13px}
+.scale .tick{font-family:var(--mono);font-size:11px}
+.scale .lbl{fill:var(--fg);font-size:14px}
+.scale .big{fill:var(--fg);font-size:15px;font-weight:700}
+
+q{quotes:"“" "”" "‘" "’"}
+blockquote{margin:0;padding:2px 0 2px 16px;border-left:3px solid var(--line);font-style:italic}
+
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:5.2rem 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li > div{min-width:0}
+.tl .yr{font:500 .95rem/1.5 var(--mono);color:var(--accent)}
+.tl .now .yr{color:var(--warn)}
+
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 .78rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td .src{margin-top:2px}
+.tag{display:inline-block;font:500 .72rem/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.soft{background:var(--signal-soft);color:var(--fg)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:7.5rem 1fr;gap:14px}
+.steps li > div{min-width:0}
+.steps .when{font:500 .85rem/1.6 var(--mono);color:var(--muted)}
+
+.docgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:20px 24px;margin:4px 0 18px}
+.docgroups h3{font-size:1rem;margin:0 0 6px}
+.docs{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.docs li{padding-left:2px}
+.docs .ref{display:block;font:500 .78rem/1.4 var(--mono);color:var(--muted)}
+.contact{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.phone{font:500 1.1rem/1 var(--mono);user-select:all}
+button{font:600 .85rem/1 var(--body);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:4px;padding:8px 12px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:6px;align-content:start}
+.stat b{font:800 2rem/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:.95rem}
+.stat small{font:600 .8rem/1 var(--mono);color:var(--muted);letter-spacing:0}
+.support{display:grid;gap:10px}
+.support ol{margin:0;padding-left:1.3rem;display:grid;gap:6px}
+.qa{display:grid;gap:16px}
+.qa div{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:12px}
+.qa h3{font-size:1rem}
+@media (max-width:620px){.stats{grid-template-columns:1fr}}
+.hero{display:block;padding:0;border:0;position:relative;border-radius:10px;overflow:hidden;color:#fff;background:#0f1f33 url("hero-stoykart.jpg") right center/cover no-repeat;isolation:isolate}
+@media (max-width:600px){.hero{background-position:75% center}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(9,22,40,.92) 0%,rgba(9,22,40,.82) 40%,rgba(9,22,40,.4) 68%,rgba(9,22,40,.1) 100%)}
+.hero-in{padding:clamp(24px,5vw,48px);display:grid;gap:18px;max-width:40rem}
+.hero .eyebrow{color:#f2c94c}
+.hero h1{color:#fff;font-size:clamp(2.3rem,7vw,3.6rem)}
+.hero p{font-size:1.15rem;color:#e7edf4}
+.zones{display:flex;height:10px}
+.zones span{flex:1}
+.zone-lbl span{flex:1;padding-left:8px}
+.zone-lbl{display:flex;padding:6px 0 14px;font:500 .72rem/1 var(--mono);color:#c9d6e4;background:#0f1f33}
+.demands{display:grid;gap:12px}
+.demand{border-radius:8px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line)}
+.demand.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.demand.main h3,.demand.main p{color:#fff}
+.demand h3{font-size:1.2rem}
+.tag{justify-self:start;align-self:start;font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:var(--signal-soft);color:var(--fg)}
+.demand.main .tag{background:#f2c94c;color:#0f1f33}
+.demand-row{display:grid;grid-template-columns:1fr;gap:12px}
+.demand-row>div{min-width:0}
+@media (max-width:620px){.demand-row{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .demand.main{background:#13406b;border-color:#13406b}}
+:root[data-theme="dark"] .demand.main{background:#13406b;border-color:#13406b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar .fill{color:#0b1a2b}}
+:root[data-theme="dark"] .bar .fill{color:#0b1a2b}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:6px;align-content:start;min-width:0}
+.kpi b{font:800 2.1rem/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.95rem}
+.kpi.wide{grid-column:span 2}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bar{display:grid;grid-template-columns:4.2rem 1fr;gap:10px;align-items:center}
+.bar .yr{font:500 .85rem/1 var(--mono);color:var(--muted)}
+.bar .track{position:relative;height:30px}
+.bar .fill{height:100%;border-radius:3px;background:var(--accent);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font:700 1rem/1 var(--display);font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.bar .fill.now{background:var(--accent);color:#fff}
+.bar .fill.future{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,#2d6aa5 8px 16px);color:#fff}
+@media (max-width:720px){.kpis{grid-template-columns:1fr 1fr}.kpi.wide{grid-column:1 / -1}}
+@media (max-width:440px){.kpis{grid-template-columns:1fr}}
+.kpi h3{font-size:1.25rem}
+.kpi p{font-size:.95rem;margin-top:4px}
+.kpis .tall2{grid-row:span 3}
+.minor{display:grid;gap:12px;padding:16px 20px;border:1px solid var(--accent-soft);border-radius:8px;background:var(--accent-soft)}
+.minor>div{display:grid;grid-template-columns:9.5rem 1fr;gap:12px;align-items:baseline}
+.minor>div>p{min-width:0}
+@media (max-width:560px){.minor>div{grid-template-columns:1fr;gap:6px}}
+footer{border-top:1px solid var(--line);padding-top:18px}
+figure{margin:0;display:grid;gap:10px}
+figure img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);background:var(--surface)}
+figcaption{font-size:.95rem;color:var(--fg)}
+figcaption .src{margin-top:6px}
+.legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font:500 .8rem/1.3 var(--mono)}
+.legend li{display:flex;flex-direction:column;gap:3px}
+.legend b{font-weight:700}
+.sw{display:block;width:100%;height:12px;border-radius:2px;border:1px solid var(--line)}
+.maps{display:grid;gap:28px}
+@media (max-width:520px){
+  .tl li{grid-template-columns:1fr;gap:4px}
+  .steps li{grid-template-columns:1fr;gap:2px}
+}
+
+/* knapper i toppen */
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 1rem/1.2 var(--body);text-decoration:none;padding:12px 16px;border-radius:6px;background:#f2c94c;color:#0f1f33}
+.btn:hover{background:#ffd95e}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* skole mot boliger */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split>div{border-radius:8px;padding:14px 16px;display:grid;gap:2px;background:var(--surface);border:1px solid var(--line)}
+.split b{font:800 1.6rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.split .yes b{color:var(--accent)}
+.split .no{border-color:var(--warn)}
+.split .no b{color:var(--warn)}
+.split span{font-size:.95rem}
+@media (max-width:440px){.split{grid-template-columns:1fr}}
+/* motstrid */
+.flips{display:grid;gap:14px}
+.flip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;gap:10px}
+.flip h3{font-size:1.1rem}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.pair>div{border-radius:6px;padding:10px 12px;display:grid;gap:4px;align-content:start;min-width:0}
+.pair .was{background:var(--accent-soft)}
+.pair .then{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.pair .when{font:600 .78rem/1.2 var(--mono);color:var(--muted);letter-spacing:.02em}
+.pair p{font-size:1rem}
+.gap{display:grid;place-items:center;text-align:center;font:600 .75rem/1.2 var(--mono);color:var(--warn);min-width:5.5rem}
+.gap i{font-style:normal;font-size:1.4rem;line-height:1}
+@media (max-width:600px){.pair{grid-template-columns:1fr}.gap{min-width:0;grid-auto-flow:column;gap:8px;justify-content:start;padding-left:12px}.gap i{transform:rotate(90deg)}}
+/* sitat fra nabo */
+.voice{margin:0;padding:16px 18px;border-radius:8px;background:var(--accent-soft);display:grid;gap:8px}
+.voice p{font:600 1.15rem/1.45 var(--body);font-style:normal}
+.voice footer{border:0;padding:0;font-size:.9rem;color:var(--muted)}
+/* boks til politikerne */
+.ask{background:var(--surface);border:1px solid var(--line);border-left:4px solid #f2c94c;border-radius:6px;padding:18px 20px;display:grid;gap:8px}
+.explain{display:grid;gap:8px;font-size:.98rem}
+
+.back{font:600 .95rem/1.2 var(--body)}
+.pbars{display:grid;gap:10px}
+.pbar{display:grid;gap:4px}
+.pbar .lab{display:flex;justify-content:space-between;gap:12px;font-size:.98rem}
+.pbar .lab b{font:700 1rem/1.2 var(--display);font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.pbar .track{height:12px;border-radius:3px;background:var(--accent-soft)}
+.pbar .fill{height:100%;border-radius:3px;background:var(--accent)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:14px}
+.q{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.q p{font-size:1.02rem}
+.q footer{border:0;padding:0;font-size:.88rem;color:var(--muted)}
+.note{font-size:.95rem;color:var(--muted)}
+
+/* henvendelser */
+.hhero{border-radius:10px;color:#fff;background:linear-gradient(120deg,#0b1a2b 0%,#0f2c4d 55%,#13406b 100%);padding:clamp(26px,5vw,48px);display:grid;gap:16px}
+.hhero .back{color:#cfe1f3}
+.hhero .eyebrow{color:#f2c94c}
+.hhero h1{color:#fff;font-size:clamp(1.6rem,6vw,3.2rem);overflow-wrap:anywhere}.hhero>*{min-width:0}
+.hhero p.lead{color:#e7edf4;max-width:38rem}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.jump a{font:600 .85rem/1 var(--mono);color:#0f1f33;background:#f2c94c;border-radius:4px;padding:9px 12px;text-decoration:none}
+.jump a:hover{background:#ffd95e}
+.hhero{border-bottom:0}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.duo2{grid-template-columns:1fr}}
+.col{border-radius:8px;padding:16px 18px;display:grid;gap:12px;align-content:start;min-width:0}
+.col h3{font-size:1.1rem}
+.col.know{background:var(--accent-soft)}
+.col.said{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.col blockquote{margin:0;border:0;padding:0;font-style:normal;font-size:1rem;line-height:1.5}
+.col blockquote .s{display:block;font:400 .76rem/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.rail{position:relative;display:grid;gap:18px;padding-left:22px}
+.rail::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ent{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ent::before{content:"";position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.ent.key{border-color:var(--accent);border-width:2px}
+.ent.key::before{background:#f2c94c;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent)}
+.eh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.eh .yr{font:800 1.7rem/1 var(--display);color:var(--accent)}
+.eh .dt{font:500 .85rem/1.3 var(--mono);color:var(--muted)}
+.eh .flag{margin-left:auto;font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:#f2c94c;color:#0f1f33}
+.route{font-size:.95rem}
+.route b{font-weight:600}
+.route .arr{color:var(--muted);padding:0 4px}
+.refs{font:400 .78rem/1.4 var(--mono);color:var(--muted)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sides.one{grid-template-columns:1fr}
+@media (max-width:760px){.sides{grid-template-columns:1fr}}
+.side{border-radius:6px;padding:10px 12px;display:grid;gap:10px;align-content:start;min-width:0}
+.side.h{background:var(--accent-soft)}
+.side.s{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.side .lab{font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.side.h .lab{color:var(--accent)} .side.s .lab{color:var(--warn)}
+.side blockquote{margin:0;border:0;padding:0;font-style:normal;font-size:.98rem;line-height:1.5}
+.side blockquote .s{display:block;font:400 .75rem/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.nt{font-size:.9rem;color:var(--muted)}
+.side.empty{min-height:84px;opacity:.7}
+.side.h.empty{border:1.5px dashed var(--accent)}
+.side.s.empty{border:1.5px dashed var(--warn)}
+.side.empty .lab{opacity:.65}
+.side .miss{margin:0;font-size:.88rem;font-style:italic;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:8px}
+.dl a{font:600 .85rem/1 var(--body);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:8px 11px;text-decoration:none}
+.dl a:hover{background:var(--accent-soft)}
+.decade{font:800 1.05rem/1 var(--display);color:var(--muted);letter-spacing:.02em;margin-top:6px;scroll-margin-top:16px}
+
+/* historikk */
+.beta{display:inline-block;font:600 1rem/1 var(--body);padding:6px 10px;border-radius:6px;background:#f2c94c;color:#0f1f33;vertical-align:middle}
+figure{margin:0;display:grid;gap:10px;min-width:0}
+figure img,figure svg.ill{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);background:var(--surface)}
+figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
+.mapfig{position:relative}.mapfig svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mapfig .ml text{font:700 26px/1 var(--body);fill:#fff;paint-order:stroke;stroke:#0f1f33;stroke-width:7px;stroke-linejoin:round}
+@media (max-width:600px){.mapfig .ml text{font-size:34px;stroke-width:8px}}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.par{grid-template-columns:1fr}}
+.vent{display:block;font:600 .78rem/1.3 var(--mono);color:#000;background:#f2c94c;border-radius:3px;padding:6px 8px;margin-bottom:8px}
+.klipp{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.klipp{grid-template-columns:1fr}}
+.klipp article{background:#f3efe4;color:#1d1a14;border:1px solid #d8cfb8;border-radius:3px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.klipp .ov{font:700 1.45rem/1.15 Georgia,"Times New Roman",serif;overflow-wrap:break-word}.klipp p{font-size:1rem}.klipp .src{color:#5b5444}
+.cmp{position:relative;overflow:hidden;border-radius:6px;border:1px solid var(--line);aspect-ratio:var(--ar,1685/865);background:#222;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;pointer-events:none}
+.cmp .over{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.cmp .str{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px #000a}
+.cmp .str::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#0f1f33;font:700 24px/44px var(--body);text-align:center;box-shadow:0 1px 6px #0008}
+.cmp b{position:absolute;top:10px;font:600 .85rem/1 var(--mono);background:#0f1f33e0;color:#fff;padding:7px 9px;border-radius:4px}
+.cmp .l{left:10px}.cmp .r{right:10px}
+@media (max-width:600px){.cmp{aspect-ratio:4/3}}
+.cmpv{display:flex;flex-wrap:wrap;gap:8px}
+.cmpv button{min-height:44px;padding:10px 14px;font-size:.95rem}
+.cmpv button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.cmpr{width:100%;height:32px;margin:0;accent-color:var(--accent)}
+.tl li{scroll-margin-top:16px}.tl li:target{background:rgba(232,164,0,.2);box-shadow:-12px 0 0 rgba(232,164,0,.2),12px 0 0 rgba(232,164,0,.2)}
+@media (max-width:620px){.tl li{grid-template-columns:1fr;gap:4px}}
+@media print{figure,.tl li{break-inside:avoid}.cmpv,.cmpr,.vent{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hhero">
+  <a class="back" href="./">&larr; Tilbake til faktasida</a>
+  <span class="eyebrow">Historikk</span>
+  <h1>Fra lokal vei til E6 <span class="beta">Beta</span></h1>
+  <p class="lead">Omkjøringsvegen og støyskjermene på Nardo, fra 1964 til i dag. Her er flyfoto, planer, tegninger og vedtak fra arkivene, med kilder.</p>
+  <nav class="jump" aria-label="Hopp til">
+    <a href="#lufta">Fra lufta</a><a href="#d1980">1980</a><a href="#d1986">1986-1989</a><a href="#d1990">1990-1992</a><a href="#d1996">1996-2019</a><a href="#d2023">2023-2026</a>
+  </nav>
+</header>
+
+<section aria-labelledby="lufta">
+  <span class="eyebrow">1964 til 2003</span>
+  <h2 id="lufta">Åkrene ble boligstrøk og firefelts vei</h2>
+  <p>Dra i streken og se det samme stedet til ulike tider. Velg side av Nardokrysset og hvilke år du vil sammenligne.</p>
+  <figure>
+    <div class="cmpv" id="cmps" role="group" aria-label="Velg side av Nardokrysset">
+      <button type="button" data-s="0" aria-pressed="true">Vest for Nardokrysset</button><button type="button" data-s="1" aria-pressed="false">Øst for Nardokrysset</button>
+    </div>
+    <div class="cmpv" id="cmpa" role="group" aria-label="Velg årstall">
+      <button type="button" data-a="0" data-b="1" aria-pressed="false">1964 og 1980-tallet</button><button type="button" data-a="1" data-b="2" aria-pressed="false">1980-tallet og 2003</button><button type="button" data-a="0" data-b="2" aria-pressed="true">1964 og 2003</button>
+    </div>
+    <div class="cmp" id="cmp">
+      <img class="under" src="/historie/luft-vest-2003.jpg" width="1685" height="865" alt="Flyfoto i farger fra 2003, vest for Nardokrysset. E6 har fire felt, med boliger på begge sider.">
+      <img class="over" src="/historie/luft-vest-1964.jpg" width="1685" height="865" alt="Flyfoto fra 1964 av samme sted. En smal vei går skrått gjennom bildet, med boliger på sørsida og jorder på nordsida.">
+      <span class="str"></span><b class="l">1964</b><b class="r">2003</b>
+    </div>
+    <input class="cmpr" id="cmpr" type="range" min="0" max="100" value="50" aria-label="Flytt skillet mellom de to flyfotoene">
+    <figcaption><span id="cmpt" aria-live="polite">I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 hadde den fire.</span>
+      <span class="src">Flyfoto: <a href="https://norgeibilder.no/" target="_blank" rel="noopener">© norgeibilder.no</a>, Kartverket. Trondheim-Meldal 1964, 1980-tallet og 2003. Utsnitt lagt oppå hverandre av aksjonsgruppa, 1964 er gjort lysere, og kartnåla fra søket er fjernet.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="mapfig">
+      <img src="/nardo-1964.jpg" width="1185" height="769" alt="Svart-hvitt flyfoto av Nardo i 1964. Omkjøringsvegen er markert med rødt fra nede til venstre til et kryss øverst i bildet, der rundkjøringen over E6 ligger i dag. Njords veg og Røllikvegen er merket, og boligene ligger allerede tett langs vegen.">
+      <svg viewBox="0 0 1185 769" aria-hidden="true">
+        <line x1="0" y1="729" x2="696" y2="242" stroke="#e02424" stroke-width="5" stroke-dasharray="18 10" stroke-linecap="round"/>
+        <circle cx="696" cy="242" r="34" fill="none" stroke="#f2c94c" stroke-width="7" stroke-dasharray="14 9"/>
+        <g class="ml">
+          <text x="742" y="236">Rundkjøringen</text><text x="742" y="272">over E6 i dag</text>
+          <text x="552" y="410" text-anchor="middle" dominant-baseline="middle" transform="rotate(-31 552 410)">Njords veg</text>
+          <text x="850" y="120" text-anchor="middle" dominant-baseline="middle">Røllikvegen</text>
+          <text x="300" y="475" text-anchor="middle" transform="rotate(-35 300 475)">Omkjøringsvegen i 1964</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>Nabolaget var her før gjennomgangstrafikken.</b> Nardo i 1964, med Omkjøringsvegen markert i rødt. Vegen stoppet i krysset der rundkjøringen over E6 ligger i dag, midt på strekninga som trenger ny skjerm, og fortsatte ikke opp Moholtlia. Boligene i Njords veg og Røllikvegen lå allerede langs vegen. Gjennomgangstrafikken kom da vegen ble sammenhengende i 1969. I 2025 var trafikken 47 200 kjøretøy i døgnet, og beregningene Statens vegvesen bruker for 2027, er 53 170.
+      <span class="src">Flyfoto: <a href="https://norgeibilder.no/?wkid=25833&is3d=false&xmin=270221.8902777838&xmax=272258.1793402838&ymin=7038407.501482554&ymax=7039338.376482554&id=1343%2C3865" target="_blank" rel="noopener">Kartverket / Norge i bilder</a>, Trondheim-Meldal 1964. Utsnitt, gjort lysere, markeringer lagt til av aksjonsgruppa. ÅDT 2025: Statens vegvesen, Trafikkdata. ÅDT 2027: EFLA, Tiltaksutredning for Statens vegvesen, samlerapport 13.05.2025, tabell 4.</span>
+    </figcaption>
+  </figure>
+  <p>Omkjøringsvegen ble bygd om fra to til fire felt mellom Klæbuvegen og Moholt i 1989-1992, som første del av Trondheimspakken.<span class="src"><a href="https://www.strindahistorielag.no/wiki/index.php/Omkj%C3%B8ringsvegen" target="_blank" rel="noopener">WikiStrinda, “Omkjøringsvegen”</a>, Strinda historielag</span></p>
+</section>
+
+<section aria-labelledby="d1980">
+  <span class="eyebrow">1980</span>
+  <h2 id="d1980">Jordvoll langs hagene</h2>
+  <p>I november 1980 ble det bygd støyvoll langs hagene på Nardo, mens veien ennå hadde to felt. Statens vegvesens detaljplan fra mai samme år viste jordvoll med en skjerm på 1 meter på toppen, og vanlig skjerm uten voll andre steder.<span class="src">“Detaljplan støyskjerming Rv. 706, Omkjøringsvegen Nardo”, planhefte II, mai 1980, tegning F1. Utlevert av Statens vegvesen 10.12.2026 (26/369053-3). Byggingen: Norsk vegmuseums bilder fra 04.11.1980, <a href="https://digitaltmuseum.no/011012926613" target="_blank" rel="noopener">NVM 16-F-03242</a></span></p>
+
+
+</section>
+
+
+<section aria-labelledby="d1986">
+  <span class="eyebrow">1986 til 1989</span>
+  <h2 id="d1986">Fire felt, skjønnsrett og støygrenser</h2>
+  <h3 id="avisene">Fra avisene</h3>
+  <div class="klipp">
+    <article><b class="ov">“100 eiendommer berøres”</b><p>Statens vegvesen møtte grunneierne på Sunnland skole. Noen steder ville hovedveien komme 7 til 10 meter fra stueveggen.</p><span class="src">Nidaros, 10.03.1988, s. 5, via nb.no</span></article>
+    <article><b class="ov">“Overhold reglene for støy!”</b><p>Det var det ene kravet fra beboerne. Til gjengjeld skulle de hjelpe til med en rask og grei anleggsstart.</p><span class="src">Adresseavisen, 24.06.1988, s. 5, via nb.no</span></article>
+    <article><b class="ov">“håper at de ikke vil framstå som fengselsmurer”</b><p>Slik skrev vegvesenets prosjektleder om støyskjermene som skulle komme. I samme innlegg fortalte han at en tunnel fra Nardo til Reitgjerdet var skrinlagt, fordi det var for dypt ned til fjell.</p><span class="src">Adresseavisen, Ordet fritt, 13.12.1989, s. 45, via nb.no</span></article>
+    <article><b class="ov">En nabo ba om 60 allerede i 1990</b><p>I et innlegg signert “Nardobeboer” sto det også ønsker om bokser for automatisk trafikkovervåking, jevnlige støymålinger og mer effektiv støyskjerming.</p><span class="src">Adresseavisen, Ordet fritt, 11.12.1990, s. 33, via nb.no</span></article>
+  </div>
+  <ol class="tl">
+      <li id="h-1986-asvang"><span class="yr">Juni 1986</span><div>Åsvang bydelsutvalg gikk enstemmig imot fire felt, blant annet på grunn av <q>de helsemessige sidene ved å bo i umiddelbar nærhet av sterk trafikk</q>.
+        <span class="src">Adresseavisen, 24.06.1986, s. 3, via nb.no</span></div></li>
+      <li id="h-1986"><span class="yr">Oktober 1986</span><div>Vegsjefen oversendte 8. oktober en støyvurdering fra NTH for utvidelsen fra to til fire felt. Trafikken var da om lag 20&nbsp;000 kjøretøy i døgnet, og den eksisterende skjermen var 1 meter høy, på en voll. Rapporten regnet på å heve den til 2 meter: <q>Ved å øke eksisterende skjerms høyde til 2 m, vil det ikke oppstå støyøkning før trafikken overstiger ca 35&nbsp;000 kjt/døgn.</q> I 2025 var trafikken ved Nardo 47&nbsp;200 kjøretøy i døgnet. Rapporten er ELAB STF44 A86126 fra september 1986, og Statens vegvesen utleverte den 30.11.2026. Sammendraget sier: <q>En økning av eksisterende skjermhøyde med 1 m, vil grovt sett motvirke støyøkningen pga. trafikkøkning opp mot 35.000 ÅDT.</q> Det den forutsatte om fartsgrensen står under <a href="/#m-fartstoy">Motstrid</a>.
+        <span class="src">ELAB, <a href="/dok/ELAB_STF44_A86126_Stoyvurdering_vegutvidelse_1986.pdf" target="_blank" rel="noopener">STF44 A86126</a>, september 1986, s. IV. Trondheim bygningsråd, <a href="/dok/Bygningsradet_vedtak_r0291_16-06-1987_utdrag.pdf" target="_blank" rel="noopener">sak R 123, møte 16.06.1987, utdrag s. 1, 4 og 5</a>. ÅDT 2025: Statens vegvesen, Trafikkdata.</span></div></li>
+      <li id="h-1988"><span class="yr">1988</span><div>I mars skrev Statens vegvesen til grunneierne at utvidelsen ville føre til inngrep på over 100 eiendommer, og at de satset <q>på å skjerme boligområdene så godt som mulig</q>. I juni meldte Nidaros om åpen konflikt mellom beboerne og vegvesenet om støyen. Talsmannen for beboerne sa: <q>Det viktigste for oss er å bevare standarden på bomiljøet.</q>
+        <span class="src">Nidaros, 10.03.1988, s. 5, og 16.06.1988, s. 4, via nb.no</span></div></li>
+      <li id="h-skjonn-1989"><span class="yr">15. september 1989</span><div>Trondheim skjønnsrett for bygningssaker avsa skjønn (sak 4/1989) for utvidelsen av Omkjøringsvegen fra Klæbuveien til undergangen ved Nardo skole. Skjønnsforutsetningene sier: <q>Vegvesenet vedlikeholder de støyvoller og skjermer som blir etablert i henhold til punkt 6.1. A.</q> Saksøkeren påtok seg for alle berørte boligeiendommer bygningsmessige tiltak <q>med sikte på at døgnekvivalent støyniva ikke skal overstige 35 desibel A innendørs</q> (pkt. 6.1 B og 6.2 A, s. 16). Retten la til grunn at støynivået foran husfasadene med de nye skjermene ville ligge mellom 55 og 62 dB <q>ved en årsdøgntrafikk på 35000 kjøretøyer</q>, og skrev: <q>Forutsetningen for dette er at årsdøgntrafikken ikke overstiger 35000 kjøretøyer pr. døgn.</q> Retten skrev også at støynivået ved en dobling til 70000 ikke ville stige med mer enn 3 dB, og at økningen ikke ville overstige det de saksøkte måtte finne seg i (s. 22). Om innendørsstøy skrev retten at skjønnsforutsetningene løste spørsmålet <q>ved å garantere at innendørs støynivå ikke skal overstige 35 decibel A</q> (s. 23). Ut over skjønnsforutsetningene og det øvrige fremlagte materialet påtok saksøkeren seg ikke <q>arbeid eller andre forpliktelser</q> (pkt. 1 A, s. 10). I 2025 var ÅDT 47&nbsp;200.<span class="src">Trondheim skjønnsrett for bygningssaker, <a href="/dok/Skjonn_15-09-1989_sak_4-1989_utdrag.pdf" target="_blank" rel="noopener">skjønn 15.09.1989</a> (sak 4/1989), utdrag s. 10, 16, 22 og 23, oversendt av Statens vegvesen 19.11.2026. ÅDT 2025: Statens vegvesen, Trafikkdata.</span></div></li>
+      <li id="h-1989"><span class="yr">September 1989</span><div>Bystyret vedtok 28. september støygrenser for Omkjøringsvegen: <q>Ved gjennomføring av skjermingstiltak skal et maksimalt ekvivalent døgnnivå på 35 dbA oppnås inne og 55 dbA tilstrebes ute.</q> Ordlyden skiller mellom 35 dbA, som skal oppnås inne, og 55 dbA, som tilstrebes ute. Grensene <q>skal gjelde hele Omkjøringsvegen</q>. Planen for Nardokrysset sier også: <q>Alle støyskjermer blir gjort lydabsorberende.</q> og <q>Støyskjermingstiltakene skal ferdigstilles samtidig med veganlegget.</q>
+        <span class="src">Reguleringsbestemmelser <a href="/dok/Reguleringsbestemmelser_r0290_med_tillegg_1989.pdf" target="_blank" rel="noopener">r0290</a> (Klæbuvegen til Nardokrysset, tillegget s. 4), <a href="/dok/Reguleringsbestemmelser_r0291_med_tillegg_1989.pdf" target="_blank" rel="noopener">r0291</a> (langs Omkjøringsvegen, tillegget s. 2) og <a href="/dok/Reguleringsbestemmelser_r0291b_28-09-1989.pdf" target="_blank" rel="noopener">r0291b</a> (Nardokrysset) § 2, tillegget vedtatt i bystyret 28.09.1989. Setningene om lydabsorberende skjermer og ferdigstilling står bare i r0291b.</span></div></li>
+      <li id="h-1989-des"><span class="yr">Desember 1989</span><div>Statens vegvesens prosjektleder skrev i Adresseavisen: <q>Vi tar sikte på å gi bedre støydemping enn det er idag selv om trafikken skulle øke fra dagens 22 000 kjøretøy/døgn til for eksempel 35 000 kjøretøy/døgn.</q> Det er det samme tallet NTH regnet med i 1986. I 2025 var trafikken ved Nardo 47&nbsp;200 kjøretøy i døgnet.
+        <span class="src">Adresseavisen, Ordet fritt, 13.12.1989, s. 45, via nb.no. ÅDT 2025: Statens vegvesen, Trafikkdata.</span></div></li>
+  </ol>
+  <figure>
+    <a href="/historie/stoykart-1989.jpg" target="_blank"><img src="/historie/stoykart-1989.jpg" width="2300" height="1480" loading="lazy" alt="Brettet papirkart over Nardokrysset fra 1989. Støytall er skrevet på hvert hus langs veien, og to målte verdier er skrevet inn med rød penn."></a>
+    <figcaption><b>Støykart hus for hus, utgave 1989.</b> Statens vegvesen regnet ut støyen foran husene langs veien. Det øverste tallet gjelder 2 meter over bakken, det nederste 5 meter. Med rød penn har noen skrevet inn to verdier som ble målt. Trykk for å se kartet større, og sammenlign gjerne med <a href="/stoykart">dagens støykart hus for hus</a>. Tallene kan dog ikke sammenlignes direkte, for støyen regnes på en annen måte nå.
+      <span class="src">Statens vegvesen, Sør-Trøndelag, 08.02.1989, revidert 18.04.1989. Beregnet døgnekvivalent støy foran husfasaden, dBA. Utlevert 19.11.2026 (26/199383-52)</span></figcaption>
+  </figure>
+  <figure>
+    <a href="/historie/plankart-1989.jpg" target="_blank"><img src="/historie/plankart-1989.jpg" width="2000" height="918" loading="lazy" alt="Fargelagt plankart over Nardokrysset fra 1989, med vei i brunt, industri i lilla, boliger i gult og støyskjermer tegnet inn langs veien."></a>
+    <figcaption><b>Plankartet for Nardokrysset fra 1989.</b> Støyskjermene er tegnet inn med høyder fra 2 til 4 meter. Ett sted ved Njords veg står det 3 meter skjerm oppå 2 meter voll. Ved Utleirvegen er det også tegnet inn en bomstasjon. Trykk for å se kartet større.
+      <span class="src">Trondheim kommune, reguleringsplan r0291b, vedtatt i bystyret i september 1989. Utsnitt, underskrift fjernet av aksjonsgruppa.</span></figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="d1990">
+  <span class="eyebrow">1990 til 1992</span>
+  <h2 id="d1990">Støyskjermen vi har i dag</h2>
+  <ol class="tl">
+      <li id="h-1990-jan"><span class="yr">23. januar 1990</span><div>Kommunen godkjente søknaden om støyskjermer fra Klæbuveien til gangveien ved Nardo skole. For å nå støygrensene fra bystyret var det planlagt skjermer <q>i varierende høyde, fra 1,5 m opp til ca 5,5 m</q>. Beboerutvalget i Njords veg protesterte mot plasseringa av glassfeltene og tilbød arkitekten sakkyndig hjelp. Ett glassfelt ble flyttet. Skjermene skulle være røde, lys brune, mørk brune og gule, med røde stolper. Byggesakskontoret skrev: <q>Det er imidlertid klart at slik forholdene langs Omkjøringsvegen er, må selve støydempingen gis en høy prioritet og dette betinger delvis stor høyde på skjermingen.</q>
+        <span class="src">Trondheim kommune, byggesakskontoret, <a href="/dok/Byggesakskontoret_DB63-90_23-01-1990_utdrag.pdf" target="_blank" rel="noopener">delegasjonssak DB 63/90</a>, 23.01.1990, s. 1 og 2. Navn er sladdet</span></div></li>
+      <li id="h-1990-april"><span class="yr">3. april 1990</span><div>Bedriften Motor-Trade klaget på skjermen, fordi trafikantene ikke lenger ville se lokalene fra veien. Der skulle skjermen være 1,4 meter høy, og klagen viste til at øyehøyden i en vanlig personbil er 1,1 meter. Statens vegvesen mente en lavere skjerm ville <q>virke estetisk uheldig</q>. Bygningsrådet ga bedriften medhold i det vesentligste, med 6 mot 5 stemmer: Én meter måtte være nok, <q>Under forutsetning av at støybelastningen for naboene ikke øker</q>. Hva som ble bygd til slutt, går ikke fram av dokumentet. <a href="#h-2015">I 2015</a> hadde Statens vegvesen diskutert å forhøye skjermen forbi det samme stedet, men hadde ikke midler.
+        <span class="src">Trondheim kommune, bygningsrådet, <a href="/dok/Bygningsradet_B63-90_03-04-1990_utdrag.pdf" target="_blank" rel="noopener">sak B 63/90</a>, møte 03.04.1990, s. 1 og 2. Navn er sladdet. Øyehøyden står i klagen datert 09.02.1990</span></div></li>
+  </ol>
+  <div class="par">
+  <figure>
+    <div>
+      <img src="/skjerm-1991.jpg" width="1400" height="929" loading="lazy" alt="Fargefoto fra 30. mai 1991. Tre arbeidere i oransje kjeledress reiser en stålsøyle på en jordhaug foran et rødt hus. Til høyre står de første skjermelementene i tre mellom stålsøyler, og en gravemaskin. ">
+    </div>
+    <figcaption><b>Skjermen settes opp på Nardo, 30. mai 1991.</b> Søylene og fundamentene fra den gangen står der fortsatt, og trafikken er mer enn doblet siden. Da Statens vegvesen planla å skifte skjermene i 2017, konkluderte de med at ny skjerm på “eksisterende fundamentering og bæresystem” ikke ville gi “planlagt effekt i forhold til støy”, og at “utforming og høyde på skjerm [må] endres vesentlig”. Det holder altså ikke å bytte bordene. Kilde for sitatene: <a href="/dok/SVV_epost_21-08-2017_17-34060-20.pdf" target="_blank" rel="noopener">Statens vegvesen, e-post 21.08.2017</a> (sak 17/34060-20).
+      <span class="src">Foto: ukjent fotograf/Norsk vegmuseum, Statens vegvesen. Nardo, 30.05.1991. Statens vegvesen, notat etter befaring 31.01.2017 (søyler og fundament “i OK stand”), og <a href="/dok/SVV_epost_21-08-2017_17-34060-20.pdf" target="_blank" rel="noopener">e-post 21.08.2017</a> (17/34060-20).</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <div><img src="/historie/veg-1991.jpg" width="1400" height="928" loading="lazy" alt="Fargefoto fra 5. juli 1991. Trafikken går på to felt mellom høye murer, mens de to andre feltene er under bygging. Fargerike hus til venstre."></div>
+    <figcaption><b>Halve veien er åpen, 5. juli 1991.</b> Omkjøringsvegen mot Sluppen, sett fra rundkjøringa i Nardokrysset. Trafikken går på den ene sida mens den andre bygges.
+      <span class="src">Foto: ukjent fotograf/Norsk vegmuseum, Statens vegvesen. <a href="https://digitaltmuseum.no/011012926409/rv-706-omkjoringsvegen" target="_blank" rel="noopener">NVM 16-F-03137</a>, 05.07.1991</span></figcaption>
+  </figure>
+  </div>
+  <ol class="tl">
+      <li id="h-1991"><span class="yr">Mai 1991</span><div>SINTEF DELAB målte støyen for Statens vegvesen ved 11 eiendommer mellom Nardo trafo og Brøsetvegen, før utbygginga der. <q>Resultatene viser at kun 2 av boligene (P2 og P7) har støynivå under 60 dBA i 1. eller 2.etg.</q> Om natta skrev rapporten: <q>Maksimalnivå i nattperioden vil ligge i området 70 - 80 dBA for de aller fleste av de målte boligene.</q> Tallene gjelder utendørs 1-2 meter foran fasade og er beregnet ut fra målt støy.<span class="src">SINTEF DELAB, <a href="https://hdl.handle.net/11250/5615642" target="_blank" rel="noopener">rapport STF40 A91075</a>, mai 1991, kap. 5.</span></div></li>
+      <li id="h-1992-mars"><span class="yr">3. mars 1992</span><div>SINTEF DELAB kontrollmålte for Statens vegvesen mellom Klæbuveien og undergangen ved Nardo skole, etter utvidelsen og med støyskjerming og fasadeisolering. Trafikken var da om lag 21&nbsp;500 kjøretøy i døgnet, og nivået foran fasade i 2. etasje lå stort sett under 60 dB. Ved 35&nbsp;000 kjøretøy ventet rapporten høyere nivå: <q>Utendørs støynivåer foran fasade i 2 etg. omkring eller noe over 60 dB må forventes ved enkelte boliger.</q> I 2025 var trafikken ved Nardo 47&nbsp;200. Tallene er døgnekvivalent foran fasade og kan ikke sammenlignes direkte med støykartet.<span class="src">SINTEF DELAB, <a href="https://hdl.handle.net/11250/5615643" target="_blank" rel="noopener">rapport STF40 A92026</a>, 03.03.1992, s. III og kap. 5.2. ÅDT 2025: Statens vegvesen, Trafikkdata.</span></div></li>
+      <li id="h-1992"><span class="yr">Oktober 1992</span><div>SINTEF DELAB gjorde kontrollmålinger for Statens vegvesen. For parsellen fra undergangen ved Nardo skole til Nardo trafo skrev rapporten at innendørs støynivå <q>underskrider 35 dB med rimelig god margin</q>, at utendørs nivå foran fasade i 2. etasje stort sett lå på 62-69 dB, og at 65-70 dB <q>må forventes ved mange boliger nær vegen</q> ved en årsdøgntrafikk på 35&nbsp;000 (sammendrag, s. III). Konsulenten skrev også at faktiske hastigheter etter visse indikasjoner lå <q>nærmere 80 km/t enn 70 km/t</q> (s. 11).<span class="src">SINTEF DELAB, <a href="/dok/SINTEF_DELAB_A92152_27-10-1992_utdrag.pdf" target="_blank" rel="noopener">rapport 40-A92152</a>, 27.10.1992, utdrag forside, s. III og 11</span></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="d1996">
+  <span class="eyebrow">1996 til 2019</span>
+  <h2 id="d1996">Mer trafikk, samme støyskjerm</h2>
+  <ol class="tl">
+      <li id="h-1996"><span class="yr">1996</span><div>SINTEF gjorde nye kontrollmålinger for Statens vegvesen etter utvidelsen, på parsellen fra Nardo trafo til Moholt-krysset. Beregningene bygde på en skjerm 5,5 meter over forstøtningsmuren: <q>Skjermhøyde 5.5 m over forstøtningsmur på vegkant</q>. Rapporten regnet med 65-70 dB foran fasaden i 2. etasje ved enkelte boliger nær vegen ved 35&nbsp;000 kjøretøy i døgnet. I 2025 var trafikken forbi Nardo 47&nbsp;200. Tallene er døgnekvivalent foran fasade og kan ikke sammenlignes direkte med støykartet.<span class="src">SINTEF, <a href="https://hdl.handle.net/11250/5615644" target="_blank" rel="noopener">rapport STF40 A96002</a>, 29.01.1996, sammendraget og kap. 7. ÅDT 2025: Statens vegvesen, Trafikkdata.</span></div></li>
+      <li id="h-2000"><span class="yr">2000</span><div>Adresseavisen skrev om nytt dekke på Omkjøringsvegen. Vegvesenets veisjef sa: <q>Siden byggingen har trafikken og farten økt. Det betyr mer støy</q>.<span class="src">Adresseavisen, 13.11.2000, s. 2, via nb.no</span></div></li>
+      <li id="h-2001"><span class="yr">2001</span><div>Vegdirektoratet skrev 26. januar til en grunneier om et skjønn fra september 1989 for utvidelsen “fra og med Klæbuveien til og med undergangen ved Nardo skole”. Parsellen ble ferdigstilt i 1990 <q>i overensstemmelse med skjønnsforutsetningene</q>, og <q>I ettertid har vegvesenet økt fartsgrensen til 70 km/t</q>. Statens vegvesen har ikke funnet dokumentasjon på når fartsgrensen ble hevet. Vegdirektoratet skrev også at det <q>må for eksempel være anledning til å endre fartsgrensen dersom de totale hensyn tilsier det</q>. Brevet er sladdet.<span class="src">Vegdirektoratet, <a href="/dok/Vegdirektoratet_brev_26-01-2001_2000-05236-3.pdf" target="_blank" rel="noopener">brev 26.01.2001</a> (2000/05236-3), s. 1. SVV, <a href="/dok/SVV_brev_13-11-2026_26-199383-43.pdf" target="_blank" rel="noopener">brev 13.11.2026</a> (26/199383-43), s. 2, pkt. 3.1</span></div></li>
+      <li id="h-2005"><span class="yr">2005</span><div>Vegvesenet skrev 17. juni, i svar på en privat forespørsel om høyere fartsgrense: <q>Ideelt sett burde E6 Omkjøringsvegen ha ligget i en såkalt miljøtunnel gjennom hele Nardoområdet, men ut i fra de tildelte økonomiske rammene var det dessverre ikke midler til et slikt tiltak.</q><span class="src">SVV, <a href="/dok/SVV_brev_17-06-2005_2005-38845-002.pdf" target="_blank" rel="noopener">brev 17.06.2005</a> (2005/38845-002), s. 1. Brevet er sladdet</span></div></li>
+      <li id="h-2008"><span class="yr">2008</span><div>Adresseavisen skrev om veistøy i Trondheim. En saksbehandler i Statens vegvesen omtalte Omkjøringsvegen som et <q>problemområde som vi har sett mye på i det siste</q>, og sa at støyen går rett opp til dem som bor høyere oppe.<span class="src">Adresseavisen, 14.10.2008, s. 3</span></div></li>
+      <li id="h-2015"><span class="yr">2015</span><div>Et borettslag ved Nidarvoll klaget på skjermen. Statens vegvesen svarte 17. juni at en beregning viste innendørsnivå under tiltaksgrensen i forurensningsforskriften, og at det <q>følgelig</q> ikke var krav om tiltak. De skrev også: <q>Vi er likevel klar over at området har høyt støynivå.</q> og <q>Vi har diskutert å forhøye skjermen forbi Sundlandsskrenten/gamle Motortrade, men foreløpig har vi ikke midler til dette prosjektet.</q><span class="src"><a href="/dok/SVV_brev_17-06-2015_2015-054513-002.pdf" target="_blank" rel="noopener">SVV, brev 17.06.2015</a> (2015/054513-002), s. 1. Brevet er sladdet</span></div></li>
+      <li id="h-2017"><span class="yr">2017</span><div>
+        <p style="margin:0 0 10px">I mars 2017 varslet Vegvesenet grunneierne langs strekninga om arbeidet med skjermene og inviterte til befaring på hver eiendom. I juli skrev de at befaringene var gjort på alle eiendommene i mars og april, og at planen hadde vært byggestart tidlig høsten 2017. Framdrifta var forsinket, men: <q>Vår ambisjon er fortsatt å komme i gang med byggeprosjektet i løpet av 2017</q>.</p>
+        <span class="src">SVV, brev til grunneierne 10.03.2017 (17/34060-3), 17.03.2017 (17/34060-8) og 06.07.2017 (17/34060-15), s. 1</span>
+        <p style="margin:10px 0 10px">Vegvesenet bestilte ny skjerm på sørsiden, fra Njords veg 1 til Klæbuveien 205, ca. 900 meter. Nærmere 30 boliger i Njords veg og Karl Jonssons veg hadde utendørs støy mellom 65 og 72 dB i 4 meters høyde. Skjermen skulle erstattes med <q>ny og trolig noe høyere støyskjerm</q>, og målet var <q>at uteområde for boligene etter skjerming får lydnivå under 60 dB</q>. Bestillinga oppgir gjennomføring i 2017/2018 og 7 mill. kr.</p>
+        <span class="src">SVV, <a href="/dok/SVV_bestilling_stoyskjerm_Sluppen-Nardo_2017.pdf" target="_blank" rel="noopener">bestilling “Rehabilitering av støyskjermer Sluppen – Nardokrysset (sørside)”</a>, prosjekt 406067, udatert, s. 1, 2 og 4. Sendt aksjonsgruppa 19.10.2026</span>
+        <p style="margin:10px 0">I august samme år stoppet prosjektet:</p>
+        <blockquote>“For å kunne oppnå en forbedring så må utforming og høyde på skjerm <b>endres vesentlig</b>.”</blockquote>
+        <span class="src">SVV, <a href="/dok/SVV_epost_21-08-2017_17-34060-20.pdf" target="_blank" rel="noopener">intern e-post 21.08.2017</a>, sak 17/34060-20</span>
+        <p style="margin-top:10px">Samme høst skrev vegvesenet til kommunen: <q>Vegvesenet vil jobbe videre for å få finansiert et større prosjekt med støytiltak.</q></p>
+        <span class="src"><a href="/dok/SVV_epost_prosjektet_utgar_01-09-2017_17-34060-19.pdf" target="_blank" rel="noopener">SVV til Trondheim kommune</a>, sak 17/34060-19</span></div></li>
+      <li id="h-2018"><span class="yr">2018</span><div>Vegvesenet laget et skriftlig prosjektforslag for et forprosjekt, kategorisert som miljøtiltak med Miljøpakken som bevilgning. Målet var å redusere støyen utendørs til under 60 dB for beboerne langs strekninga, og over 600 personer ble oppgitt å ha støy over 60 dB. Forslaget ble ikke godkjent.<span class="src">SVV, <a href="/dok/SVV_prosjektark_forprosjekt_Omkjoringsvegen_06-07-2018.pdf" target="_blank" rel="noopener">prosjektark “Forprosjekt Omkjøringsvegen, løsningsvalg”, 06.07.2018</a>, s. 1</span></div></li>
+      <li id="h-2019"><span class="yr">2019</span><div>Ordføreren skrev 14. januar at hun hadde tatt støyskjermen opp med Vegvesenet, og at Vegvesenet hadde foreslått et forprosjekt. Ifølge ordføreren sa Vegvesenet at <q>eksisterende skjermer begynner å forfalle og at de enkelte steder burde vært noe høyere</q>. Om forprosjektet skrev hun: <q>Forprosjektet vil bli gjennomført i perioden 2019-2023.</q> og <q>Hensikten med forprosjektet er å skaffe mer kunnskap og grunnlag for kostnader som må legges inn i budsjett.</q> Hun la til at <q>Støyskjerming er viktig for både opplevelse av livskvalitet, et godt bomiljø og helse</q>.<span class="src">Trondheim kommune, ordføreren, <a href="/dok/Ordforer_svar_14-01-2019_18-41490.pdf" target="_blank" rel="noopener">svar på henvendelse om støyskjerming, 14.01.2019</a> (18/41490), s. 1. Utsagnet om forfall og høyde er ordførerens gjengivelse av hva Vegvesenet sa</span></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="d2023">
+  <span class="eyebrow">2023 til 2026</span>
+  <h2 id="d2023">Saken kommer på bordet</h2>
+  <ol class="tl">
+      <li id="h-2023"><span class="yr">2023</span><div>En henvendelse om bedre skjerming ved skolen og barnehagen ble aldri besvart. Vegvesenet skriver nå: <q>Henvendelsen ble ikke besvart, noe som burde vært gjort.</q>Svaret kom først 29.10.2026, og Vegvesenet “beklager at dere ikke tidligere har fått svar på henvendelsen”.<span class="src">SVV, brev <a href="/dok/SVV_brev_09-10-2026_26-199383-23.pdf" target="_blank" rel="noopener">09.10.2026</a>, sak 26/199383-23, s. 3, pkt. 4. SVV, svar til kommunen <a href="/dok/SVV_brev_29-10-2026_23-74840-2.pdf" target="_blank" rel="noopener">29.10.2026</a> (23/74840-2), s. 1</span></div></li>
+      <li id="h-2024"><span class="yr">2024</span><div>
+        <blockquote>Utskifting av støyskjermer langs riksveg “<b>må finansieres gjennom miljøpakken</b> da de kommer utenom det som eventuelt allerede er oppgitt i NTP”.</blockquote>
+        <span class="src"><a href="/dok/SVV_innspill_handlingsplan_stoy_2024-2029.pdf" target="_blank" rel="noopener">SVVs innspill til Handlingsplan mot støy 2024-2029</a>, Trondheim kommune sak 2024/19783-1, s. 11. E6 Nidarvoll-Moholtlia er første eksempel. <a href="/#m-boligene">Se kortet under Motstrid</a>.</span>
+        <p style="margin-top:10px">Kommunens handlingsplan mot støy 2024-2029 fører opp E6 Nidarvoll-Moholtlia som planlagt tiltak med <q>Fokusområde: Ny og bedre skjerm på strekningen</q>, og Nardo skole og barnehage som støyprosjekt, begge med Statens vegvesen som ansvarlig. Kommunen skriver at oppføringa bygger på vegvesenets eget innspill.</p>
+        <span class="src">Trondheim kommune, <a href="https://www.trondheim.kommune.no/contentassets/cba566a94eb94d98af0d5bb59d905137/handlingsplan-mot-stoy-2024-2029.pdf" target="_blank" rel="noopener">Handlingsplan mot støy 2024-2029</a>, tabell 3 (s. 28) og tabell 6 (s. 31). Trondheim kommune, <a href="/dok/Trondheim_kommune_brev_28-09-2026_2026-33550.pdf" target="_blank" rel="noopener">brev 28.09.2026</a>, ref. 2026/33550</span></div></li>
+      <li id="h-2025-okt"><span class="yr">Oktober 2025</span><div>Byråden for miljø, næring og samferdsel skrev i saksframlegget om handlingsplanen at skjermen er <q>for lav til at den gir tilstrekkelig skjerming for skolen, barnehagen og store boligområder</q> (s. 3), og at hun <q>vil be Statens vegvesen om å melde prosjektet inn til Miljøpakken</q> (s. 4-5). <a href="/#m-boligene">Se kortet under Motstrid</a>.<span class="src"><a href="https://trondheim.kommune.no/contentassets/cba566a94eb94d98af0d5bb59d905137/cmhbyh3n3cux70px3g0p00hkq.pdf" target="_blank" rel="noopener">Byrådet i Trondheim, saksframlegg 2025/25538</a>, 28.10.2025</span></div></li>
+      <li id="h-2025-nov"><span class="yr">November 2025</span><div>Byrådet vedtok 6. november at Handlingsplan mot støy 2024-2029 skal legges til grunn for kommunens prioritering av støymidler i Miljøpakken. Planen ble 20. november oversendt Statsforvalteren som forurensningsmyndighet.<span class="src">Byrådet, <a href="https://trondheim-elements.digdem.no/file/cmhbyh3n6cv0z0px372n41jc1" target="_blank" rel="noopener">møteprotokoll 06.11.2025</a>, BS 552/2025, s. 7, og Trondheim kommune, <a href="/dok/Trondheim_kommune_brev_09-11-2026_2026-39318.pdf" target="_blank" rel="noopener">svar på innsynskrav 09.11.2026</a> (2026/39318), s. 2</span></div></li>
+      <li id="h-2026-juni"><span class="yr">Juni 2026</span><div>Saken kom først opp som en kort orientering under Eventuelt i Programrådet 19. juni 2026, etter kommunens tilsyn i mars. Kommunen opplyser 09.11.2026 at det ikke finnes skriftlige spor i arkivet eller i referatene fra Programrådet og Kontaktutvalget vinteren 2025-2026 om at kommunen ba Statens vegvesen melde inn saken. Kommunen skriver at dette kan ha skjedd muntlig.<span class="src">Trondheim kommune, <a href="/dok/Trondheim_kommune_brev_09-11-2026_2026-39318.pdf" target="_blank" rel="noopener">svar på innsynskrav 09.11.2026</a> (2026/39318), s. 1</span></div></li>
+      <li id="h-2026-juli"><span class="yr">Juli 2026</span><div>Vegvesenet skriver at et eget prosjekt gjennom Miljøpakken er <q><b>den eneste realistiske muligheten</b></q> for en vesentlig oppgradering av skjermingen, og: <q>vi kan love at vi vil følge opp dette utover høsten.</q><span class="src">SVV, <a href="/dok/SVV_brev_16-07-2026_26-199383-2.pdf" target="_blank" rel="noopener">brev 16.07.2026</a>, sak 26/199383-2, s. 1-2</span></div></li>
+      <li id="h-2026-host" class="now"><span class="yr">Høsten 2026</span><div>Vegvesenet snur. I september skriver de at prosjektet trolig ikke blir meldt inn til Miljøpakken, og at byvekstavtalemidlene <q>bør gå til andre formål</q>. I oktober omtales forprosjektet fra 2017-2018 som <q>en verbal ambisjon</q>, og bedre skjerming ved skolen som <q>et ordinært vedlikeholdstiltak</q>. Den 19. oktober skriver de at <q>det er ingen bestemmelse i byvekstavtalen som er til hinder for at Miljøpakken finansierer støyskjerming langs riksveg</q>. Den 30. oktober er de <q>enig i at betegnelsen er upresis</q>.<span class="src">SVV, brev <a href="/dok/SVV_brev_14-09-2026_26-199383-13.pdf" target="_blank" rel="noopener">14.09.2026</a> (26/199383-13), <a href="/dok/SVV_brev_09-10-2026_26-199383-23.pdf" target="_blank" rel="noopener">09.10.2026</a> (26/199383-23) og <a href="/dok/SVV_brev_19-10-2026_26-199383-28.pdf" target="_blank" rel="noopener">19.10.2026</a> (26/199383-28), s. 4, og <a href="/dok/SVV_brev_30-10-2026_26-199383-30.pdf" target="_blank" rel="noopener">30.10.2026</a> (26/199383-30), s. 1</span></div></li>
+  </ol>
+  <p>Hva som skjer videre, står under <a href="/#veien">Saksgang</a> på faktasida.</p>
+</section>
+
+<section>
+  <p><a class="back" href="./">&larr; Tilbake til faktasida</a>, med krav, tall, kart og dokumenter.</p>
+</section>
+
+<footer>
+  <p class="meta">Sist oppdatert <span id="updated">22.12.2026</span>. Aksjonsgruppa for ny støyskjerm på Nardo.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var c=document.getElementById('cmp'),r=document.getElementById('cmpr'),o=c.querySelector('.over'),u=c.querySelector('.under'),l=c.querySelector('.l'),h=c.querySelector('.r');
+  var Y=['1964','1980-tallet','2003'],F=['1964','1980','2003'];
+  var S=[{m:'/historie/luft-vest-',r:'1685/865',t:'I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 hadde den fire.',a:[o.alt,'Flyfoto fra 1980-tallet av samme sted. Veien har to felt, med boliger på begge sider.',u.alt]},
+         {m:'/historie/luft-',r:'1728/758',t:'I 1964 var det mest åkrer og enger mot Moholt, og et lyst spor følger kurven der E6 går i dag. På 1980-tallet var veien bygd med to felt. I 2003 hadde den fire felt.',a:['Flyfoto fra 1964, øst for Nardokrysset. Åkrer og enger, noen boliger til venstre, og et lyst spor der veien går i dag.','Flyfoto fra 1980-tallet av samme sted. Veien er bygd med to felt, og blokkene på Moholt står der.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.']}];
+  var k=0,a=0,z=2,t=document.getElementById('cmpt');
+  function s(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--p',v+'%');r.value=v;}
+  r.addEventListener('input',function(){s(+r.value)});
+  function m(e){var b=c.getBoundingClientRect();s((e.clientX-b.left)/b.width*100);}
+  c.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')e.preventDefault();c.setPointerCapture(e.pointerId);m(e)});
+  c.addEventListener('pointermove',function(e){if(c.hasPointerCapture(e.pointerId))m(e)});
+  function vis(){var d=S[k];o.src=d.m+F[a]+'.jpg';u.src=d.m+F[z]+'.jpg';o.alt=d.a[a];u.alt=d.a[z];l.textContent=Y[a];h.textContent=Y[z];if(t.textContent!==d.t)t.textContent=d.t;c.style.setProperty('--ar',d.r);s(50)}
+  function valg(id,f){var B=[].slice.call(document.querySelectorAll('#'+id+' button'));B.forEach(function(b){b.addEventListener('click',function(){f(b.dataset);B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});vis()})})}
+  valg('cmps',function(d){k=+d.s});valg('cmpa',function(d){a=+d.a;z=+d.b});
+})();
+</script>
+<script data-goatcounter="https://rasmus.goatcounter.com/count" data-goatcounter-settings='{"no_onload":false}' async src="//gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!window.goatcounter||!goatcounter.count)return;
+  var u;try{u=new URL(a.href,location.href)}catch(x){return}
+  var p=null;
+  if(u.origin!==location.origin&&/^https?:$/.test(u.protocol)){p='ut/'+u.hostname+u.pathname}
+  else if(u.origin===location.origin&&/^\/dok\//.test(u.pathname)){p='dok/'+u.pathname.slice(5)}
+  else if(u.protocol==='mailto:'){p='mailto'}
+  if(p)goatcounter.count({path:p,title:(a.textContent||'').trim().slice(0,80),event:true});
+},true);
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
