@@ -15,7 +15,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="Aksjonsgruppa for ny støyskjerm på Nardo">
 <meta property="og:title" content="Fra lokal vei til E6: historikken om Omkjøringsvegen på Nardo">
-<meta property="og:description" content="Dra i flyfotoene fra 1964, 1980-tallet og 2003, og se hva arkivene sier om støyskjermene.">
+<meta property="og:description" content="Sammenlign flyfoto fra 1964 til 2026, og se hva arkivene sier om støyskjermene.">
 <link rel="canonical" href="https://stoyskjermnardo.no/historikk-beta">
 <meta property="og:url" content="https://stoyskjermnardo.no/historikk-beta">
 <meta property="og:image" content="https://stoyskjermnardo.no/og-historikk.jpg">
@@ -301,10 +301,13 @@ figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
 .cmpv{display:flex;flex-wrap:wrap;gap:8px}
 .cmpv button{min-height:44px;padding:10px 14px;font-size:.95rem}
 .cmpv button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.cmpy{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cmpy span{flex:0 0 5.6rem;font-size:.95rem;font-weight:600}
+.cmpy button{min-height:44px;padding:10px 12px;font-size:.95rem}.cmpy button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+@media (max-width:600px){.cmpy span{flex-basis:100%}.cmpy button{padding:10px 11px}}
 .cmpr{width:100%;height:32px;margin:0;accent-color:var(--accent)}
 .tl li{scroll-margin-top:16px}.tl li:target{background:rgba(232,164,0,.2);box-shadow:-12px 0 0 rgba(232,164,0,.2),12px 0 0 rgba(232,164,0,.2)}
 @media (max-width:620px){.tl li{grid-template-columns:1fr;gap:4px}}
-@media print{figure,.tl li{break-inside:avoid}.cmpv,.cmpr,.vent{display:none}}
+@media print{figure,.tl li{break-inside:avoid}.cmpv,.cmpy,.cmpr,.vent{display:none}}
 </style>
 </head>
 <body>
@@ -321,24 +324,23 @@ figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
 </header>
 
 <section aria-labelledby="lufta">
-  <span class="eyebrow">1964 til 2003</span>
+  <span class="eyebrow">1964 til 2026</span>
   <h2 id="lufta">Åkrene ble boligstrøk og firefelts vei</h2>
-  <p>Dra i streken og se det samme stedet til ulike tider. Velg side av Nardokrysset og hvilke år du vil sammenligne.</p>
+  <p>Dra i streken og se det samme stedet til ulike tider. Velg side av Nardokrysset, og hvilke to år du vil sammenligne.</p>
   <figure>
     <div class="cmpv" id="cmps" role="group" aria-label="Velg side av Nardokrysset">
       <button type="button" data-s="0" aria-pressed="true">Vest for Nardokrysset</button><button type="button" data-s="1" aria-pressed="false">Øst for Nardokrysset</button>
     </div>
-    <div class="cmpv" id="cmpa" role="group" aria-label="Velg årstall">
-      <button type="button" data-a="0" data-b="1" aria-pressed="false">1964 og 1980-tallet</button><button type="button" data-a="1" data-b="2" aria-pressed="false">1980-tallet og 2003</button><button type="button" data-a="0" data-b="2" aria-pressed="true">1964 og 2003</button>
-    </div>
+    <div class="cmpy" id="cmpl" role="group" aria-label="Til venstre"><span>Til venstre</span><button type="button" data-y="0" aria-pressed="true">1964</button><button type="button" data-y="1" aria-pressed="false">1980-tallet</button><button type="button" data-y="2" aria-pressed="false">2003</button><button type="button" data-y="3" aria-pressed="false">2026</button></div>
+    <div class="cmpy" id="cmph" role="group" aria-label="Til høyre"><span>Til høyre</span><button type="button" data-y="0" aria-pressed="false">1964</button><button type="button" data-y="1" aria-pressed="false">1980-tallet</button><button type="button" data-y="2" aria-pressed="false">2003</button><button type="button" data-y="3" aria-pressed="true">2026</button></div>
     <div class="cmp" id="cmp">
-      <img class="under" src="/historie/luft-vest-2003.jpg" width="1685" height="865" alt="Flyfoto i farger fra 2003, vest for Nardokrysset. E6 har fire felt, med boliger på begge sider.">
+      <img class="under" src="/historie/luft-vest-2026.jpg" width="1685" height="865" alt="Flyfoto fra april 2026, vest for Nardokrysset. E6 har fire felt, med boliger på begge sider.">
       <img class="over" src="/historie/luft-vest-1964.jpg" width="1685" height="865" alt="Flyfoto fra 1964 av samme sted. En smal vei går skrått gjennom bildet, med boliger på sørsida og jorder på nordsida.">
-      <span class="str"></span><b class="l">1964</b><b class="r">2003</b>
+      <span class="str"></span><b class="l">1964</b><b class="r">2026</b>
     </div>
     <input class="cmpr" id="cmpr" type="range" min="0" max="100" value="50" aria-label="Flytt skillet mellom de to flyfotoene">
-    <figcaption><span id="cmpt" aria-live="polite">I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 hadde den fire.</span>
-      <span class="src">Flyfoto: <a href="https://norgeibilder.no/" target="_blank" rel="noopener">© norgeibilder.no</a>, Kartverket. Trondheim-Meldal 1964, 1980-tallet og 2003. Utsnitt lagt oppå hverandre av aksjonsgruppa, 1964 er gjort lysere, og kartnåla fra søket er fjernet.</span></figcaption>
+    <figcaption><span id="cmpt" aria-live="polite">I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 og 2026 har den fire.</span>
+      <span class="src">Flyfoto: <a href="https://norgeibilder.no/" target="_blank" rel="noopener">© norgeibilder.no</a>, Kartverket. Trondheim-Meldal 1964, 1980-tallet, Trondheim tettbebyggelse 2003 og Trondheim 2026 (tatt 17.04.2026). Utsnitt lagt oppå hverandre av aksjonsgruppa, 1964 er gjort lysere, og kartnåla fra søket er fjernet.</span></figcaption>
   </figure>
   <figure>
     <div class="mapfig">
@@ -492,18 +494,22 @@ figcaption{font-size:.95rem}figcaption .src{margin-top:6px}
 <script>
 (function(){
   var c=document.getElementById('cmp'),r=document.getElementById('cmpr'),o=c.querySelector('.over'),u=c.querySelector('.under'),l=c.querySelector('.l'),h=c.querySelector('.r');
-  var Y=['1964','1980-tallet','2003'],F=['1964','1980','2003'];
-  var S=[{m:'/historie/luft-vest-',r:'1685/865',t:'I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 hadde den fire.',a:[o.alt,'Flyfoto fra 1980-tallet av samme sted. Veien har to felt, med boliger på begge sider.',u.alt]},
-         {m:'/historie/luft-',r:'1728/758',t:'I 1964 var det mest åkrer og enger mot Moholt, og et lyst spor følger kurven der E6 går i dag. På 1980-tallet var veien bygd med to felt. I 2003 hadde den fire felt.',a:['Flyfoto fra 1964, øst for Nardokrysset. Åkrer og enger, noen boliger til venstre, og et lyst spor der veien går i dag.','Flyfoto fra 1980-tallet av samme sted. Veien er bygd med to felt, og blokkene på Moholt står der.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.']}];
-  var k=0,a=0,z=2,t=document.getElementById('cmpt');
+  var Y=['1964','1980-tallet','2003','2026'],F=['1964','1980','2003','2026'];
+  var S=[{m:'/historie/luft-vest-',r:'1685/865',t:'I 1964 lå boligene allerede langs sørsida av veien, og nord for den var det jorder. På 1980-tallet var det boliger på begge sider, og veien hadde fortsatt to felt. I 2003 og 2026 har den fire.',a:[o.alt,'Flyfoto fra 1980-tallet av samme sted. Veien har to felt, med boliger på begge sider.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger på begge sider.',u.alt]},
+         {m:'/historie/luft-',r:'1728/758',t:'I 1964 var det mest åkrer og enger mot Moholt, og et lyst spor følger kurven der E6 går i dag. På 1980-tallet var veien bygd med to felt. I 2003 og 2026 har den fire.',a:['Flyfoto fra 1964, øst for Nardokrysset. Åkrer og enger, noen boliger til venstre, og et lyst spor der veien går i dag.','Flyfoto fra 1980-tallet av samme sted. Veien er bygd med to felt, og blokkene på Moholt står der.','Flyfoto i farger fra 2003 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.','Flyfoto fra april 2026 av samme sted. E6 har fire felt, med boliger og blokker på begge sider.']}];
+  var k=0,a=0,z=3,t=document.getElementById('cmpt');
   function s(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--p',v+'%');r.value=v;}
   r.addEventListener('input',function(){s(+r.value)});
   function m(e){var b=c.getBoundingClientRect();s((e.clientX-b.left)/b.width*100);}
   c.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')e.preventDefault();c.setPointerCapture(e.pointerId);m(e)});
   c.addEventListener('pointermove',function(e){if(c.hasPointerCapture(e.pointerId))m(e)});
   function vis(){var d=S[k];o.src=d.m+F[a]+'.jpg';u.src=d.m+F[z]+'.jpg';o.alt=d.a[a];u.alt=d.a[z];l.textContent=Y[a];h.textContent=Y[z];if(t.textContent!==d.t)t.textContent=d.t;c.style.setProperty('--ar',d.r);s(50)}
-  function valg(id,f){var B=[].slice.call(document.querySelectorAll('#'+id+' button'));B.forEach(function(b){b.addEventListener('click',function(){f(b.dataset);B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});vis()})})}
-  valg('cmps',function(d){k=+d.s});valg('cmpa',function(d){a=+d.a;z=+d.b});
+  function K(id){return [].slice.call(document.querySelectorAll('#'+id+' button'))}
+  function merk(){K('cmps').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===k)});K('cmpl').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.y===a)});K('cmph').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.y===z)});vis()}
+  K('cmps').forEach(function(b){b.addEventListener('click',function(){k=+b.dataset.s;merk()})});
+  /* samme år på begge sider: de to bytter plass */
+  K('cmpl').forEach(function(b){b.addEventListener('click',function(){var y=+b.dataset.y;if(y===z)z=a;a=y;merk()})});
+  K('cmph').forEach(function(b){b.addEventListener('click',function(){var y=+b.dataset.y;if(y===a)a=z;z=y;merk()})});
 })();
 </script>
 <script data-goatcounter="https://rasmus.goatcounter.com/count" data-goatcounter-settings='{"no_onload":false}' async src="//gc.zgo.at/count.js"></script>
