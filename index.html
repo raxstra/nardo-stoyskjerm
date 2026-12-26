@@ -298,9 +298,12 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 .fbpill{font:700 .9rem/1 var(--body);text-decoration:none;background:#f2c94c;color:#0f1f33;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .fbpill:hover{background:#ffd95e}
 .hero-top{position:relative}
-.kortpill{position:absolute;right:20px;bottom:20px;font:700 .95rem/1 var(--body);text-decoration:none;background:#5868b8;color:#fff;border:1px solid rgba(255,255,255,.6);padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.herobtns{position:absolute;right:20px;bottom:20px;display:flex;gap:10px}
+.kartpill{font:700 .95rem/1 var(--body);text-decoration:none;background:#a63fc2;color:#fff;border:1px solid rgba(255,255,255,.7);padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.kartpill:hover{background:#b753d1}.kartpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kortpill{font:700 .95rem/1 var(--body);text-decoration:none;background:#5868b8;color:#fff;border:1px solid rgba(255,255,255,.6);padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .kortpill:hover{background:#6878c8}.kortpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:600px){.kortpill{position:static;display:block;width:fit-content;margin:0 20px 18px auto}}
+@media (max-width:600px){.herobtns{position:static;flex-direction:column;align-items:flex-end;margin:0 20px 18px}}
 .fbpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:600px){.pills{position:static;flex-wrap:nowrap;justify-content:space-between;gap:6px;margin:10px 14px 0 18px}.wrap{padding-top:16px}.pills>*{white-space:nowrap}.pills .fbpill{order:1;font-size:.76rem;padding:9px 10px}.pills .nypill{order:2;font-size:.78rem;padding:8px 11px;font-weight:600;background:rgba(9,22,40,.7);border-color:rgba(255,255,255,.45);box-shadow:none}.nypill .full{display:none}.nypill .short{display:inline}.nypill .dot{width:7px;height:7px;margin-left:6px}.hero-in{padding-top:16px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc a.on{color:#0b1a2b}}
@@ -339,7 +342,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:12mm}
   body{padding:0}
-  .pills,.nypanel,.toc,.kortpill,.nymore,#stepsmore,.vbtn,details.mmore>summary,details.sim,.fbpill{display:none!important}
+  .pills,.nypanel,.toc,.herobtns,.nymore,#stepsmore,.vbtn,details.mmore>summary,details.sim,.fbpill{display:none!important}
   .steps li.early{display:grid}
   .hero,.kpi,figure,article.flip,.demand,.steps li,.tl li{break-inside:avoid}
   h2,h3,.eyebrow{break-after:avoid}
@@ -359,7 +362,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
     <h1>Ny støyskjerm på Nardo</h1>
     <p>Skjermen langs Omkjøringsvegen er 35 år gammel, og trafikken er doblet siden den ble satt opp. Over 600 personer langs strekninga har støy over 60 dB ved boligen, ifølge kommunens handlingsplan (2013) og Statens vegvesen (2018).</p>
   </div>
-  <a class="kortpill" href="/kort">Kortversjon &rarr;</a>
+  <div class="herobtns"><a class="kartpill" href="/stoykart">Se støyen ved huset ditt &rarr;</a><a class="kortpill" href="/kort">Kortversjon &rarr;</a></div>
   </div>
   <div class="zones" aria-hidden="true"><span style="background:#f2ee4e"></span><span style="background:#f7c96b"></span><span style="background:#f2343c"></span><span style="background:#a63fc2"></span><span style="background:#5b7fd6"></span></div>
   <div class="zone-lbl" aria-hidden="true"><span>55-59 dB</span><span>60-64</span><span>65-69</span><span>70-74</span><span>75+</span></div>
