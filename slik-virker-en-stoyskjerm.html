@@ -76,10 +76,10 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 .tall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--strek)}
 .tall div{padding:12px clamp(10px,2vw,24px);border-top:10px solid var(--f,#ccc);border-right:1px solid var(--strek)}.tall div:last-child{border-right:0}
 .tall b{display:block;font-size:clamp(26px,4.4vw,42px);font-weight:800}.tall small{font-size:15px;color:var(--dus);display:block;line-height:1.3}
-#dom{padding-block:14px;font-size:18px;min-height:76px}
+#avrund{margin:auto;padding-top:10px;font-size:15px;color:var(--dus)}#dom{padding-block:14px;font-size:18px;min-height:76px}
 @media(max-width:700px){.tall{grid-template-columns:1fr 1fr}.tall div:nth-child(2){border-right:0}#dom{min-height:102px}}
 </style>
-<section aria-label="Beregnet støy i modellen"><div class="tall" id="tall"></div><p class="inn" id="dom" role="status" style="margin:auto"></p></section>
+<section aria-label="Beregnet støy i modellen"><div class="tall" id="tall"></div><p class="inn" id="avrund">Nivå og forskjell er rundet av hver for seg, så de kan avvike med 1 dB.</p><p class="inn" id="dom" role="status" style="margin:auto"></p></section>
 
 <style>
 .bygg{background:#eaf1f8;padding:26px 0 30px}.bygg h2{font-size:28px;margin-bottom:12px}
@@ -538,7 +538,7 @@ function oppdater(kart=true){
   el('lydtekst').textContent=['Dyp lyd (125 Hz) er motorer og tunge kjøretøy.','Middels lyd (250 Hz) ligger mellom motorlyd og dekkstøy.','Lys lyd (500 Hz) er mer som dekkstøy, som er sterkest rundt 1000 Hz.'][nr]+(demp[nr]>0?` Skjermene demper den med ${demp[nr]} dB i hagen.`:'')+' Tallene i tegninga gjelder all lyden samlet.';
   lydInn();
   el('tall').innerHTML=['I hagen','Første etasje','Andre etasje','Naboen, første etasje'].map((n,i)=>{
-    const d=Math.round(U[i]-N[i]);return `<div style="--f:${farge(N[i])}"><small>${n}</small><b>${R[i]} dB</b><small>${d>0?d+' dB lavere enn uten skjermer':d<0?-d+' dB høyere enn uten skjermer':'som uten skjermer'}</small></div>`}).join('');
+    const e=U[i]-N[i],d=Math.round(e);return `<div style="--f:${farge(N[i])}"><small>${n}</small><b>${R[i]} dB</b><small>${d>0?d+' dB lavere enn uten skjermer':d<0?-d+' dB høyere enn uten skjermer':Math.abs(e)<.05?'som uten skjermer':'under 1 dB '+(e>0?'lavere':'høyere')+' enn uten skjermer'}</small></div>`}).join('');
   const A=side(S,0),B=side(S,1),maks=Math.max(R[0],R[1],R[2]);
   const hard={...S,sider:S.sider.map(x=>({...x,absorb:true}))},vinn=Math.round(N[1]-tall(hard)[1]);
   el('dom').textContent=!A.hoyde&&!B.hoyde&&!S.midt?'Uten skjerm går lyden rett på husene. Dra opp en skjerm i tegninga.':
