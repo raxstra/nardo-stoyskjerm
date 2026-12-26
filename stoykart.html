@@ -121,7 +121,7 @@ const ute=n=>n<0?'Mangler data':n<55?'Under 55 dB':fmt(n)+' dB';
 function intro(o){return '<h2>'+(mode===4?'Sammenlign tiltakene':(mode===5?'Areal over 60 dB · ':'')+cases[sc])+'</h2>'+(o?'':mode===4?cmpNames.map((n,k)=>row('<i style="border:1px solid #aaa;background:'+cmpColors[k]+'"></i>'+n,shown.filter(v=>cmp(v)===k).length+' bygg')).join(''):'')}
 function sqm(x){return !x?'0':x<0.1?'&lt;0,1':dec(Math.round(x*10)/10)}
 function trio(label,arr){return '<div class=trio><strong>'+label+'</strong>'+[0,2,1].map(i=>[arr[i],i]).map(([x,i])=>'<div class="'+(mode>1&&mode!==4&&i===sc?'on':'')+'"><small>'+short[i]+'</small><b>'+x+'</b></div>').join('')+'</div>'}
-function sums(){return mode===4?'':mode===5?trio('Boligbygg med minst 4 m² over 60 dB',cases.map((_,i)=>shown.filter(o=>o.sc[i]>=4).length))+'<p class=muted>Velg et hus for å se arealet der.</p>':'<h3>Bygg i hver støysone</h3>'+valgt()+stolper()+trio('Bygg med noe over 60 dB nær huset',cases.map((_,i)=>subset.filter(o=>o.kl[i]>=60).length))+'<p class=muted>Verste tilfelle: Den høyeste sonen teller, også når den bare dekker en liten del av tomta. Under “Flere tall” ser du hvor stort arealet er.'+(rad>=200?' De 23 byggene på Nidarvoll er med her, men ikke oppe ved veggen.':'')+'</p>'}
+function sums(){return mode===4?'':mode===5?trio('Boligbygg med minst 4 m² over 60 dB',cases.map((_,i)=>shown.filter(o=>o.sc[i]>=4).length))+'<p class=muted>Velg et hus for å se arealet der.</p>':'<h3>Bygg i hver støysone</h3>'+valgt()+stolper()+trio('Bygg med noe over 60 dB nær huset',cases.map((_,i)=>subset.filter(o=>o.kl[i]>=60).length))+'<p class=muted>Verste tilfelle: Den høyeste sonen teller, også når den bare dekker en liten del av tomta. Under “Flere tall” ser du hvor stort arealet er.'+(n=>n?' '+(n===1?'Bygget':'De '+n+' byggene')+' på Nidarvoll er med her, men ikke oppe ved veggen.':'')(subset.filter(o=>o.west).length)+'</p>'}
 function valgt(){return shown.length!==subset.length?'<p><b>'+shown.length+' av '+subset.length+' bygg er valgt.</b> Stolpene viser alle.</p>':''}
 function stolper(){let ks=[50,55,60,65,70,75],f=k=>subset.filter(o=>nivaa(o)>=0&&Math.max(50,nivaa(o))===k).length,mx=Math.max(1,...ks.map(f)),t='';for(let k of ks)t+='<div class=count><span>'+dot(k)+(k===50?'Under 55':fmt(k))+'</span><div class=bar style="background:'+colors[k]+';width:'+100*f(k)/mx+'%"></div><b>'+f(k)+'</b></div>';let u=subset.filter(o=>nivaa(o)<0).length;return t+(u?row('Mangler data',u):'')}
 const kvm=n=>n<=0.01?'0':n<1?'under 1':dec(n<10?Math.round(n*10)/10:Math.round(n));
@@ -163,7 +163,7 @@ t+='<p class=muted>Klikk på et hus eller søk etter en adresse. Zoom med hjul e
 if(rad===250)t+='<div class=warn>Ufullstendig dekning i ytterkant. </div>'
 if(mode>=2)t=intro(null)+sums()+'<p class=muted>Klikk på et hus eller søk etter en adresse.</p>';
 }else{
-t='<button id=back>‹ Tilbake til oversikt</button><h2>'+o.name+'</h2><small>Bygg '+o.id+(o.west?' · Nidarvoll':' · '+o.side+' · '+Math.round(o.dist)+' m fra E6s midtlinje')+'</small>'
+t='<button id=back>‹ Tilbake til oversikt</button><h2>'+o.name+'</h2><small>Bygg '+o.id+(o.west?' · Nidarvoll':'')+' · '+o.side+' · '+Math.round(o.dist)+' m fra E6s midtlinje'+'</small>'
 let vegg=o.west?'<p class=muted>Vi har ikke tall for husveggen på Nidarvoll.</p>':'<div class=card><em>Oppe ved veggen i dag</em><div class=big>'+dot(o.wall)+' '+fmt(o.wall)+(o.wall?' dB':'')+'</div>Høyeste støysone, 4 meter over bakken</div>'
 t+=mode<2?vegg+endring(o)+detail(o):endring(o)+detail(o)+vegg;
 if(!o.west&&o.touch!==undefined){
@@ -183,7 +183,7 @@ el('sheet').innerHTML=t;el('download').textContent='Last ned utvalg ('+shown.len
 function update(reset=true){
 if(reset)chosen=null;rad=parseInt(el('range').value);let zon=el('zonesw').checked;mode=visning===7?4:visning>3?5:visning?(zon?2:3):(zon?1:0);let v=+el('filter').value,a=el('area').selectedIndex
 el('sonevalg').style.display=visning>3?'none':'';el('filter').style.display=visning>3?'none':'';
-subset=D.items.filter(o=>(mode>=2?!!o.sc&&(o.west?rad>=200:o.dist<=rad):!o.west&&o.dist<=rad)&&[true,o.near,!o.near,o.side==='nord',o.side==='sør'][a]);shown=mode>=4||!v?subset:subset.filter(o=>v<0?nivaa(o)<0:nivaa(o)>=v);
+subset=D.items.filter(o=>(mode>=2?!!o.sc&&o.dist<=rad:!o.west&&o.dist<=rad)&&[true,o.near,!o.near,o.side==='nord',o.side==='sør'][a]);shown=mode>=4||!v?subset:subset.filter(o=>v<0?nivaa(o)<0:nivaa(o)>=v);
 D.items.forEach(o=>o.show=false);shown.forEach(o=>o.show=true);
 document.querySelectorAll('[data-v]').forEach(b=>{let p=+b.dataset.v===visning;b.classList.toggle('on',p);b.setAttribute('aria-pressed',p)});el('om').innerHTML=OM[visning];
 let lg=(c,t)=>'<span><i style="border:1px solid #0003;background:'+c+'"></i>'+t+'</span>';
