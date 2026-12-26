@@ -48,7 +48,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 .valg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:0;padding:0;margin:0;font-size:15px}
 .valg button,#pause{min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid #5d7896;background:none;cursor:pointer}
 .valg button[aria-pressed=true]{background:#fff;color:var(--natt);border-color:#fff;font-weight:600}
-#lydtekst{margin:0;width:100%;color:#dbe4ee;font-size:16px}#volum{width:120px;accent-color:#f2c94c}#lydknapp,.valg #lydknapp[aria-pressed=true]{background:#f2c94c;color:var(--natt);border-color:#f2c94c;width:50px;padding:0;display:grid;place-items:center}#lydknapp[aria-busy] svg{opacity:.45}#lydknapp[aria-pressed=true] .av1,#lydknapp[aria-pressed=false] .paa{display:none}
+#lydtekst{margin:0;width:100%;color:#dbe4ee;font-size:16px}#lydfeil{margin:0;width:100%;font-size:16px;color:#f2c94c}#lydfeil:empty{display:none}#volum{width:120px;accent-color:#f2c94c}#lydknapp,.valg #lydknapp[aria-pressed=true]{background:#f2c94c;color:var(--natt);border-color:#f2c94c;width:50px;padding:0;display:grid;place-items:center}#lydknapp[aria-busy] svg{opacity:.45}#lydknapp[aria-pressed=true] .av1,#lydknapp[aria-pressed=false] .paa{display:none}
 .valg>span{margin-right:4px}.valg[hidden]{display:none}
 .skala{display:flex;margin-left:auto;font-size:13px;line-height:1.2;color:var(--natt)}.skala i{font-style:normal;padding:7px 8px;white-space:nowrap}
 .skala i:nth-child(n+4){color:#fff}.skala i:nth-child(4){background:#c81e27}
@@ -66,6 +66,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 <fieldset class="valg" data-k="type"><span>Bølger:</span><button data-v="faa">Få</button><button data-v="flere">Flere</button><button data-v="tette">Tette</button></fieldset>
 <fieldset class="valg" data-k="trafikk"><span>Fra:</span><button data-v="en">Én bil</button><button data-v="alle">Alle felt</button></fieldset>
 <fieldset class="valg" data-k="vis"><span>Vis:</span><button data-v="bolger">Lydbølger</button><button data-v="soner">Støysoner</button></fieldset>
+<p id="lydfeil" role="status"></p>
 <div class="skala" aria-label="Fargeskala i desibel"><i style="background:#7fc08a">under 55</i><i style="background:#f2ee4e">55</i><i style="background:#f5b041">60</i><i>65</i><i style="background:#a63fc2">70</i><i style="background:#3f63c8">75 dB</i></div>
 <p id="lydtekst"></p>
 
@@ -115,6 +116,19 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--bla);cursor
 <label class="av" id="midtboks"><input type="checkbox" id="midtAbs">Absorberende kledning på midtskjermen</label>
 <div><label for="hus">Fra veikanten til husene <output id="o_hus"></output></label><input type="range" id="hus" min="6" max="24" step="1"></div>
 </div></div></section></div>
+<style>
+#flere{background:var(--natt);color:#fff}#flere summary{padding:14px 16px;min-height:48px;cursor:pointer;font-weight:600;font-size:17px}
+#flere .inn{display:grid;gap:8px;padding-bottom:16px}#flere summary:focus-visible{outline-offset:-3px}
+</style>
+<script>
+/* Smale skjermer: byggevalgene rett under tegninga, resten av visningsvalgene samlet til slutt */
+(()=>{const q=s=>document.querySelector(s),lab=q('.lab'),linje=q('.linje .inn'),bygg=q('.bygg'),tall=q('#tall').parentNode,skala=q('.linje .skala'),tekst=q('#lydtekst');
+const valg=[...document.querySelectorAll('.linje fieldset[data-k]')],mq=matchMedia('(max-width:700px)');
+const d=document.createElement('details');d.id='flere';d.innerHTML='<summary>Flere visningsvalg</summary><div class="inn"></div>';
+const legg=()=>{if(mq.matches){lab.append(bygg,tall,d);d.lastChild.append(...valg,tekst)}
+else if(d.isConnected){valg.forEach(v=>linje.insertBefore(v,q('#lydfeil')));linje.append(tekst);lab.append(tall,bygg);d.remove()}};
+legg();mq.addEventListener('change',legg)})();
+</script>
 <section class="naert"><div class="inn to"><div id="naer" role="img" aria-label="Nærbilde av skjermen"></div>
 <div><h2>Skjermen på nært hold</h2>
 <p>Lyden må over kanten, og jo lengre omvei den får, desto mer dempes den. Disse valgene styrer hvor stor omveien blir:</p>
@@ -566,9 +580,9 @@ alle('#topp button').forEach(b=>b.onclick=()=>{nullstill();settSkjerm({topp:b.da
 alle('#likhet button').forEach(b=>b.onclick=()=>{const lik=b.dataset.v==='1';if(lik===S.lik)return;if(!lik&&!S.egen)S.sider[1]={...S.sider[0]};sett({lik,hvem:0,egen:true})});
 alle('#hvem button').forEach(b=>b.onclick=()=>sett({hvem:+b.dataset.v}));
 alle('#ferdig button').forEach((b,i)=>b.onclick=()=>sett({lik:true,egen:false,hvem:0,midt:FERDIG[i][1],midtAbs:FERDIG[i][1]>0,sider:[0,1].map(()=>({...SKJERM,...FERDIG[i][0]}))}));
-el('lydknapp').onclick=()=>{
-  if(!ac)try{byggLyd()}catch{el('lydtekst').textContent='Lyd virker ikke i denne nettleseren.';return}
-  lydPaa=!lydPaa;ac.resume().catch(()=>{});setTimeout(()=>{if(lydPaa&&ac.state!=='running')el('lydtekst').textContent='Nettleseren stopper lyden. Trykk på knappen en gang til, eller sjekk at fanen ikke er dempet.'},900);el('lydknapp').setAttribute('aria-pressed',lydPaa);el('lydknapp').setAttribute('aria-label',lydPaa?'Slå av lyden':'Slå på lyden');el('lydvalg').hidden=!lydPaa;lydInn();
+el('lydknapp').onclick=()=>{el('lydfeil').textContent='';
+  if(!ac)try{byggLyd()}catch{el('lydfeil').textContent='Lyd virker ikke i denne nettleseren.';return}
+  lydPaa=!lydPaa;ac.resume().catch(()=>{});setTimeout(()=>{if(lydPaa&&ac.state!=='running')el('lydfeil').textContent='Nettleseren stopper lyden. Trykk på knappen en gang til, eller sjekk at fanen ikke er dempet.'},900);el('lydknapp').setAttribute('aria-pressed',lydPaa);el('lydknapp').setAttribute('aria-label',lydPaa?'Slå av lyden':'Slå på lyden');el('lydvalg').hidden=!lydPaa;lydInn();
 };
 el('volum').oninput=lydInn;
 alle('#lytt button').forEach(x=>x.onclick=()=>{medSkjerm=x.dataset.v==='1';alle('#lytt button').forEach(y=>y.setAttribute('aria-pressed',y===x));lydInn()});
