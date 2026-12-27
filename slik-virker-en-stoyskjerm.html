@@ -43,7 +43,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 #scene canvas{display:block;width:100%;touch-action:pan-y}
 #snu{position:absolute;top:4px;left:8px;min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600;color:var(--natt);cursor:pointer}#snu.hoyre{left:auto;right:8px}#snu span{display:block;padding:5px 11px;border-radius:7px;background:#fffd;box-shadow:0 1px 4px #0004}#snu[hidden]{display:none}
 .grep,.jord{position:absolute;transform:translate(-50%,-50%);height:44px;min-width:44px;padding:0;border:0;background:none;touch-action:none;font-size:15px;font-weight:600;white-space:nowrap;color:#fff}
-.jord{cursor:ns-resize}.punkt{cursor:move}.punkt span{display:block;box-shadow:0 1px 4px #0005;width:20px;height:20px;padding:0;margin:auto;border-radius:50%;background:#fff;border:4px solid #2f6b34}.grep small{display:block;font-size:12px;line-height:1.1;font-weight:400;text-align:center}
+.jord{cursor:move}.punkt span{display:block;box-shadow:0 1px 4px #0005;width:20px;height:20px;padding:0;margin:auto;border-radius:50%;background:#fff;border:4px solid #2f6b34}.grep small,.jord small{display:block;font-size:12px;line-height:1.1;font-weight:400;text-align:center}
 .grep span,.jord:not(.punkt) span{display:block;padding:3px 9px;border-radius:7px;background:var(--natt);box-shadow:0 1px 4px #0005}
 .grep:hover span,.jord:not(.punkt):hover span{background:var(--bla)}.opp{cursor:ns-resize}.bort{cursor:ew-resize}
 .linje{background:var(--natt);color:#fff}.linje .inn{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:10px;align-items:center}
@@ -58,7 +58,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 </style>
 <header class="topp"><div class="inn"><a href="/">&larr; Til hovedsida</a>
 <h1>Slik virker en støyskjerm <span class="beta">Beta</span></h1>
-<p>Bygg din egen skjerm og se hvordan lyden bøyer seg over toppen. Dra i målene i tegninga, eller bruk bryterne under. Du kan også flytte huset opp og ned og forme bakken med den hvite prikken. Dette er en tenkt vei, ikke Nardo.</p></div></header>
+<p>Bygg din egen skjerm og se hvordan lyden bøyer seg over toppen. Dra i målene, huset og den hvite prikken på bakken, eller bruk bryterne under. Dette er en tenkt vei, ikke Nardo.</p></div></header>
 <div class="lab"><div id="scene"><canvas id="c" role="img" aria-label="Tverrsnitt av en firefelts vei med støyskjermer, hager og hus på begge sider. Lydbølger går ut fra bilene og bøyes over skjermen."></canvas>
 <button id="snu" hidden><span></span></button><button class="jord punkt" data-s="0"><span></span></button><button class="jord punkt" data-s="1"><span></span></button><button class="jord" data-s="0"><span></span></button><button class="jord" data-s="1"><span></span></button><button class="grep opp" data-s="0"><span></span></button><button class="grep bort" data-s="0"><span></span></button><button class="grep opp" data-s="1"><span></span></button><button class="grep bort" data-s="1"><span></span></button></div>
 <div class="linje"><div class="inn">
@@ -96,7 +96,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 #kontroll label{font-weight:600;display:block}#kontroll output{float:right;font-weight:600;color:var(--bla)}
 input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--bla);cursor:pointer}
 #kontroll .av{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.av input{width:22px;height:22px;accent-color:var(--bla);flex:none}
-#kontroll [hidden]{display:none}#plan89{grid-column:1/-1;margin:0;font-size:16px;max-width:75ch}
+#kontroll [hidden]{display:none}.hint,#plan89{grid-column:1/-1;margin:0;font-size:16px;max-width:95ch}
 .form button{display:flex;align-items:center;gap:8px}.form svg{width:26px;height:30px;stroke:currentColor;stroke-width:4;fill:none;stroke-linejoin:round}
 </style>
 <section class="bygg"><div class="inn"><h2>Bygg skjermene</h2>
@@ -116,14 +116,12 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--bla);cursor
 <h3 id="hvilket">Terrenget på begge sider</h3>
 <fieldset class="valg" id="landskap"><span>Start med:</span><button>Flatt</button><button>Huset høyere</button><button>Huset lavere</button><button>Skjerm på jordvoll</button><button>Som planlagt i 1989</button></fieldset>
 <p id="plan89" hidden>Mur 1,3 m, jordvoll 0,8 m over muren og skjerm 2,5 m, til sammen 4,6 m over veien. Det er et av snittene i byggeplanen fra 1989 for støyskjermen langs Omkjøringsvegen. Vi vet ikke om alt ble bygd slik. Avstandene, terrenget, husene og støynivået er tenkt, og det samme er at begge sider er like.</p>
-<div><label for="dz">Huset i forhold til veien <output id="o_dz"></output></label><input type="range" id="dz" min="-10" max="8" step=".5"></div>
-<div><label for="pz">Bakken mellom veien og huset <output id="o_pz"></output></label><input type="range" id="pz" min="-5" max="5" step=".25"></div>
+<p class="hint">Dra i “Huset” i tegninga for å flytte det nærmere, lenger unna, opp eller ned. Dra i den hvite prikken for å forme bakken.</p>
 <div><label for="voll">Jordvoll under skjermen <output id="o_voll"></output></label><input type="range" id="voll" min="0" max="3" step=".1"></div>
 <label class="av" id="murboks"><input type="checkbox" id="mur">Mur mot veien, så vollen tar mindre plass</label>
-<h3>Veien og husene</h3>
+<h3>Midt i veien</h3>
 <div><label for="midt">Skjerm i midtdeleren <output id="o_midt"></output></label><input type="range" id="midt" min="0" max="4" step=".5"></div>
 <label class="av" id="midtboks"><input type="checkbox" id="midtAbs">Absorberende kledning på midtskjermen</label>
-<div><label for="hus">Fra veikanten til husene <output id="o_hus"></output></label><input type="range" id="hus" min="6" max="24" step="1"></div>
 </div></div></section></div>
 <style>
 #flere{background:var(--natt);color:#fff}#flere summary{padding:14px 16px;min-height:48px;cursor:pointer;font-weight:600;font-size:17px}
@@ -288,7 +286,6 @@ const no=(v,d=1)=>v.toFixed(d).replace('.',','), m=v=>{const h=Math.round(v*100)
 const LANDSKAP=[{},{dz:4},{dz:-4},{voll:1.5},{voll:2.1,mur:true,hoyde:2.5,avstand:3,topp:'rett'}];
 const hageX=s=>s.hus*.65;                    // fast punkt i hagen, uavhengig av skjermen
 const maksAvst=()=>Math.min(10,Math.floor((hageX(S)-1)*2)/2);
-const mPluss=v=>(v>0?'+':v<0?'−':'')+m(Math.abs(v));
 const na=()=>S.lik?0:S.hvem;                  // hvilken skjerm bryterne gjelder
 
 // ---------- Farger ----------
@@ -373,8 +370,8 @@ function gran(x,h,f1,f2,z=0){boks(x-.12,z,.24,h*.2,'#6b4a35');for(let i=0;i<4;i+
 function lauv(x,h){boks(x-.14,0,.28,h*.55,'#7b5b43');for(const [a,b,r,f] of [[-.2,.62,.23,'#5c9a5b'],[.2,.6,.22,'#4c8a50'],[0,.8,.24,'#6aa965'],[.03,.62,.22,'#5c9a5b']])rund(x+a*h,b*h,r*h,f)}
 function storrelse(){
   W=el('scene').clientWidth;smal=W<760;
-  V1=S.hus+9;V0=smal?-11.5:speil(V1);if(smal&&S.se)[V0,V1]=[speil(V1),speil(V0)];
-  px=W/(V1-V0);grunn=smal?50:62;
+  V1=Math.max(20,S.hus)+9;V0=smal?-11.5:speil(V1);if(smal&&S.se)[V0,V1]=[speil(V1),speil(V0)];
+  px=W/(V1-V0);grunn=smal?58:66;
   dyp=-Math.min(...[0,1].map(n=>{const s=side(S,n),k=bakkeKurve(s,S.hus);let l=0;for(let x=1;x<=S.hus;x++)l=Math.min(l,k(x));return smal&&n!==S.se?0:l}));
   const maks=Math.max(...[0,1].map(n=>{const s=side(S,n);return smal&&n!==S.se?0:Math.max(s.dz+10,fotZ(s,S.hus)+s.hoyde+Math.max(3,62/px),s.pz||s.dz?linje(s,S.hus)+s.pz+5:0)}));
   const hz=Math.min(Z1,Math.max(maks,smal?23-.6*dyp:Math.min(18,Math.min(440,Math.max(190,innerHeight*.52))/px)-dyp));bakke=Math.round(hz*px);H=Math.round(bakke+dyp*px+grunn);
@@ -395,7 +392,7 @@ function tegnGrunn(){
   const topp=Math.min(...P.map(q=>q[1])),form=()=>{g.beginPath();g.moveTo(0,bunn);P.forEach(q=>g.lineTo(q[0],q[1]));g.lineTo(W,bunn);g.closePath()};
   g.save();form();g.clip();
   g.fillStyle='#8a6a4f';g.fillRect(0,topp,W,bunn-topp);g.fillStyle='#755840';g.fillRect(0,bunn-grunn*.38,W,grunn);
-  for(let i=0,n=Math.round(70*(bunn-topp)/grunn);i<n;i++){g.fillStyle=i%2?'#a28467':'#5f4633';g.beginPath();g.ellipse((i*157.3)%W,topp+16+(bunn-topp>70?Math.abs(Math.sin(i*12.9898)*43758.5)%1*(bunn-topp-18):(i*37.7)%Math.max(20,bunn-topp-18)),2.6,1.7,0,0,7);g.fill()}
+  for(let i=0,n=Math.round(70*(bunn-topp)/grunn);i<n;i++){g.fillStyle=i%2?'#a28467':'#5f4633';g.beginPath();g.ellipse((i*157.3)%W,topp+16+Math.abs(Math.sin(i*12.9898)*43758.5)%1*(bunn-topp-18),2.6,1.7,0,0,7);g.fill()}
   const langs=(f,b)=>{g.strokeStyle=f;g.lineWidth=b;g.lineJoin='round';g.beginPath();P.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.stroke()};
   langs('#4b8743',18);langs('#5fa052',13);g.restore();
   for(const n of [0,1]){const b=side(S,n),h=murH(b);if(!h)continue;const x=vollFot(b),f=n?speil:v=>v,k=bakkeKurve(b,S.hus)(x);
@@ -475,7 +472,7 @@ function tegnFor(){
   paa(side(S,0).dz,()=>hus(S.hus,N[1],N[2],false));paa(side(S,1).dz,()=>hus(speil(S.hus+8),N[3],N[4],true));
   paa(j0(hage),()=>{folk(hage);merke(hage,N[0])});
   const y=H-13,s=smal?14:15,t=(a,x)=>{let X=sx(x);for(const n of [0,1]){const M=sx(n?speil(side(S,n).avstand):side(S,n).avstand),d=X-M;if(Math.abs(d)<66)X=M+(d<0?-66:66)}if(X>25&&X<W-25)skrift(a,X,y,s,'#fff')};
-  t('Hagen',hage+1);t('Veien',smal?(S.se?-13:-4):MIDT);
+  if((S.hus+3-hage)*px>95)t('Hagen',hage+1);t('Veien',smal?(S.se?-13:-4):MIDT);
 }
 const vegg2=n=>{const b=side(S,n);if(b.hoyde>0){loft=fotZ(b,S.hus);vegg(b,n?speil:x=>x);loft=0}};
 function tegn(){
@@ -656,12 +653,11 @@ function oppdater(kart=true){
     R[1]<65?'Punktet ved første etasje er under 65 dB, men andre etasje ligger høyere og får fortsatt mye støy.':
     'Det er fortsatt 65 dB eller mer ved husveggen i modellen. Klarer du å komme under?';
   raad(b);
-  const V={...b,hus:S.hus,midt:S.midt};
-  el('pz').min=pzMin(b,S.hus);el('pz').max=pzMaks(b,S.hus);
-  for(const k of ['voll','dz','pz']){el(k).value=b[k];el('o_'+k).textContent=k==='voll'?(b.voll?m(b.voll):'ingen'):b[k]?m(Math.abs(b[k]))+(k==='dz'?(b.dz>0?' høyere':' lavere'):b.pz>0?' topp':' søkk'):k==='dz'?'likt':'jevn'}
+  const V={...b,midt:S.midt};
+  el('voll').value=b.voll;el('o_voll').textContent=b.voll?m(b.voll):'ingen';
   el('mur').checked=b.mur;el('murboks').hidden=!b.voll;
   el('avstand').max=maksAvst();
-  for(const k of ['hoyde','avstand','hus','midt','vinkel','lengde','bredde','glippe']){el(k).value=V[k];el('o_'+k).textContent=k==='vinkel'?V[k]+'°':k==='glippe'?(V[k]?no(V[k],V[k]%1?1:0)+' %':'ingen'):k!=='avstand'&&!V[k]?'ingen':m(V[k])}
+  for(const k of ['hoyde','avstand','midt','vinkel','lengde','bredde','glippe']){el(k).value=V[k];el('o_'+k).textContent=k==='vinkel'?V[k]+'°':k==='glippe'?(V[k]?no(V[k],V[k]%1?1:0)+' %':'ingen'):k!=='avstand'&&!V[k]?'ingen':m(V[k])}
   el('absorb').checked=b.absorb;el('midtAbs').checked=S.midtAbs;el('midtboks').hidden=!S.midt;el('vinkelboks').hidden=el('lengdeboks').hidden=b.topp!=='vinklet';el('breddeboks').hidden=b.topp!=='t';el('hvem').hidden=S.lik;
   el('hvilken').textContent=S.lik?(S.egen?'Begge skjermene, med valgene fra huset':'Begge skjermene'):S.hvem?'Skjermen ved naboen':'Skjermen ved huset';
   el('hvilket').textContent=S.lik?'Terrenget på begge sider':S.hvem?'Terrenget hos naboen':'Terrenget ved huset';
@@ -674,9 +670,10 @@ function oppdater(kart=true){
   el('snu').hidden=!smal;el('snu').firstChild.textContent=S.se?'Se huset →':'← Se naboen';el('snu').classList.toggle('hoyre',!!S.se);
   alle('.jord').forEach(x=>{                  // håndtakene for bakken og husets høyde
     const n=+x.dataset.s,s=side(S,n),pkt=x.classList.contains('punkt'),xm=pkt?s.pu*S.hus:S.hus+4,X=sx(n?speil(xm):xm),z=pkt?lagBakke(s,S.hus)(xm):s.dz;
-    x.hidden=X<0||X>W;x.style.left=klem(X,pkt?22:60,W-(pkt?22:60))+'px';x.style.top=sz(z)+(pkt?0:smal?24:26)+'px';
-    const navn=n?'Naboen':'Huset';if(!pkt)x.firstChild.textContent=navn+' ↕'+(s.dz?' '+mPluss(s.dz):'');
-    x.setAttribute('aria-label',pkt?'Form bakken'+(n?' hos naboen':' ved huset')+'. Dra opp, ned eller sidelengs, eller bruk piltastene.':navn+' ligger '+(s.dz?m(Math.abs(s.dz))+(s.dz>0?' høyere':' lavere')+' enn':'likt med')+' veien. Dra opp eller ned, eller bruk piltastene.');
+    x.hidden=X<0||X>W;x.style.left=klem(X,pkt?22:60,W-(pkt?22:60))+'px';x.style.top=sz(z)+(pkt?0:smal?28:32)+'px';
+    const navn=n?'Naboen':'Huset';if(!pkt){x.firstChild.innerHTML=navn+' ↔ '+m(S.hus)+'<small>↕ '+(s.dz?m(Math.abs(s.dz))+(s.dz>0?' over':' under')+' veien':'likt med veien')+'</small>';
+      const v=n?-1:1,sk=sx(n?speil(s.avstand):s.avstand);x.style.left=klem(v*Math.max(v*X,v*sk+(smal?98:104)),68,W-68)+'px'}
+    x.setAttribute('aria-label',pkt?'Form bakken'+(n?' hos naboen':' ved huset')+'. Dra opp, ned eller sidelengs, eller bruk piltastene.':navn+' står '+m(S.hus)+' fra veikanten og ligger '+(s.dz?m(Math.abs(s.dz))+(s.dz>0?' høyere':' lavere')+' enn':'likt med')+' veien. Dra, eller bruk piltastene.');
   });
   alle('.grep').forEach(x=>{
     const n=+x.dataset.s,s=side(S,n),F0=fotZ(s,S.hus),X=sx(n?speil(s.avstand):s.avstand),opp=x.classList.contains('opp');
@@ -692,8 +689,8 @@ const stille=()=>{nullstill();for(let i=0;i<440;i++)steg();tegn()};
 const sett=o=>{Object.assign(S,o);oppdater()};
 const settSkjerm=(o,n=na())=>{Object.assign(S.sider[S.lik?0:n],o);oppdater()};
 for(const k of ['hoyde','avstand','vinkel','lengde','bredde','glippe'])el(k).oninput=e=>{if(k==='avstand')visRaad=true;settSkjerm({[k]:+e.target.value})};
-for(const k of ['hus','midt'])el(k).oninput=e=>{nullstill();sett({[k]:+e.target.value})};
-for(const k of ['voll','dz','pz'])el(k).oninput=e=>{nullstill();settSkjerm({[k]:+e.target.value})};
+el('midt').oninput=e=>{nullstill();sett({midt:+e.target.value})};
+el('voll').oninput=e=>{nullstill();settSkjerm({voll:+e.target.value})};
 el('mur').onchange=e=>{nullstill();settSkjerm({mur:e.target.checked})};
 alle('#landskap button').forEach((x,i)=>x.onclick=()=>{nullstill();settSkjerm({...TERRENG,...LANDSKAP[i]})});
 el('midtAbs').onchange=e=>{nullstill();sett({midtAbs:e.target.checked})};
@@ -726,13 +723,14 @@ alle('.grep').forEach(x=>{
 });
 alle('.jord').forEach(x=>{
   const n=+x.dataset.s,pkt=x.classList.contains('punkt'),velg=()=>{if(!S.lik)S.hvem=S.se=n};
-  x.onpointerdown=e=>{velg();x.setPointerCapture(e.pointerId);const s={...side(S,n)},x0=e.clientX,y0=e.clientY,skala=px;
+  x.onpointerdown=e=>{velg();x.setPointerCapture(e.pointerId);const s={...side(S,n)},x0=e.clientX,y0=e.clientY,skala=px,h0=S.hus;
     x.onpointermove=v=>{const dy=(y0-v.clientY)/skala,dx=(n?-1:1)*(v.clientX-x0)/skala;
-      if(!pkt)return settSkjerm({dz:trinn(s.dz+dy,.5,-10,8)},n);
+      if(!pkt){S.hus=trinn(h0+dx,1,6,24);return settSkjerm({dz:trinn(s.dz+dy,.5,-10,8)},n)}
       const pu=klem(s.pu+dx/S.hus,.15,.85);settSkjerm({pu,pz:trinn(linje(s,S.hus)+s.pz+dy-linje(s,S.hus,pu),.25,-20,20)},n)}};
   x.onpointerup=x.onpointercancel=()=>{if(x.onpointermove){x.onpointermove=null;nullstill()}};
   x.onkeydown=e=>{const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();velg();const s=side(S,n);
-    settSkjerm(pkt?{pu:s.pu+(n?-1:1)*d[0]*.05,pz:s.pz+d[1]*.25}:{dz:s.dz+(d[1]||d[0])*.5},n)};
+    if(!pkt){nullstill();S.hus=klem(S.hus+(n?-1:1)*d[0],6,24)}
+    settSkjerm(pkt?{pu:s.pu+(n?-1:1)*d[0]*.05,pz:s.pz+d[1]*.25}:{dz:s.dz+d[1]*.5},n)};
 });
 let bredde=0;const ro=new ResizeObserver(()=>{const w=el('scene').clientWidth;if(w!==bredde){bredde=w;oppdater(false);tegn()}});
 let sist=0,rest=0,synlig=true,naerSynlig=false,sistFront=0;
