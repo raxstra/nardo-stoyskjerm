@@ -3,7 +3,6 @@
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/historikk", "destination": "/historikk.html" },
-    { "source": "/historikk-beta", "destination": "/historikk-beta.html" },
     { "source": "/slik-virker-en-stoyskjerm", "destination": "/slik-virker-en-stoyskjerm.html" },
     { "source": "/kort", "destination": "/kort.html" },
     { "source": "/stoykart", "destination": "/stoykart.html" },
@@ -13,5 +12,8 @@
     { "source": "/4", "destination": "/index.html" },
     { "source": "/5", "destination": "/index.html" },
     { "source": "/6", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/historikk-beta", "destination": "/historikk", "permanent": false }
   ]
 }
