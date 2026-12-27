@@ -350,15 +350,12 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
   .hero,.kpi,figure,article.flip,.demand,.steps li,.tl li{break-inside:avoid}
   h2,h3,.eyebrow{break-after:avoid}
 }
-.hport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#14233a;color:#fff;border-radius:10px;overflow:hidden;margin-top:6px}
-.hbilde{position:relative;display:block;min-height:260px;color:#fff}.hbilde img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
-.hbilde span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-size:.95rem;font-weight:600;line-height:1.3;background:linear-gradient(transparent,#14233ae6)}
-.htekst{padding:24px 24px 18px;display:grid;gap:14px;align-content:start}.htekst h3{font-size:1.5rem}.htekst p{color:#d8e0ea}
-.htekst ul{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff2e}.htekst li{border-bottom:1px solid #ffffff2e}
-.htekst li a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:10px;padding:10px 0;color:#fff;text-decoration:none;line-height:1.35}.htekst li b{color:#f2c94c;font-family:var(--display);font-size:1.1rem}
-.htekst li a:hover span{text-decoration:underline}.hport a:focus-visible{outline:2px solid #fff;outline-offset:2px}.hgo{justify-self:start;font-size:1.1rem;padding:14px 20px}
-.hsrc{font:400 .74rem/1.4 var(--mono);color:#a9b6c6}
-@media (max-width:700px){.hport{grid-template-columns:minmax(0,1fr)}.hbilde{min-height:0;aspect-ratio:3/2}.htekst{padding:20px 16px 16px}.hgo{justify-self:stretch;justify-content:center}}
+.hport{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#14233a;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;margin-top:6px}
+.hbilde{position:relative;display:block;min-height:330px}.hbilde img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.hbilde span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;font-size:.8rem;line-height:1.4;background:linear-gradient(transparent,#14233ae6)}.hbilde b{display:block;font-size:.95rem;font-weight:600}
+.htekst{padding:28px;display:grid;gap:16px;align-content:center;font-size:1.1rem;line-height:1.45}.htekst strong{font:700 1.9rem/1.15 var(--display);text-wrap:balance}
+.hgo{justify-content:center;font-size:1.25rem;padding:19px 22px;margin-top:8px}.hport:hover .hgo{background:#ffd95e}.hport:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@media (max-width:700px){.hport{grid-template-columns:minmax(0,1fr)}.hbilde{min-height:0;aspect-ratio:4/3}.htekst{padding:20px 16px;gap:12px}.htekst strong{font-size:1.6rem}}
 </style>
 
 <noscript><style>.steps li.early{display:grid}#stepsmore{display:none}</style></noscript>
@@ -601,21 +598,12 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
       <span class="src">Flyfoto: <a href="https://norgeibilder.no/?wkid=25833&is3d=false&xmin=270221.8902777838&xmax=272258.1793402838&ymin=7038407.501482554&ymax=7039338.376482554&id=1343%2C3865" target="_blank" rel="noopener">Kartverket / Norge i bilder</a>, Trondheim-Meldal 1964. Utsnitt, gjort lysere, markeringer lagt til av aksjonsgruppa. ÅDT 2025: Statens vegvesen, Trafikkdata. ÅDT 2027: EFLA, Tiltaksutredning for Statens vegvesen, samlerapport 13.05.2025, tabell 4.</span>
     </figcaption>
   </figure>
-  <div class="hport">
-    <a class="hbilde" href="/historikk" tabindex="-1" aria-hidden="true"><img src="/skjerm-1991.jpg" width="1400" height="929" loading="lazy" alt=""><span>30. mai 1991: Støyskjermen på Nardo settes opp</span></a>
-    <div class="htekst">
-      <h3>Historikken fra 1964 til i dag</h3>
-      <p>Sammenlign flyfoto av nabolaget, og les hva avisene, planene og vegvesenet skrev underveis.</p>
-      <ul>
-        <li><a href="/historikk#h-1979"><b>1979</b><span>En avisleser protesterer mot planene for veien</span></a></li>
-        <li><a href="/historikk#h-skjonn-1989"><b>1989</b><span>Støyen regnes ut fra høyst 35&nbsp;000 kjøretøy i døgnet. I 2025 var det 47&nbsp;200.</span></a></li>
-        <li><a href="/historikk#h-1996-juni"><b>1996</b><span>Vegvesenets prosjektleder skriver at støyen er “på grensen”</span></a></li>
-        <li><a href="/historikk#h-2017"><b>2017</b><span>Ny støyskjerm planlegges, så stopper prosjektet</span></a></li>
-      </ul>
-      <a class="btn hgo" href="/historikk">Se hele historikken &rarr;</a>
-      <span class="hsrc">Foto: ukjent fotograf/Norsk vegmuseum, Statens vegvesen. Kildene står på historikksida.</span>
-    </div>
-  </div>
+  <a class="hport" href="/historikk">
+    <span class="hbilde"><img src="/skjerm-1991.jpg" width="1400" height="929" loading="lazy" alt=""><span><b>30. mai 1991: Støyskjermen på Nardo settes opp</b>Foto: ukjent fotograf/Norsk vegmuseum, Statens vegvesen</span></span>
+    <span class="htekst"><strong>Historikken fra 1964 til i dag</strong>
+      <span>Flyfoto, avissaker og vedtak om veien og støyskjermen.</span>
+      <span class="btn hgo">Se hele historikken &rarr;</span></span>
+  </a>
 </section>
 
 <section aria-labelledby="innvendinger">
