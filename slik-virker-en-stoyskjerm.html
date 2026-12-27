@@ -187,13 +187,15 @@ function bakkeKurve(b,hus){
   const s0=.6*d1,sm=d1*d2>0?2*d1*d2/(d1+d2):0,del=(x,p,zp,sp,q,zq,sq)=>{const L=q-p,u=(x-p)/L;return(1+2*u)*(1-u)**2*zp+u*(1-u)**2*L*sp+u*u*(3-2*u)*zq+u*u*(u-1)*L*sq};
   return x=>x<=a?0:x>=hus?b.dz:x<xm?del(x,a,0,s0,xm,zm,sm):del(x,xm,zm,sm,hus,b.dz,0);
 }
+const linje=(b,hus,u=b.pu)=>b.dz*(u*hus-.6)/(hus-.6);       // rett linje fra veikanten til huset
+const pzMin=(b,hus)=>Math.ceil((Math.max(-10,Math.min(0,b.dz)-5)-linje(b,hus))*4)/4, pzMaks=(b,hus)=>Math.floor((Math.min(10,Math.max(0,b.dz)+5)-linje(b,hus))*4)/4;
 const murH=b=>b.mur?Math.min(MUR,b.voll):0;
 const vollFot=b=>b.avstand-.4-2*(b.voll-murH(b));       // der vollen begynner mot veien, skråning 1:2
 function lagBakke(b,hus){                     // bakken med voll. Muren gir loddrett front, så vollen tar mindre plass
   const g=bakkeKurve(b,hus);if(!b.voll)return g;
-  const topp=g(b.avstand)+b.voll,fra=vollFot(b);
+  const fra=vollFot(b);                       // vollen legges oppå terrenget og tar slutt i foten, også i bratte bakker
   return x=>{const u=x-b.avstand,au=Math.max(0,Math.abs(u)-.4);if(u<0&&x<fra)return g(x);
-    const s=au/2,rund=s<.12?s*s/.24:s-.06;return Math.max(g(x),topp-rund)};
+    const s=au/2,rund=s<.12?s*s/.24:s-.06;return g(x)+Math.max(0,b.voll-rund)};
 }
 const fotZ=(b,hus)=>bakkeKurve(b,hus)(b.avstand)+b.voll;
 function bakkeKanter(b,hus){                  // punktene på bakken som kan stå i veien for lyden
@@ -374,7 +376,7 @@ function storrelse(){
   V1=S.hus+9;V0=smal?-11.5:speil(V1);if(smal&&S.se)[V0,V1]=[speil(V1),speil(V0)];
   px=W/(V1-V0);grunn=smal?50:62;
   dyp=-Math.min(...[0,1].map(n=>{const s=side(S,n),k=bakkeKurve(s,S.hus);let l=0;for(let x=1;x<=S.hus;x++)l=Math.min(l,k(x));return smal&&n!==S.se?0:l}));
-  const maks=Math.max(...[0,1].map(n=>{const s=side(S,n);return smal&&n!==S.se?0:Math.max(s.dz+10,fotZ(s,S.hus)+s.hoyde+3)}));
+  const maks=Math.max(...[0,1].map(n=>{const s=side(S,n);return smal&&n!==S.se?0:Math.max(s.dz+10,fotZ(s,S.hus)+s.hoyde+Math.max(3,62/px),s.pz||s.dz?linje(s,S.hus)+s.pz+5:0)}));
   const hz=Math.min(Z1,Math.max(maks,smal?23-.6*dyp:Math.min(18,Math.min(440,Math.max(190,innerHeight*.52))/px)-dyp));bakke=Math.round(hz*px);H=Math.round(bakke+dyp*px+grunn);
   const r=Math.min(2.5,devicePixelRatio||1);
   for(const [k,G] of [[c,skjerm],[bakC,bakG],[forC,forG]]){k.width=W*r;k.height=H*r;G.setTransform(r,0,0,r,0,0)}
@@ -393,7 +395,7 @@ function tegnGrunn(){
   const topp=Math.min(...P.map(q=>q[1])),form=()=>{g.beginPath();g.moveTo(0,bunn);P.forEach(q=>g.lineTo(q[0],q[1]));g.lineTo(W,bunn);g.closePath()};
   g.save();form();g.clip();
   g.fillStyle='#8a6a4f';g.fillRect(0,topp,W,bunn-topp);g.fillStyle='#755840';g.fillRect(0,bunn-grunn*.38,W,grunn);
-  for(let i=0,n=Math.round(70*(bunn-topp)/grunn);i<n;i++){g.fillStyle=i%2?'#a28467':'#5f4633';g.beginPath();g.ellipse((i*157.3)%W,topp+16+(i*37.7)%Math.max(20,bunn-topp-18),2.6,1.7,0,0,7);g.fill()}
+  for(let i=0,n=Math.round(70*(bunn-topp)/grunn);i<n;i++){g.fillStyle=i%2?'#a28467':'#5f4633';g.beginPath();g.ellipse((i*157.3)%W,topp+16+(bunn-topp>70?Math.abs(Math.sin(i*12.9898)*43758.5)%1*(bunn-topp-18):(i*37.7)%Math.max(20,bunn-topp-18)),2.6,1.7,0,0,7);g.fill()}
   const langs=(f,b)=>{g.strokeStyle=f;g.lineWidth=b;g.lineJoin='round';g.beginPath();P.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.stroke()};
   langs('#4b8743',18);langs('#5fa052',13);g.restore();
   for(const n of [0,1]){const b=side(S,n),h=murH(b);if(!h)continue;const x=vollFot(b),f=n?speil:v=>v,k=bakkeKurve(b,S.hus)(x);
@@ -611,7 +613,7 @@ const tall=s=>[[hageX(s),lagBakke(side(s,0),s.hus)(hageX(s))+1.5],[s.hus,side(s,
 function hold(){                              // toppen skal ikke stikke ut over veien, og hagen skal få plass
   for(const b of S.sider){
     const inn=b.topp==='vinklet'?Math.min(b.lengde,b.hoyde)*Math.sin(b.vinkel*Math.PI/180):b.topp==='t'?b.bredde/2:0;
-    b.dz=klem(b.dz,-10,8);b.pz=klem(b.pz,-5,5);b.pu=klem(b.pu,.15,.85);
+    b.dz=klem(b.dz,-10,8);b.pu=klem(b.pu,.15,.85);b.pz=klem(b.pz,pzMin(b,S.hus),pzMaks(b,S.hus));
     // vollen trenger plass: skråning mot veien, kortere med mur, og skråning mot huset
     const plass=v=>1+2*(v-(b.mur?Math.min(MUR,v):0));
     while(b.voll>0&&(plass(b.voll)>maksAvst()||plass(b.voll)+.4+2*b.voll>S.hus-.5))b.voll=Math.max(0,Math.round(b.voll*10-1)/10);
@@ -655,6 +657,7 @@ function oppdater(kart=true){
     'Det er fortsatt 65 dB eller mer ved husveggen i modellen. Klarer du å komme under?';
   raad(b);
   const V={...b,hus:S.hus,midt:S.midt};
+  el('pz').min=pzMin(b,S.hus);el('pz').max=pzMaks(b,S.hus);
   for(const k of ['voll','dz','pz']){el(k).value=b[k];el('o_'+k).textContent=k==='voll'?(b.voll?m(b.voll):'ingen'):b[k]?m(Math.abs(b[k]))+(k==='dz'?(b.dz>0?' høyere':' lavere'):b.pz>0?' topp':' søkk'):k==='dz'?'likt':'jevn'}
   el('mur').checked=b.mur;el('murboks').hidden=!b.voll;
   el('avstand').max=maksAvst();
@@ -670,7 +673,7 @@ function oppdater(kart=true){
   storrelse();tegnBak();tegnFor();naerbilde();
   el('snu').hidden=!smal;el('snu').firstChild.textContent=S.se?'Se huset →':'← Se naboen';el('snu').classList.toggle('hoyre',!!S.se);
   alle('.jord').forEach(x=>{                  // håndtakene for bakken og husets høyde
-    const n=+x.dataset.s,s=side(S,n),pkt=x.classList.contains('punkt'),xm=pkt?s.pu*S.hus:S.hus+4,X=sx(n?speil(xm):xm),z=pkt?bakkeKurve(s,S.hus)(xm):s.dz;
+    const n=+x.dataset.s,s=side(S,n),pkt=x.classList.contains('punkt'),xm=pkt?s.pu*S.hus:S.hus+4,X=sx(n?speil(xm):xm),z=pkt?lagBakke(s,S.hus)(xm):s.dz;
     x.hidden=X<0||X>W;x.style.left=klem(X,pkt?22:60,W-(pkt?22:60))+'px';x.style.top=sz(z)+(pkt?0:smal?24:26)+'px';
     const navn=n?'Naboen':'Huset';if(!pkt)x.firstChild.textContent=navn+' ↕'+(s.dz?' '+mPluss(s.dz):'');
     x.setAttribute('aria-label',pkt?'Form bakken'+(n?' hos naboen':' ved huset')+'. Dra opp, ned eller sidelengs, eller bruk piltastene.':navn+' ligger '+(s.dz?m(Math.abs(s.dz))+(s.dz>0?' høyere':' lavere')+' enn':'likt med')+' veien. Dra opp eller ned, eller bruk piltastene.');
@@ -726,7 +729,7 @@ alle('.jord').forEach(x=>{
   x.onpointerdown=e=>{velg();x.setPointerCapture(e.pointerId);const s={...side(S,n)},x0=e.clientX,y0=e.clientY,skala=px;
     x.onpointermove=v=>{const dy=(y0-v.clientY)/skala,dx=(n?-1:1)*(v.clientX-x0)/skala;
       if(!pkt)return settSkjerm({dz:trinn(s.dz+dy,.5,-10,8)},n);
-      const a=.6,lin=u=>s.dz*(u*S.hus-a)/(S.hus-a),pu=klem(s.pu+dx/S.hus,.15,.85);settSkjerm({pu,pz:trinn(lin(s.pu)+s.pz+dy-lin(pu),.25,-5,5)},n)}};
+      const pu=klem(s.pu+dx/S.hus,.15,.85);settSkjerm({pu,pz:trinn(linje(s,S.hus)+s.pz+dy-linje(s,S.hus,pu),.25,-20,20)},n)}};
   x.onpointerup=x.onpointercancel=()=>{if(x.onpointermove){x.onpointermove=null;nullstill()}};
   x.onkeydown=e=>{const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();velg();const s=side(S,n);
     settSkjerm(pkt?{pu:s.pu+(n?-1:1)*d[0]*.05,pz:s.pz+d[1]*.25}:{dz:s.dz+(d[1]||d[0])*.5},n)};
