@@ -136,8 +136,6 @@ button{font:600 .85rem/1 var(--body);color:var(--accent);background:transparent;
 .hero p{font-size:1.25rem;line-height:1.5;color:#f1f5f9;max-width:30rem}
 .zones{display:flex;height:10px}
 .zones span{flex:1}
-.zone-lbl span{flex:1;padding-left:8px}
-.zone-lbl{display:flex;padding:6px 0 14px;font:500 .72rem/1 var(--mono);color:#c9d6e4;background:#0f1f33}
 .demands{display:grid;gap:12px}
 .demand{border-radius:8px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line)}
 .demand.main{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -301,12 +299,6 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 .fbpill{font:700 .9rem/1 var(--body);text-decoration:none;background:#f2c94c;color:#0f1f33;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .fbpill:hover{background:#ffd95e}
 .hero-top{position:relative}
-.herobtns{position:absolute;right:20px;bottom:20px;display:flex;gap:10px}
-.kartpill{font:700 .95rem/1 var(--body);text-decoration:none;background:#a63fc2;color:#fff;border:1px solid rgba(255,255,255,.7);padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.kartpill:hover{background:#b753d1}.kartpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.kortpill{font:700 .95rem/1 var(--body);text-decoration:none;background:#5868b8;color:#fff;border:1px solid rgba(255,255,255,.6);padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.kortpill:hover{background:#6878c8}.kortpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:600px){.herobtns{position:static;flex-direction:column;align-items:flex-end;margin:0 20px 18px}}
 .fbpill:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:600px){.pills{position:static;flex-wrap:nowrap;justify-content:space-between;gap:6px;margin:10px 14px 0 18px}.wrap{padding-top:16px}.pills>*{white-space:nowrap}.pills .fbpill{order:1;font-size:.76rem;padding:9px 10px}.pills .nypill{order:2;font-size:.78rem;padding:8px 11px;font-weight:600;background:rgba(9,22,40,.7);border-color:rgba(255,255,255,.45);box-shadow:none}.nypill .full{display:none}.nypill .short{display:inline}.nypill .dot{width:7px;height:7px;margin-left:6px}.hero-in{padding-top:16px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toc a.on{color:#0b1a2b}}
@@ -345,7 +337,7 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:12mm}
   body{padding:0}
-  .pills,.nypanel,.toc,.herobtns,.nymore,#stepsmore,.vbtn,details.mmore>summary,details.sim,.fbpill{display:none!important}
+  .pills,.nypanel,.toc,.nymore,#stepsmore,.vbtn,details.mmore>summary,details.sim,.fbpill{display:none!important}
   .steps li.early{display:grid}
   .hero,.kpi,figure,article.flip,.demand,.steps li,.tl li{break-inside:avoid}
   h2,h3,.eyebrow{break-after:avoid}
@@ -356,6 +348,10 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
 .htekst{padding:28px;display:grid;gap:16px;align-content:center;font-size:1.1rem;line-height:1.45}.htekst strong{font:700 1.9rem/1.15 var(--display);text-wrap:balance}
 .hgo{justify-content:center;font-size:1.25rem;padding:19px 22px;margin-top:8px}.hport:hover .hgo{background:#ffd95e}.hport:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 @media (max-width:700px){.hport{grid-template-columns:minmax(0,1fr)}.hbilde{min-height:0;aspect-ratio:4/3}.htekst{padding:20px 16px;gap:12px}.htekst strong{font-size:1.6rem}}
+.hero .hero-in{padding:clamp(18px,3.4vw,38px) clamp(20px,4vw,42px) clamp(20px,2.8vw,32px);gap:12px;max-width:48rem}.hero .hero-in p{font-size:1.2rem;max-width:39rem;text-wrap:balance}
+.hero .hero-in .herolenker{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:1.08rem;margin-top:6px}.herolenker a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:#f2c94c;text-decoration-thickness:2px;text-underline-offset:5px;padding:3px 0}.herolenker a:hover{color:#f2c94c}.herolenker a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (min-width:601px) and (max-width:940px){.hero .hero-in{padding-top:68px}}
+@media print{.herolenker{display:none!important}}
 </style>
 
 <noscript><style>.steps li.early{display:grid}#stepsmore{display:none}</style></noscript>
@@ -369,12 +365,11 @@ li:target,#kommunerapport:target,#h-1986:target~#h-1989,#a-nidaros-fart:target+#
   <div class="hero-in">
     <span class="eyebrow">E6 Omkjøringsvegen, Nidarvoll-Moholtlia, Trondheim</span>
     <h1>Ny støyskjerm på Nardo</h1>
-    <p>Skjermen langs Omkjøringsvegen er 35 år gammel, og trafikken er doblet siden den ble satt opp. Over 600 personer langs strekninga har støy over 60 dB ved boligen, ifølge kommunens handlingsplan (2013) og Statens vegvesen (2018).</p>
+    <p>Skjermen langs Omkjøringsvegen er 35 år gammel, og trafikken er doblet siden den ble satt opp. Over 600 personer har støy over 60 dB ved boligen (Statens vegvesen, 2018).</p>
+    <p class="herolenker"><a href="/stoykart">Støyen ved huset ditt</a><a href="/historikk">Historikken</a><a href="/kort">Kort fortalt</a></p>
   </div>
-  <div class="herobtns"><a class="kartpill" href="/stoykart">Se støyen ved huset ditt &rarr;</a><a class="kortpill" href="/kort">Kortversjon &rarr;</a></div>
   </div>
   <div class="zones" aria-hidden="true"><span style="background:#f2ee4e"></span><span style="background:#f7c96b"></span><span style="background:#f2343c"></span><span style="background:#a63fc2"></span><span style="background:#5b7fd6"></span></div>
-  <div class="zone-lbl" aria-hidden="true"><span>55-59 dB</span><span>60-64</span><span>65-69</span><span>70-74</span><span>75+</span></div>
 </header>
 
 <div class="nypanel" id="nypanel" role="dialog" aria-label="Siste endringer" hidden>
