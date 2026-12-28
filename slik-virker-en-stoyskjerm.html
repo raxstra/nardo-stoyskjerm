@@ -592,7 +592,10 @@ function lagTrafikk(sr){
 }
 function byggLyd(){
   ac=new (window.AudioContext||window.webkitAudioContext)();
-  const sr=24000;hoved=ac.createGain();hoved.gain.value=0;hoved.connect(ac.destination);
+  const sr=24000;hoved=ac.createGain();hoved.gain.value=0;
+  const myk=ac.createWaveShaper(),kurve=new Float32Array(4097);      // runder av toppene hvis volumet er høyt, i stedet for å skurre
+  for(let i=0;i<4097;i++){const v=(i/2048-1)*4,u=Math.abs(v);kurve[i]=Math.sign(v)*(u<.7?u:.7+.28*Math.tanh((u-.7)/.28))}
+  myk.curve=kurve;hoved.connect(myk);myk.connect(ac.destination);
   el('lydknapp').setAttribute('aria-busy','true');
   const ferdig=ut=>{const buf=ac.createBuffer(2,ut[0].length,sr);ut.forEach((o,i)=>buf.copyToChannel(o,i));
   const kilde=ac.createBufferSource();kilde.buffer=buf;kilde.loop=true;
@@ -603,11 +606,27 @@ function byggLyd(){
   try{const w=new Worker(URL.createObjectURL(new Blob([`const SEK=${SEK};${lagTrafikk};onmessage=e=>postMessage(lagTrafikk(e.data))`],{type:'text/javascript'})));
     w.onmessage=e=>{ferdig(e.data);w.terminate()};w.onerror=()=>{w.terminate();ferdig(lagTrafikk(sr))};w.postMessage(sr)}catch{ferdig(lagTrafikk(sr))}
 }
-function lydInn(){                            // hvert tonebånd dempes like mye som i modellen
+// Lydstyrken følger tallet for hagen: 1 dB lavere tall gir 1 dB svakere lyd, uansett hva som er endret.
+// KL er energien i lydopptaket per tredels oktav (50 Hz til 10 kHz), A-veid som desibeltallene
+const KL=[.0,.0005,.0015,.0021,.0063,.0094,.0134,.0175,.0277,.0442,.0727,.1142,.1631,.1653,.1671,.0889,.0496,.0273,.0149,.0077,.0035,.0017,.0008,.0004];
+const REF=(()=>{const s={sider:[{...SKJERM,...TERRENG,hoyde:0}],lik:true,hus:20,midt:0};lydnivaa(13,1.5,s);return[...SP]})();   // flatt og uten skjermer, 20 m fra veien
+const sumE=a=>a.reduce((x,y)=>x+y,0);
+function tonetap(G,sr){                       // hvor mye tonefiltrene alene endrer lydstyrken, i dB
+  let t=0;
+  KL.forEach((e,n)=>{const w=2*Math.PI*1000*2**((n-13)/3)/sr;let H=1;
+    G.forEach((g,i)=>{const A=10**(g/40),w0=2*Math.PI*(i===0?175:i===5?2900:FB[i])/sr,c=Math.cos(w0),al=Math.sin(w0)/2;let b,a;
+      if(i>0&&i<5){const p=al/1.2;b=[1+p*A,-2*c,1-p*A];a=[1+p/A,-2*c,1-p/A]}
+      else{const q=2*Math.sqrt(A)*al*Math.SQRT2,k=i?-1:1;b=[A*(A+1-k*(A-1)*c+q),2*k*A*(A-1-k*(A+1)*c),A*(A+1-k*(A-1)*c-q)];a=[A+1+k*(A-1)*c+q,-2*k*(A-1+k*(A+1)*c),A+1+k*(A-1)*c-q]}
+      const m=v=>(v[0]+v[1]*Math.cos(w)+v[2]*Math.cos(2*w))**2+(v[1]*Math.sin(w)+v[2]*Math.sin(2*w))**2;H*=m(b)/m(a)});
+    t+=e*H});
+  return 10*Math.log10(t);
+}
+function lydInn(){                            // hvert tonebånd dempes omtrent som i modellen, og samlet styrke følger tallet
   if(!eq.length||!spekter)return;
-  const D=spekter[0].map((v,i)=>medSkjerm?10*Math.log10(v/spekter[1][i]):0), snitt=D.reduce((a,v)=>a+v,0)/6;
-  eq.forEach((q,i)=>q.gain.setTargetAtTime((D[i]-snitt)*.85,ac.currentTime,.1));
-  hoved.gain.setTargetAtTime(lydPaa?(+el('volum').value/80)**2*10**(snitt/20):0,ac.currentTime,.08);
+  const V=spekter[medSkjerm?0:1], D=V.map((v,i)=>10*Math.log10(v/REF[i])), snitt=sumE(D)/6, G=D.map(d=>(d-snitt)*.85);
+  const nivaa=10*Math.log10(sumE(V)/sumE(REF))-tonetap(G,ac.sampleRate);
+  eq.forEach((q,i)=>q.gain.setTargetAtTime(G[i],ac.currentTime,.1));
+  hoved.gain.setTargetAtTime(lydPaa?(+el('volum').value/80)**2*10**(nivaa/20)/4:0,ac.currentTime,.1);
 }
 
 const tall=s=>[[hageX(s),lagBakke(side(s,0),s.hus)(hageX(s))+1.5],[s.hus,side(s,0).dz+2],[s.hus,side(s,0).dz+4.8],[speil(s.hus),side(s,1).dz+2],[speil(s.hus),side(s,1).dz+4.8]].map(([x,z])=>lydnivaa(x,z,s));
