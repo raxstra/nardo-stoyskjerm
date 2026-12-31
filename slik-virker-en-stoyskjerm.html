@@ -43,14 +43,14 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 #scene canvas{display:block;width:100%;touch-action:pan-y}
 #snu{position:absolute;top:4px;left:8px;min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600;color:var(--natt);cursor:pointer}#snu.hoyre{left:auto;right:8px}#snu span{display:block;padding:5px 11px;border-radius:7px;background:#fffd;box-shadow:0 1px 4px #0004}#snu[hidden]{display:none}
 .grep,.jord{position:absolute;transform:translate(-50%,-50%);height:44px;min-width:44px;padding:0;border:0;background:none;touch-action:none;font-size:15px;font-weight:600;white-space:nowrap;color:#fff}
-.jord{cursor:move}.punkt span{display:block;box-shadow:0 1px 4px #0005;width:20px;height:20px;padding:0;margin:auto;border-radius:50%;background:#fff;border:4px solid #2f6b34}#midtgrep[hidden]{display:none}.grep small,.jord small{display:block;font-size:12px;line-height:1.1;font-weight:400;text-align:center}
+.jord{cursor:move}.punkt{z-index:1}.punkt span{display:block;box-shadow:0 1px 4px #0005;width:20px;height:20px;padding:0;margin:auto;border-radius:50%;background:#fff;border:4px solid #2f6b34}#midtgrep[hidden]{display:none}.grep small,.jord small{display:block;font-size:12px;line-height:1.1;font-weight:400;text-align:center}
 .grep span,.jord:not(.punkt) span{display:block;padding:3px 9px;border-radius:7px;background:var(--natt);box-shadow:0 1px 4px #0005}
 .grep:hover span,.jord:not(.punkt):hover span{background:var(--bla)}.opp{cursor:ns-resize}.bort{cursor:ew-resize}
 .linje{background:var(--natt);color:#fff}.linje .inn{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:10px;align-items:center}
 .valg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:0;padding:0;margin:0;font-size:15px}
 .valg button,#pause{min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid #5d7896;background:none;cursor:pointer}
 .valg button[aria-pressed=true]{background:#fff;color:var(--natt);border-color:#fff;font-weight:600}
-#raad{margin:0;width:100%;padding:10px 12px;border-left:4px solid #f2c94c;background:#ffffff14;font-size:16px;line-height:1.4}#raad[hidden]{display:none}#lydtekst{margin:0;width:100%;color:#dbe4ee;font-size:16px}#tegnvalg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;width:100%;border-top:1px solid #34506f;padding-top:10px;font-size:15px}#tegnvalg b{font-weight:600;color:#f2c94c}#tegnvalg fieldset:disabled{opacity:.45}#tegnvalg fieldset:disabled button{cursor:default}#lydinfo{margin:0;width:100%;font-size:16px;color:#dbe4ee}#lytt small{display:block;font-size:14px;line-height:1.1;font-weight:400}#lytt button{line-height:1.15;padding-inline:11px}#lydinfo[hidden]{display:none}#lydfeil{margin:0;width:100%;font-size:16px;color:#f2c94c}#lydfeil:empty{display:none}#volum{width:120px;accent-color:#f2c94c}#lydknapp,.valg #lydknapp[aria-pressed=true]{background:#f2c94c;color:var(--natt);border-color:#f2c94c;width:50px;padding:0;display:grid;place-items:center}#lydknapp[aria-busy] svg{opacity:.45}#lydknapp[aria-pressed=true] .av1,#lydknapp[aria-pressed=false] .paa{display:none}
+#raad{margin:0;width:100%;padding:10px 12px;border-left:4px solid #f2c94c;background:#ffffff14;font-size:16px;line-height:1.4}#raad[hidden]{display:none}#lydtekst{margin:0;width:100%;color:#dbe4ee;font-size:16px}#tegnvalg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;width:100%;border-top:1px solid #34506f;padding-top:10px;font-size:15px}#tegnvalg b{font-weight:600;color:#f2c94c}.linje #tegnvalg b span{display:none}#tegnvalg fieldset:disabled{opacity:.45}#tegnvalg fieldset:disabled button{cursor:default}#lydinfo{margin:0;width:100%;font-size:16px;color:#dbe4ee}#lytt small{display:block;font-size:14px;line-height:1.1;font-weight:400}#lytt button{line-height:1.15;padding-inline:11px}#lydinfo[hidden]{display:none}#lydfeil{margin:0;width:100%;font-size:16px;color:#f2c94c}#lydfeil:empty{display:none}#volum{width:120px;accent-color:#f2c94c}#lydknapp,.valg #lydknapp[aria-pressed=true]{background:#f2c94c;color:var(--natt);border-color:#f2c94c;width:50px;padding:0;display:grid;place-items:center}#lydknapp[aria-busy] svg{opacity:.45}#lydknapp[aria-pressed=true] .av1,#lydknapp[aria-pressed=false] .paa{display:none}
 .valg>span{margin-right:4px}.valg[hidden]{display:none}
 .skala{display:flex;margin-left:auto;font-size:13px;line-height:1.2;color:var(--natt)}.skala i{font-style:normal;padding:7px 8px;white-space:nowrap}
 .skala i:nth-child(n+4){color:#fff}.skala i:nth-child(4){background:#c81e27}
@@ -66,7 +66,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:6px 0 4px}.beta{display
 <div class="valg" id="lydvalg" hidden><fieldset class="valg" id="lytt"><span>Hør hagen:</span><button data-v="1" aria-pressed="true">Med skjermer</button><button data-v="0" aria-pressed="false">Uten skjermer</button></fieldset><span style="white-space:nowrap;display:flex;align-items:center;gap:6px"><label for="volum">Volum</label><input type="range" id="volum" min="0" max="100" value="80"></span></div>
 <div class="skala" aria-label="Fargeskala i desibel"><i style="background:#7fc08a">under 55</i><i style="background:#f2ee4e">55</i><i style="background:#f5b041">60</i><i>65</i><i style="background:#a63fc2">70</i><i style="background:#3f63c8">75 dB</i></div>
 <p id="lydinfo" hidden></p><p id="lydfeil" role="status"></p>
-<div id="tegnvalg" role="group" aria-label="Valg som bare endrer tegninga"><b>Bare tegninga:</b>
+<div id="tegnvalg" role="group" aria-label="Valg som bare endrer tegninga"><b>Bare tegninga<span> endres, ikke lyden du hører</span>:</b>
 <fieldset class="valg" data-k="vis"><span>Vis:</span><button data-v="bolger">Lydbølger</button><button data-v="soner">Støysoner</button></fieldset>
 <fieldset class="valg" data-k="trafikk"><span>Bølger fra:</span><button data-v="en">Én bil</button><button data-v="alle">Alle felt</button></fieldset>
 <fieldset class="valg" data-k="type"><span>Tetthet:</span><button data-v="faa">Få</button><button data-v="flere">Flere</button><button data-v="tette">Tette</button></fieldset>
@@ -126,7 +126,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--bla);cursor
 </div></div></section></div>
 <style>
 #flere{background:var(--natt);color:#fff}#flere summary{padding:14px 16px;min-height:48px;cursor:pointer;font-weight:600;font-size:17px}
-#flere #tegnvalg{border:0;padding:0}#flere #tegnvalg b{display:none}#flere .inn{display:grid;gap:8px;padding-bottom:16px}#flere summary:focus-visible{outline-offset:-3px}
+#flere #tegnvalg{border:0;padding:0}#flere #tegnvalg b{width:100%;font-size:16px}#flere .inn{display:grid;gap:8px;padding-bottom:16px}#flere summary:focus-visible{outline-offset:-3px}
 </style>
 <script>
 /* Smale skjermer: byggevalgene rett under tegninga, resten av visningsvalgene samlet til slutt */
@@ -156,7 +156,7 @@ legg();mq.addEventListener('change',legg)})();
 <div><dt>Toppen kan gi litt ekstra</dt><dd>Vi har ikke funnet noen fast standard for bredden på T-formen. Forsøk med absorberende flate oppå T-en har gitt rundt 2,5 dB mer enn en rett skjerm (<a href="https://www.vejdirektoratet.dk/sites/default/files/publications/optimised_noise_barriers.pdf">Vejdirektoratet, rapport 194</a>).</dd></div>
 <div><dt>Midtdeleren tar de fjerneste feltene</dt><dd>For Motorring 3 ved København er 4 meter skjerm i midtdeleren, i tillegg til skjermene på sidene, beregnet å gi 2 til 3 dB (<a href="https://www.ft.dk/samling/20222/almdel/TRU/bilag/290/2750299.pdf">Vejdirektoratet 2023, s. 20</a>). Rekkverk, drift og sikkerhet må også vurderes.</dd></div>
 <div><dt>Skjermen må være tett</dt><dd>Statens vegvesens håndbok sier at skjermen må være tett, og peker på vedlikehold gjennom hele levetida (<a href="https://www.vegvesen.no/globalassets/fag/handboker/hb-v135.pdf">V135, s. 49</a>). Prøv bryteren for glipper sammen med en høy skjerm. Den viser bare prinsippet, og modellen kan overdrive hvor mye glippene betyr.</dd></div>
-<div><dt>Andre etasje får mindre hjelp</dt><dd>En skjerm på 2 til 3 meter hjelper normalt bare i første etasje (<a href="https://www.vegvesen.no/globalassets/fag/handboker/hb-v135.pdf">V135, s. 50</a>). Der oppe ser lyden lettere over kanten.</dd></div>
+<div><dt>Andre etasje får mindre hjelp</dt><dd>En skjerm på 2 til 3 meter hjelper normalt bare i første etasje (<a href="https://www.vegvesen.no/globalassets/fag/handboker/hb-v135.pdf">V135, s. 50</a>). I andre etasje slipper lyden lettere over kanten.</dd></div>
 <div><dt>Høyt hus er vanskeligere å skjerme</dt><dd>Støyskjermer hjelper svært lite for hus i en skråning med utsikt over veien (<a href="https://www.fhwa.dot.gov/environMent/noise/noise_barriers/design_construction/keepdown.pdf">amerikanske veimyndigheter</a>). Ligger huset lavere enn veien, skjermer veikanten ofte noe i seg selv.</dd></div>
 <div><dt>En jordvoll løfter kanten</dt><dd>For lyden teller høyden på kanten øverst, enten den er skjerm eller voll med skjerm på. I modellforsøk var harde voller 1 til 2 dB dårligere enn en vegg med samme høyde, mens myke voller var rundt 2 dB bedre (<a href="https://doi.org/10.1121/1.1605412">Busch m.fl. 2003</a>). Modellen tar med høyden og formen på vollen, men gir ikke ekstra demping for myk overflate.</dd></div>
 <div><dt>Dyp lyd bøyer seg mest</dt><dd>Lange bølger går lettere rundt toppen enn korte. Motorlyd er dypere enn dekkstøy. Bytt mellom dyp og lys lyd og se på skyggen bak skjermen.</dd></div>
@@ -186,7 +186,11 @@ const klem=(v,a,b)=>Math.min(b,Math.max(a,v)), MUR=1.3;                 // muren
 function bakkeKurve(b,hus){
   const a=fraX(b),xm=pktX(b,hus),zm=b.dz*(xm-a)/(hus-a)+b.pz,d1=zm/(xm-a),d2=(b.dz-zm)/(hus-xm);
   const s0=.6*d1,sm=d1*d2>0?2*d1*d2/(d1+d2):0,del=(x,p,zp,sp,q,zq,sq)=>{const L=q-p,u=(x-p)/L;return(1+2*u)*(1-u)**2*zp+u*(1-u)**2*L*sp+u*u*(3-2*u)*zq+u*u*(u-1)*L*sq};
-  return x=>x<=a?0:x>=hus?b.dz:x<xm?del(x,a,0,s0,xm,zm,sm):del(x,xm,zm,sm,hus,b.dz,0);
+  const kurve=x=>x<=a?0:x>=hus?b.dz:x<xm?del(x,a,0,s0,xm,zm,sm):del(x,xm,zm,sm,hus,b.dz,0);
+  if(!murH(b))return kurve;
+  // muren holder massene på plass: bakken under skjermen synker ikke under veien, og faller med jevn skråning bak vollen
+  const c=b.avstand+.4,fall=Math.max(1,-1.3*Math.min(0,b.dz)/(hus-c));
+  return x=>x>=hus?b.dz:Math.max(kurve(x),Math.min(0,(c-x)*fall));
 }
 const linje=(b,hus,u=b.pu)=>b.dz*(pktX(b,hus,u)-fraX(b))/(hus-fraX(b));       // rett linje fra veikanten til huset
 const pzMin=(b,hus)=>Math.ceil((Math.max(-10,Math.min(0,b.dz)-5)-linje(b,hus))*4)/4, pzMaks=(b,hus)=>Math.floor((Math.min(10,Math.max(0,b.dz)+5)-linje(b,hus))*4)/4;
@@ -235,7 +239,7 @@ function sti(x0,z0,x1,z1,pkt){                // strammeste vei over alle toppen
     if(sum>0)for(let i=1;i<n;i++)for(let j=i+1;j<=n;j++)if(P[i][2]<4&&P[j][2]<4)e+=4*vri[i]*vri[j]/sum/sum*hyp(P[j][0]-P[i][0],P[j][1]-P[i][1]);
     return{d,L,tegn:1,e,ss:l(1),sr:l(n+1),P}}
   let b=1e9;for(const p of m)b=Math.min(b,hyp(p[0]-x0,p[1]-z0)+hyp(x1-p[0],z1-p[1]));
-  return{d,L:b,tegn:m.length?-1:0,e:0,P};
+  return{d,L:Math.max(d,b),tegn:m.length?-1:0,e:0,P};   // aldri kortere enn rett linje, heller ikke etter avrunding
 }
 const BE=new Float64Array(6);
 function energi(s){
@@ -369,7 +373,7 @@ function nyttKart(){
 // ---------- Tegning ----------
 const c=el('c'), skjerm=c.getContext('2d'), lerret=()=>{const k=document.createElement('canvas');return[k,k.getContext('2d')]};
 const [bakC,bakG]=lerret(),[forC,forG]=lerret(),[lag,lg]=lerret();
-let g=bakG,W,H,px,V0,V1,bakke,bilde,smal,grunn,dyp=0,loft=0;   // loft: høyden det som tegnes, står på
+let g=bakG,W,H,px,V0,V1,bakke,bilde,smal,grunn,dyp=0,loft=0,laas=null,HZ0=0;   // loft: høyden det som tegnes, står på
 const sx=x=>(x-V0)*px, sz=z=>bakke-(z+loft)*px;
 const boks=(x,z,b,h,f,r=0)=>{g.fillStyle=f;g.beginPath();g.roundRect(sx(x),sz(z+h),b*px,h*px,r*px);g.fill()};
 const flate=(P,f)=>{g.fillStyle=f;g.beginPath();P.forEach((q,i)=>g[i?'lineTo':'moveTo'](sx(q[0]),sz(q[1])));g.closePath();g.fill()};
@@ -381,15 +385,15 @@ function lauv(x,h){boks(x-.14,0,.28,h*.55,'#7b5b43');for(const [a,b,r,f] of [[-.
 function storrelse(){
   W=el('scene').clientWidth;smal=W<760;
   V1=Math.max(20,S.hus)+9;V0=smal?-11.5:speil(V1);if(smal&&S.se)[V0,V1]=[speil(V1),speil(V0)];
-  px=W/(V1-V0);grunn=smal?58:66;
+  px=W/(V1-V0);if(laas)({px,V0,V1}=laas);grunn=smal?58:66;
   dyp=-Math.min(...[0,1].map(n=>{const s=side(S,n),k=bakkeKurve(s,S.hus);let l=0;for(let x=1;x<=S.hus;x++)l=Math.min(l,k(x));return smal&&n!==S.se?0:l}));
   const maks=Math.max(...[0,1].map(n=>{const s=side(S,n);return smal&&n!==S.se?0:Math.max(s.dz+10,fotZ(s,S.hus)+s.hoyde+Math.max(3,62/px),s.pz||s.dz?linje(s,S.hus)+s.pz+5:0)}));
-  const hz=Math.min(Z1,Math.max(maks,smal?23-.6*dyp:Math.min(18,Math.min(440,Math.max(190,innerHeight*.52))/px)-dyp));
-  const tak=Math.max(.62*innerHeight,300)-grunn;if(!smal&&(hz+dyp)*px>tak&&maks+dyp>18){px=tak/(hz+dyp);V1=MIDT+W/px/2;V0=speil(V1)}   // stor høydeforskjell: vis mer av bredden, så bryterne får plass
-  bakke=Math.round(hz*px);H=Math.round(bakke+dyp*px+grunn);
+  const hz=laas?laas.hz:Math.min(Z1,Math.max(maks,smal?23-.6*dyp:Math.min(18,Math.min(440,Math.max(190,innerHeight*.52))/px)-dyp));
+  const tak=Math.max(.62*innerHeight,300)-grunn;if(!laas&&!smal&&(hz+dyp)*px>tak&&maks+dyp>18){px=tak/(hz+dyp);V1=MIDT+W/px/2;V0=speil(V1)}   // stor høydeforskjell: vis mer av bredden, så bryterne får plass
+  HZ0=hz;bakke=Math.round(hz*px);H=Math.round(bakke+dyp*px+grunn);
   const r=Math.min(2.5,devicePixelRatio||1);
   for(const [k,G] of [[c,skjerm],[bakC,bakG],[forC,forG]]){k.width=W*r;k.height=H*r;G.setTransform(r,0,0,r,0,0)}
-  c.style.height=H+'px';el('scene').style.position=H>.75*innerHeight?'relative':'';lag.width=Math.round((V1-V0)/DX);lag.height=Math.round((hz+dyp)/DX);bilde=lg.createImageData(lag.width,lag.height);
+  c.style.height=H+'px';if(!laas)el('scene').style.position=H>.75*innerHeight?'relative':'';lag.width=Math.round((V1-V0)/DX);lag.height=Math.round((hz+dyp)/DX);bilde=lg.createImageData(lag.width,lag.height);
 }
 function tegnBak(){
   g=bakG;const G=g.createLinearGradient(0,0,0,bakke);G.addColorStop(0,'#a9d3e8');G.addColorStop(.7,'#dceef2');G.addColorStop(1,'#f4f5ea');g.fillStyle=G;g.fillRect(0,0,W,H);
@@ -718,6 +722,8 @@ function oppdater(kart=true){
     const n=+x.dataset.s,s=side(S,n),F0=fotZ(s,S.hus),X=sx(n?speil(s.avstand):s.avstand),opp=x.classList.contains('opp');
     x.hidden=X<0||X>W;x.style.left=Math.min(W-36,Math.max(36,X))+'px';x.style.top=(opp?sz(F0+s.hoyde)-(Math.abs(F0)>=.25?34:s.hoyde?25:20):sz(Math.min(F0,s.voll?F0-s.voll:F0))+(smal?20:25)+(s.voll?8:0))+'px';
     x.firstChild.innerHTML=opp?'↕ '+m(s.hoyde)+(Math.abs(F0)>=.25?'<small>'+no(Math.abs(F0+s.hoyde))+' m '+(F0+s.hoyde<0?'under':'over')+' veien</small>':''):'↔ '+m(s.avstand);
+    if(!opp){const d=alle('.jord.punkt')[n],v=n?-1:1,dx=parseFloat(d.style.left),dy=parseFloat(d.style.top),halv=x.firstChild.offsetWidth/2+24;   // merket viker mot veien, så prikken kan nås
+      if(!d.hidden&&Math.abs(dy-parseFloat(x.style.top))<44&&Math.abs(dx-parseFloat(x.style.left))<halv)x.style.left=klem(dx-v*halv,36,W-36)+'px'}
     if(opp){const v=n?-1:1,hx=sx(n?speil(S.hus):S.hus),halv=x.firstChild.offsetWidth/2+5;x.style.left=klem(v*Math.min(v*X,v*hx-halv),36,W-36)+'px'}   // merket viker for husveggen
     x.setAttribute('aria-label',(opp?'Høyde ':'Avstand fra veikanten ')+m(opp?s.hoyde:s.avstand)+(S.lik?', begge skjermene':n?', ved naboen':', ved huset')+'. Dra eller bruk piltastene.');
   });
@@ -753,9 +759,10 @@ alle('#lytt button').forEach(x=>x.onclick=()=>{medSkjerm=x.dataset.v==='1';alle(
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():lydPaa&&ac.resume()});
 el('pause').onclick=()=>{pause=!pause;el('pause').textContent=pause?'Spill av':'Pause'};
 const trinn=(v,s,a,b)=>Math.min(b,Math.max(a,Math.round(v/s)*s));
-const dra=(x,start)=>{                        // start gir en funksjon som får flyttinga i meter. Målestokken kan endre seg mens man drar
-  x.onpointerdown=e=>{x.setPointerCapture(e.pointerId);const flytt=start();let X=e.clientX,Y=e.clientY,dx=0,dy=0;
+const dra=(x,start)=>{                        // start gir en funksjon som får flyttinga i meter. Målestokken står fast mens man drar, og tilpasses når man slipper
+  x.onpointerdown=e=>{x.setPointerCapture(e.pointerId);const flytt=start();laas={px,V0,V1,hz:HZ0};let X=e.clientX,Y=e.clientY,dx=0,dy=0;
     x.onpointermove=v=>{dx+=(v.clientX-X)/px;dy+=(Y-v.clientY)/px;X=v.clientX;Y=v.clientY;flytt(dx,dy)}};
+  x.addEventListener('lostpointercapture',()=>{if(laas){laas=null;oppdater()}});
 };
 alle('.grep[data-s]').forEach(x=>{
   const n=+x.dataset.s,opp=x.classList.contains('opp'),velg=()=>{if(!S.lik)S.hvem=S.se=n};
