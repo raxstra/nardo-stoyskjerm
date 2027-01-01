@@ -2,7 +2,6 @@
 (function(){
   var SEL='.tl li[id] .yr, li[id] .when, .qa > div[id] > h3, article.flip[id] > h3, article.flip[id] h3:first-of-type, article.ent[id] .dt, section h2[id], main h2[id]';
   var css='a.plenke{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
-    '.yr a.plenke,.dt a.plenke,.when a.plenke{text-decoration:underline dotted 1px;text-underline-offset:4px}'+
     'a.plenke:hover,a.plenke:focus-visible{text-decoration:underline;text-underline-offset:4px}'+
     'h2 a.plenke::after,h3 a.plenke::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.35em;vertical-align:.02em;opacity:.35;background:currentColor;'+
     '-webkit-mask:var(--pl) center/contain no-repeat;mask:var(--pl) center/contain no-repeat;--pl:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'black\' stroke-width=\'2.6\' stroke-linecap=\'round\'%3E%3Cpath d=\'M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L12 5M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L12 19\'/%3E%3C/svg%3E")}'+
