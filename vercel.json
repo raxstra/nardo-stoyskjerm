@@ -11,7 +11,12 @@
     { "source": "/3", "destination": "/index.html" },
     { "source": "/4", "destination": "/index.html" },
     { "source": "/5", "destination": "/index.html" },
-    { "source": "/6", "destination": "/index.html" }
+    { "source": "/6", "destination": "/index.html" },
+    { "source": "/beta/sikt", "destination": "/beta/sikt.html" },
+    { "source": "/beta/sikt-3d", "destination": "/beta/sikt-3d.html" }
+  ],
+  "headers": [
+    { "source": "/beta/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
   "redirects": [
     { "source": "/historikk-beta", "destination": "/historikk", "permanent": false }
