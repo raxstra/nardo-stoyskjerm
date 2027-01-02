@@ -13,7 +13,7 @@
     { "source": "/5", "destination": "/index.html" },
     { "source": "/6", "destination": "/index.html" },
     { "source": "/beta/sikt", "destination": "/beta/sikt.html" },
-    { "source": "/beta/sikt-3d", "destination": "/beta/sikt-3d.html" }
+    { "source": "/beta/sikt-3d", "destination": "/beta/sikt.html" }
   ],
   "headers": [
     { "source": "/beta/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
